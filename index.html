@@ -299,10 +299,10 @@
       padding: 16px 16px calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 28px);
     }
 
-    /* Exam Switcher (links all 3 exam pages) */
+    /* Exam Switcher (links all 4 pages) */
     .exam-switcher {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       padding: 4px;
       margin-bottom: 16px;
@@ -312,8 +312,8 @@
     }
 
     .exam-tab {
-      min-height: 40px;
-      padding: 6px 6px;
+      min-height: 42px;
+      padding: 5px 4px;
       border-radius: 10px;
       text-decoration: none;
       display: flex;
@@ -321,7 +321,7 @@
       align-items: center;
       justify-content: center;
       gap: 1px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       line-height: 1.15;
       color: var(--text-muted);
@@ -329,7 +329,7 @@
       text-align: center;
     }
 
-    .exam-tab .tab-count { font-size: 10.5px; opacity: 0.78; font-weight: 550; }
+    .exam-tab .tab-count { font-size: 10px; opacity: 0.78; font-weight: 550; }
     .exam-tab:hover { color: var(--text); }
 
     .exam-tab.active {
@@ -1922,7 +1922,8 @@
     <nav class="exam-switcher" aria-label="Switch exam">
       <a class="exam-tab active" href="index.html" aria-current="page"><span>Fall 2025</span><span class="tab-count tabular">(50)</span></a>
       <a class="exam-tab" href="trial-exam-2.html"><span>Trial 2</span><span class="tab-count tabular">(66)</span></a>
-      <a class="exam-tab" href="mistakes-retest.html"><span>32 Mistakes</span><span class="tab-count tabular">(32)</span></a>
+      <a class="exam-tab" href="mistakes-retest.html"><span>Mistakes</span><span class="tab-count tabular">(32)</span></a>
+      <a class="exam-tab" href="duas.html" lang="ar"><span>أدعية</span><span class="tab-count tabular">(14)</span></a>
     </nav>
 
     <section class="toolbar" aria-label="Progress and filters">

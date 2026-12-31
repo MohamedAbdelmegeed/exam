@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F5F7" id="theme-color-meta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Database Security — أدعية المذاكرة والامتحان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #EFEFF4;
+      --bg-glass: rgba(245, 245, 247, 0.78);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --text: #1D1D1F;
+      --text-secondary: #515154;
+      --text-muted: #6E6E73;
+
+      --accent: #0071E3;
+      --accent-hover: #0066CC;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+
+      --emerald: #0F766E;
+      --emerald-solid: #0D9488;
+      --emerald-soft: rgba(13, 148, 136, 0.10);
+      --emerald-border: rgba(13, 148, 136, 0.30);
+
+      --success: #15803D;
+      --success-solid: #16A34A;
+      --success-soft: rgba(22, 163, 74, 0.11);
+      --success-border: rgba(22, 163, 74, 0.40);
+
+      --danger: #B91C1C;
+      --danger-soft: rgba(220, 38, 38, 0.09);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.18);
+
+      --radius-card: 22px;
+      --radius-inner: 14px;
+      --radius-pill: 999px;
+      --header-h: 64px;
+      --dua-size: 1.25rem;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0E0F12;
+      --bg-elevated: #16181D;
+      --bg-subtle: #1F2229;
+      --bg-glass: rgba(14, 15, 18, 0.78);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F5F5F7;
+      --text-secondary: #D1D1D6;
+      --text-muted: #98989F;
+
+      --accent: #2997FF;
+      --accent-hover: #40A3FF;
+      --accent-soft: rgba(41, 151, 255, 0.14);
+
+      --emerald: #5EEAD4;
+      --emerald-solid: #14B8A6;
+      --emerald-soft: rgba(20, 184, 166, 0.13);
+      --emerald-border: rgba(94, 234, 212, 0.30);
+
+      --success: #4ADE80;
+      --success-solid: #22C55E;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --success-border: rgba(74, 222, 128, 0.40);
+
+      --danger: #F87171;
+      --danger-soft: rgba(239, 68, 68, 0.13);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    button, a { font-family: inherit; font-size: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .ar {
+      font-family: "IBM Plex Sans Arabic", "Segoe UI", "Traditional Arabic", Tahoma, Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    /* ==================== HEADER ==================== */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 920px; margin: 0 auto; height: var(--header-h); padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; background: none; border: 0; padding: 4px 0; text-align: left; text-decoration: none; }
+    .brand-icon { width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; background: var(--emerald-soft); color: var(--emerald); display: grid; place-items: center; }
+    .brand-text { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-title { font-size: 14px; font-weight: 650; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      min-width: 40px; min-height: 40px; padding: 0 10px; border-radius: 12px;
+      border: 1px solid transparent; background: transparent; color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 13px; font-weight: 550; transition: background-color 150ms ease, color 150ms ease;
+    }
+    .icon-btn:hover { background: var(--bg-subtle); color: var(--text); }
+    .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+    .icon-btn .btn-label { display: none; }
+
+    .progress-rail { position: relative; height: 3px; width: 100%; background: var(--border); overflow: hidden; }
+    .progress-seg { height: 100%; background: var(--emerald-solid); transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* ==================== MAIN ==================== */
+    .container {
+      max-width: 780px; margin: 0 auto;
+      padding: 16px 16px calc(env(safe-area-inset-bottom) + 40px);
+    }
+
+    /* 4-Tab Exam Switcher */
+    .exam-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .exam-tab {
+      min-height: 42px;
+      padding: 5px 4px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-muted);
+      transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+      text-align: center;
+    }
+
+    .exam-tab .tab-count { font-size: 10px; opacity: 0.78; font-weight: 550; }
+    .exam-tab:hover { color: var(--text); }
+    .exam-tab.active { background: var(--bg-elevated); color: var(--text); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, var(--emerald-soft) 0%, var(--bg-elevated) 70%);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 3.6vw, 1.75rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .hero-sub {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-pills {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .mode-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--emerald);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .size-btn {
+      min-width: 38px;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+    .size-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+    /* Dua Cards */
+    .duas-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dua-card {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .dua-card.is-read {
+      border-color: var(--success-border);
+      background: linear-gradient(0deg, var(--success-soft) 0%, var(--bg-elevated) 28%);
+    }
+
+    .dua-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dua-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .dua-card.is-read .dua-num {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .dua-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+
+    .mini-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .mini-btn:active { transform: scale(0.96); }
+
+    .mini-btn.checked {
+      background: var(--success-solid);
+      border-color: var(--success-solid);
+      color: #FFFFFF;
+    }
+
+    .dua-text {
+      margin: 0;
+      font-size: var(--dua-size);
+      font-weight: 500;
+      line-height: 2.05;
+      color: var(--text);
+      text-align: right;
+    }
+
+    /* Single Focus Mode Nav */
+    .focus-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    .btn:not(:disabled):hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .btn:not(:disabled):active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.36; cursor: not-allowed; }
+    .btn-emerald { background: var(--emerald-solid); border-color: var(--emerald-solid); color: #FFFFFF; }
+    .btn-emerald:not(:disabled):hover { filter: brightness(0.94); }
+
+    /* Surah Yaseen Closing Reminder */
+    .reminder-card {
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--emerald-soft) 0%, var(--bg-elevated) 100%);
+      border: 1.5px solid var(--emerald-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .reminder-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--emerald-solid);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+
+    .reminder-text {
+      margin: 0;
+      font-size: clamp(1.15rem, 3vw, 1.4rem);
+      font-weight: 700;
+      color: var(--emerald);
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed; left: 50%;
+      bottom: calc(env(safe-area-inset-bottom) + 22px);
+      transform: translate(-50%, 16px); z-index: 70; padding: 10px 16px;
+      border-radius: var(--radius-pill); background: var(--text); color: var(--bg-elevated);
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-modal);
+      opacity: 0; pointer-events: none; transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .anim-fade { animation: fadeUp 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @media (min-width: 768px) {
+      .container { padding: 24px 24px 56px; }
+      .icon-btn .btn-label { display: inline; }
+      .exam-tab { flex-direction: row; gap: 6px; font-size: 13px; min-height: 38px; padding: 6px 10px; }
+      .exam-tab .tab-count { font-size: 12px; }
+      .dua-card { padding: 26px 30px; }
+      .hero-card { padding: 28px 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="duas.html" aria-label="Study and exam duas">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Database Security</span>
+          <span class="brand-sub ar" dir="rtl" lang="ar">أدعية المذاكرة والامتحان</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+        <button type="button" class="icon-btn danger" id="reset-btn" aria-label="Reset read progress">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          <span class="btn-label">Reset</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-seg" id="prog-read" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="exam-switcher" aria-label="Switch exam">
+      <a class="exam-tab" href="index.html"><span>Fall 2025</span><span class="tab-count tabular">(50)</span></a>
+      <a class="exam-tab" href="trial-exam-2.html"><span>Trial 2</span><span class="tab-count tabular">(66)</span></a>
+      <a class="exam-tab" href="mistakes-retest.html"><span>Mistakes</span><span class="tab-count tabular">(32)</span></a>
+      <a class="exam-tab active ar" href="duas.html" aria-current="page" lang="ar"><span>أدعية</span><span class="tab-count tabular">(14)</span></a>
+    </nav>
+
+    <section class="hero-card" dir="rtl" lang="ar">
+      <h1 class="hero-title ar">أدعية المذاكرة ودخول الامتحان</h1>
+      <p class="hero-sub ar">اقرأها بهدوء قبل المذاكرة وفي الطريق للامتحان — بالتوفيق بإذن الله.</p>
+      <div dir="ltr" style="display:flex; justify-content:center;">
+        <span class="stat-pill tabular" id="progress-pill">0 / 14 read</span>
+      </div>
+    </section>
+
+    <div class="controls-bar">
+      <div class="mode-pills" role="tablist" aria-label="Display mode">
+        <button type="button" class="mode-btn active" id="mode-all" role="tab" aria-selected="true">All 14</button>
+        <button type="button" class="mode-btn" id="mode-focus" role="tab" aria-selected="false">One by one</button>
+      </div>
+
+      <div class="right-controls">
+        <button type="button" class="size-btn" id="font-dec" aria-label="Decrease Arabic text size">A-</button>
+        <button type="button" class="size-btn" id="font-inc" aria-label="Increase Arabic text size">A+</button>
+      </div>
+    </div>
+
+    <div id="duas-mount"></div>
+
+    <section class="reminder-card" dir="rtl" lang="ar" aria-label="تذكير بقراءة سورة يس">
+      <span class="reminder-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </span>
+      <p class="reminder-text ar">متنسوش قراءة سورة يس</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "dbsec_duas_v1";
+      const THEME_KEY = "dbsec_theme_v1";
+
+      // Exact transcription from the 3-page PDF screenshots
+      const DUAS = [
+        "«اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً»",
+        "«اللهم إني توكلت عليك، وفوضت أمري إليك، لا ملجأ ولا منجى منك إلا إليك»",
+        "«يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين»، و«اللهم يا جامع الناس ليوم لا ريب فيه اجمع بيني وبين ضالتي».",
+        "«رب أدخلني مدخل صدق، وأخرجني مخرج صدق، واجعل لي من لدنك سلطاناً نصيراً».",
+        "«اللهم إني أسألك فهم النبيين، وحفظ المرسلين، وإلهام الملائكة المقربين».",
+        "ربِّ اشرح لي صدري، ويسّر لي أمري واحلل عقدة من لساني، يفقهوا قولي، بسم الله الفتاح، اللهمّ لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن متى شئت سهلاً، يا أرحم الراحمين. لا إله إلا أنت سبحانك إنّي كنت من الظالمين، يا حي يا قيوم برحمتك أستغيث، رب إنّي مسّني الضرّ وأنت أرحم الراحمين.",
+        "اللهمّ إنّي استودعتك ما قرأت وما حفظت وما تعلّمت، فردّه عند حاجتي إليه، إنك على كل شيء قدير، حسبنا الله ونعم الوكيل.",
+        "لا إله إلا أنت سبحانك إنّي كنت من الظالمين، يا حي يا قيوم برحمتك أستغيث، رب إنّي مسّني الضرّ وأنت أرحم الراحمين.",
+        "اللهم أعوذُ بك أن أَضِلَّ أو أُضَلَّ أو أَزِلَّ أو أُزَلَّ أو أَظْلِمَ أو أُظْلَمَ أو أَجْهَلَ أو يُجْهَلَ عَلَيَّ.",
+        "«اللهم وكلت أمري إليك، وألجأت ظهري إليك، وفوّضت أمري إليك، لا رادّ لفضلك، ولا مانع لعطائك، لا إله إلا أنت سبحانك إني كنت من الظالمين»",
+        "«اللهم إنّي أستودعك ما علمتنيه، وأسألك أن تذكرني به عند حاجتي إليه، وما توفيقي إلا بالله عليه توكلت وإليه أنيب»",
+        "اللهم يسر لي كل صعب وسهل لي كل أمر ووفقني في كل عسير وافتح لي أبواب رحمتك يا الله.",
+        "ربِ افتح عليّ فتوح عبادك العارفين، اللهم انقلني من حولي وقوتي واحفظني إلى حولك وقوتك وحفظك، واجعل لي من لدنك سلطانا نصيرا.",
+        "«اللهم يا معلم موسى علمني، ويا مفهم سليمان فهمني، ويا مؤتي لقمان الحكمة وفصل الخطاب آتني الحكمة وفصل الخطاب»"
+      ];
+
+      const SIZES = [1.08, 1.18, 1.28, 1.42, 1.56];
+
+      const ICONS = {
+        sun: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`,
+        moon: `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`,
+        check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+        copy: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
+        chevLeft: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
+        chevRight: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`
+      };
+
+      function getSharedTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          if (saved === "dark" || saved === "light") return saved;
+        } catch {}
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function saveSharedTheme(theme) { try { localStorage.setItem(THEME_KEY, theme); } catch {} }
+
+      function loadState() {
+        const fb = { read: {}, mode: "all", idx: 0, sizeIdx: 2, theme: getSharedTheme() };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fb;
+          const p = JSON.parse(raw);
+          return {
+            read: p.read && typeof p.read === "object" ? p.read : {},
+            mode: p.mode === "focus" ? "focus" : "all",
+            idx: Number.isInteger(p.idx) && p.idx >= 0 && p.idx < DUAS.length ? p.idx : 0,
+            sizeIdx: Number.isInteger(p.sizeIdx) && p.sizeIdx >= 0 && p.sizeIdx < SIZES.length ? p.sizeIdx : 2,
+            theme: getSharedTheme()
+          };
+        } catch { return fb; }
+      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+
+      let state = loadState();
+      let toastTimer = null;
+
+      const els = {
+        themeMeta: document.getElementById("theme-color-meta"),
+        themeBtn: document.getElementById("theme-btn"),
+        themeIcon: document.getElementById("theme-icon"),
+        resetBtn: document.getElementById("reset-btn"),
+        progRead: document.getElementById("prog-read"),
+        progressPill: document.getElementById("progress-pill"),
+        modeAll: document.getElementById("mode-all"),
+        modeFocus: document.getElementById("mode-focus"),
+        fontDec: document.getElementById("font-dec"),
+        fontInc: document.getElementById("font-inc"),
+        mount: document.getElementById("duas-mount"),
+        toast: document.getElementById("toast")
+      };
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2000);
+      }
+
+      function applyThemeAndSize() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        const isDark = state.theme === "dark";
+        els.themeIcon.innerHTML = isDark ? ICONS.sun : ICONS.moon;
+        els.themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        els.themeMeta.setAttribute("content", isDark ? "#0E0F12" : "#F5F5F7");
+        document.documentElement.style.setProperty("--dua-size", `${SIZES[state.sizeIdx]}rem`);
+      }
+
+      function readCount() {
+        return Object.keys(state.read).filter(k => state.read[k]).length;
+      }
+
+      function buildCard(text, i, isFocus = false) {
+        const done = !!state.read[i];
+        return `
+          <article class="dua-card${done ? " is-read" : ""}${isFocus ? " anim-fade" : ""}">
+            <div class="dua-card-top">
+              <span class="dua-num tabular">${i + 1} / ${DUAS.length}</span>
+              <div class="dua-actions">
+                <button type="button" class="mini-btn" data-copy="${i}" aria-label="Copy dua ${i + 1}">
+                  ${ICONS.copy}<span>Copy</span>
+                </button>
+                <button type="button" class="mini-btn${done ? " checked" : ""}" data-read="${i}" aria-pressed="${done}">
+                  ${ICONS.check}<span>${done ? "Read" : "Mark read"}</span>
+                </button>
+              </div>
+            </div>
+            <p class="dua-text ar" dir="rtl" lang="ar">${esc(text)}</p>
+            ${isFocus ? `
+              <div class="focus-nav">
+                <button type="button" class="btn" id="prev-dua" ${i === 0 ? "disabled" : ""}>${ICONS.chevLeft} Prev</button>
+                <button type="button" class="btn btn-emerald" id="next-dua">${i === DUAS.length - 1 ? "Done — All 14" : "Next"} ${i === DUAS.length - 1 ? ICONS.check : ICONS.chevRight}</button>
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }
+
+      function render() {
+        applyThemeAndSize();
+        const done = readCount();
+        els.progRead.style.width = `${(done / DUAS.length) * 100}%`;
+        els.progressPill.textContent = `${done} / ${DUAS.length} read`;
+
+        const isAll = state.mode === "all";
+        els.modeAll.classList.toggle("active", isAll);
+        els.modeAll.setAttribute("aria-selected", String(isAll));
+        els.modeFocus.classList.toggle("active", !isAll);
+        els.modeFocus.setAttribute("aria-selected", String(!isAll));
+
+        if (isAll) {
+          els.mount.innerHTML = `<div class="duas-list">${DUAS.map((t, i) => buildCard(t, i, false)).join("")}</div>`;
+        } else {
+          els.mount.innerHTML = buildCard(DUAS[state.idx], state.idx, true);
+        }
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Copied dua");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); showToast("Copied dua"); }
+          catch { showToast("Could not copy"); }
+          document.body.removeChild(ta);
+        }
+      }
+
+      els.themeBtn.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        saveSharedTheme(state.theme); saveState(); applyThemeAndSize();
+      });
+
+      els.resetBtn.addEventListener("click", () => {
+        state.read = {}; state.idx = 0; saveState(); render();
+        showToast("Read progress reset");
+      });
+
+      els.modeAll.addEventListener("click", () => { state.mode = "all"; saveState(); render(); });
+      els.modeFocus.addEventListener("click", () => { state.mode = "focus"; saveState(); render(); });
+
+      els.fontDec.addEventListener("click", () => {
+        if (state.sizeIdx > 0) { state.sizeIdx--; saveState(); applyThemeAndSize(); }
+      });
+      els.fontInc.addEventListener("click", () => {
+        if (state.sizeIdx < SIZES.length - 1) { state.sizeIdx++; saveState(); applyThemeAndSize(); }
+      });
+
+      els.mount.addEventListener("click", e => {
+        const readBtn = e.target.closest("[data-read]");
+        if (readBtn) {
+          const i = Number(readBtn.dataset.read);
+          state.read[i] = !state.read[i];
+          saveState(); render();
+          return;
+        }
+        const copyBtn = e.target.closest("[data-copy]");
+        if (copyBtn) {
+          copyText(DUAS[Number(copyBtn.dataset.copy)]);
+          return;
+        }
+        if (e.target.closest("#prev-dua") && state.idx > 0) {
+          state.idx--; saveState(); render(); return;
+        }
+        if (e.target.closest("#next-dua")) {
+          state.read[state.idx] = true;
+          if (state.idx < DUAS.length - 1) { state.idx++; saveState(); render(); }
+          else { state.mode = "all"; saveState(); render(); showToast("All 14 duas completed!"); }
+        }
+      });
+
+      document.addEventListener("keydown", e => {
+        if (state.mode !== "focus") return;
+        if (e.key === "ArrowRight" && state.idx < DUAS.length - 1) { state.idx++; saveState(); render(); }
+        if (e.key === "ArrowLeft" && state.idx > 0) { state.idx--; saveState(); render(); }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
