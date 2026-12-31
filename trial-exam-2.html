@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F5F7" id="theme-color-meta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Database Security — Final Trial Exam 2 (Model B)</title>
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #EFEFF4;
+      --bg-glass: rgba(245, 245, 247, 0.78);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --text: #1D1D1F;
+      --text-secondary: #515154;
+      --text-muted: #6E6E73;
+
+      --accent: #0071E3;
+      --accent-hover: #0066CC;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+      --accent-ring: rgba(0, 113, 227, 0.35);
+
+      --success: #15803D;
+      --success-solid: #16A34A;
+      --success-soft: rgba(22, 163, 74, 0.10);
+      --success-border: rgba(22, 163, 74, 0.42);
+
+      --danger: #B91C1C;
+      --danger-solid: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --danger-border: rgba(220, 38, 38, 0.40);
+
+      --warn: #B45309;
+      --warn-solid: #D97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --warn-border: rgba(217, 119, 6, 0.38);
+
+      --essay-bg: rgba(99, 102, 241, 0.10);
+      --essay-border: rgba(99, 102, 241, 0.28);
+      --essay-text: #4338CA;
+
+      --code-bg: #16181D;
+      --code-border: rgba(255, 255, 255, 0.08);
+      --code-header: #1E2128;
+      --code-text: #E5E7EB;
+      --code-muted: #8B92A0;
+      --code-kw: #7CC4FA;
+      --code-obj: #FDE68A;
+      --code-str: #86EFAC;
+      --code-fn: #C4B5FD;
+      --code-blank: #FBBF24;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+
+      --radius-card: 24px;
+      --radius-inner: 14px;
+      --radius-pill: 999px;
+      --header-h: 64px;
+      --bottom-bar-h: 68px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0E0F12;
+      --bg-elevated: #16181D;
+      --bg-subtle: #1F2229;
+      --bg-glass: rgba(14, 15, 18, 0.78);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F5F5F7;
+      --text-secondary: #D1D1D6;
+      --text-muted: #98989F;
+
+      --accent: #2997FF;
+      --accent-hover: #40A3FF;
+      --accent-soft: rgba(41, 151, 255, 0.14);
+      --accent-ring: rgba(41, 151, 255, 0.45);
+
+      --success: #4ADE80;
+      --success-solid: #22C55E;
+      --success-soft: rgba(34, 197, 94, 0.13);
+      --success-border: rgba(74, 222, 128, 0.42);
+
+      --danger: #F87171;
+      --danger-solid: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.13);
+      --danger-border: rgba(248, 113, 113, 0.42);
+
+      --warn: #FBBF24;
+      --warn-solid: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.38);
+
+      --essay-bg: rgba(129, 140, 248, 0.16);
+      --essay-border: rgba(165, 180, 252, 0.30);
+      --essay-text: #C7D2FE;
+
+      --code-bg: #0B0C0F;
+      --code-border: rgba(255, 255, 255, 0.10);
+      --code-header: #14161B;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    button, a {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ==================== HEADER ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      height: var(--header-h);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      text-align: left;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 550;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .icon-btn:hover { background: var(--bg-subtle); color: var(--text); }
+    .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+    .icon-btn .btn-label { display: none; }
+
+    .progress-rail {
+      position: relative;
+      height: 3px;
+      width: 100%;
+      background: var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-seg {
+      height: 100%;
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-seg.correct { background: var(--success-solid); }
+    .progress-seg.wrong { background: var(--danger-solid); }
+
+    /* ==================== MAIN ==================== */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 16px calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 28px);
+    }
+
+    /* Exam Switcher (links both exam pages) */
+    .exam-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 16px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .exam-tab {
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exam-tab:hover { color: var(--text); }
+
+    .exam-tab.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    /* Stats & Filter Strip */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .score-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-pill .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .stat-pill.correct { color: var(--success); }
+    .stat-pill.correct .dot { background: var(--success-solid); }
+    .stat-pill.wrong { color: var(--danger); }
+    .stat-pill.wrong .dot { background: var(--danger-solid); }
+
+    .results-link {
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 150ms ease;
+    }
+    .results-link:hover { background: var(--accent-soft); }
+
+    .filter-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 550;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip:active { transform: scale(0.97); }
+    .chip.active { background: var(--text); color: var(--bg-elevated); border-color: var(--text); }
+    .chip.active.essay-chip { background: var(--essay-text); border-color: var(--essay-text); color: #FFFFFF; }
+    html[data-theme="dark"] .chip.active.essay-chip { background: #6366F1; border-color: #6366F1; color: #FFFFFF; }
+    .chip-count { font-size: 11.5px; font-weight: 600; opacity: 0.72; }
+
+    /* ==================== QUESTION CARD ==================== */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      touch-action: pan-y;
+    }
+
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInLeft  { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeUp       { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .anim-next { animation: slideInRight 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-prev { animation: slideInLeft 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-fade { animation: fadeUp 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 36px;
+    }
+
+    .q-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .q-pos { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-part { background: var(--bg-subtle); color: var(--text-secondary); }
+    .badge-essay { background: var(--essay-bg); color: var(--essay-text); border: 1px solid var(--essay-border); }
+
+    .flag-btn {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .flag-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .flag-btn:active { transform: scale(0.94); }
+    .flag-btn[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+
+    /* Context Blocks (SQL code or Employee table for Essay 1b / 2a / 2b) */
+    .figure-box {
+      margin-bottom: 18px;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+    }
+
+    .figure-header {
+      width: 100%;
+      background: var(--code-header);
+      border: 0;
+      border-bottom: 1px solid var(--code-border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--code-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .figure-header .fig-sub { color: var(--code-muted); font-weight: 500; margin-left: 6px; }
+    .figure-header .chev { color: var(--code-muted); transition: transform 200ms ease; display: inline-flex; }
+    .figure-box[data-open="false"] .figure-header { border-bottom-color: transparent; }
+    .figure-box[data-open="false"] .figure-header .chev { transform: rotate(-90deg); }
+    .figure-box[data-open="false"] .figure-body { display: none; }
+
+    .figure-body {
+      margin: 0;
+      padding: 12px 0;
+      overflow-x: auto;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--code-text);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+
+    .sql-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 1px 12px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .sql-line:hover { background: rgba(255, 255, 255, 0.04); }
+    .sql-ln {
+      user-select: none;
+      width: 20px;
+      flex-shrink: 0;
+      color: var(--code-muted);
+      font-variant-numeric: tabular-nums;
+      opacity: 0.7;
+    }
+    .sql-code { flex: 1; min-width: 0; }
+    .tok-kw { color: var(--code-kw); font-weight: 600; }
+    .tok-obj { color: var(--code-obj); }
+    .tok-str { color: var(--code-str); }
+    .tok-fn { color: var(--code-fn); }
+    .tok-cmt { color: var(--code-muted); font-style: italic; }
+    .tok-blank {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px dashed rgba(251, 191, 36, 0.55);
+      color: var(--code-blank);
+      font-weight: 700;
+    }
+    .tok-blank.active-blank {
+      background: rgba(251, 191, 36, 0.30);
+      border-style: solid;
+      border-color: var(--code-blank);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.22);
+    }
+
+    /* Multilevel table card for Essay 1b */
+    .table-card {
+      margin-bottom: 18px;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .table-card-head {
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    .ml-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      white-space: nowrap;
+    }
+
+    .ml-table th, .ml-table td {
+      padding: 8px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ml-table th {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+    }
+
+    .ml-table tr:last-child td { border-bottom: 0; }
+    .ml-table td.hl-row { font-weight: 600; color: var(--text); }
+    .lvl-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    /* Question Prompt */
+    .q-text {
+      margin: 0 0 20px;
+      font-size: clamp(1.04rem, 2.4vw, 1.22rem);
+      font-weight: 600;
+      line-height: 1.48;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .q-text code,
+    .opt-text code,
+    .feedback-reason code,
+    .feedback-extra code {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.87em;
+      background: var(--bg-subtle);
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      word-break: break-word;
+    }
+
+    /* Options */
+    .options { display: flex; flex-direction: column; gap: 10px; }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 13px 15px;
+      border-radius: var(--radius-inner);
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+    }
+    .opt-btn:not(:disabled):hover { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn:not(:disabled):active { transform: scale(0.988); }
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .opt-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .opt-text { font-size: 14.5px; font-weight: 500; line-height: 1.45; word-break: break-word; }
+    .opt-status-icon { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
+
+    .opt-btn.is-correct { border-color: var(--success-border); background: var(--success-soft); }
+    .opt-btn.is-correct .opt-letter { background: var(--success-solid); border-color: var(--success-solid); color: #FFFFFF; }
+    .opt-btn.is-correct .opt-status-icon { color: var(--success); }
+
+    .opt-btn.is-wrong { border-color: var(--danger-border); background: var(--danger-soft); }
+    .opt-btn.is-wrong .opt-letter { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
+    .opt-btn.is-wrong .opt-status-icon { color: var(--danger); }
+
+    .opt-btn.is-dimmed { opacity: 0.56; }
+
+    /* Feedback */
+    .feedback {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: var(--radius-inner);
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      animation: fadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .feedback.correct { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback.wrong { background: var(--danger-soft); border-color: var(--danger-border); }
+
+    .feedback-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+    .feedback.correct .feedback-icon { background: var(--success-solid); color: #FFFFFF; }
+    .feedback.wrong .feedback-icon { background: var(--danger-solid); color: #FFFFFF; }
+
+    .feedback-body { flex: 1; min-width: 0; }
+    .feedback-title { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
+    .feedback.correct .feedback-title { color: var(--success); }
+    .feedback.wrong .feedback-title { color: var(--danger); }
+    .feedback-reason { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
+    .feedback-extra { margin-top: 6px; font-size: 12.5px; color: var(--text-muted); line-height: 1.48; }
+
+    .change-answer-btn {
+      margin-top: 8px;
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .change-answer-btn:hover { color: var(--text); }
+
+    /* Desktop Card Footer */
+    .card-nav {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    .btn:not(:disabled):hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .btn:not(:disabled):active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn-primary:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-danger { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
+    .btn-danger:not(:disabled):hover { filter: brightness(0.93); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--bg-subtle); color: var(--text); }
+
+    .kbd-hint {
+      display: none;
+      margin-top: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .kbd-hint kbd {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      margin-right: 3px;
+    }
+
+    /* Mobile Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-bar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bb-btn {
+      min-height: 46px;
+      min-width: 46px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .bb-btn:disabled { opacity: 0.35; }
+    .bb-btn.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .bb-grid-btn {
+      min-height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Empty & Summary Views */
+    .empty-card, .summary-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 32px 22px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .empty-icon {
+      width: 56px; height: 56px; margin: 0 auto 14px;
+      border-radius: 16px; background: var(--bg-subtle); color: var(--text-muted);
+      display: grid; place-items: center;
+    }
+    .empty-title { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+    .empty-desc { margin: 0 0 20px; font-size: 14px; color: var(--text-muted); }
+
+    .ring-wrap { position: relative; width: 148px; height: 148px; margin: 0 auto 16px; }
+    .ring-svg { width: 148px; height: 148px; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--bg-subtle); stroke-width: 11; }
+    .ring-fill { fill: none; stroke: var(--accent); stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-pct { font-size: 32px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; }
+    .ring-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+
+    .summary-title { margin: 0 0 4px; font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
+    .summary-sub { margin: 0 0 22px; font-size: 14px; color: var(--text-muted); }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; text-align: left; }
+    .sum-stat { padding: 13px 14px; border-radius: var(--radius-inner); background: var(--bg-subtle); border: 1px solid var(--border); }
+    .sum-stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-bottom: 3px; }
+    .sum-stat-val { font-size: 20px; font-weight: 700; }
+    .sum-stat-val.correct { color: var(--success); }
+    .sum-stat-val.wrong { color: var(--danger); }
+
+    .scope-compare { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 22px; text-align: left; }
+    .scope-row {
+      padding: 12px 14px; border-radius: var(--radius-inner); border: 1px solid var(--border);
+      background: var(--bg-elevated); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .scope-row-title { font-size: 13.5px; font-weight: 600; }
+    .scope-row-sub { font-size: 12px; color: var(--text-muted); }
+    .scope-row-score { font-size: 15px; font-weight: 700; white-space: nowrap; }
+
+    .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .review-list-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .review-list-header {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .review-list-header h3 { margin: 0; font-size: 15px; font-weight: 700; }
+
+    .review-item {
+      width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--border);
+      padding: 13px 18px; display: flex; align-items: flex-start; gap: 12px; text-align: left;
+      transition: background-color 140ms ease;
+    }
+    .review-item:last-child { border-bottom: 0; }
+    .review-item:hover { background: var(--bg-subtle); }
+    .rev-badge {
+      flex-shrink: 0; width: 38px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center; font-size: 12px; font-weight: 700;
+      background: var(--bg-subtle); color: var(--text-muted);
+    }
+    .rev-badge.correct { background: var(--success-soft); color: var(--success); }
+    .rev-badge.wrong { background: var(--danger-soft); color: var(--danger); }
+    .rev-body { flex: 1; min-width: 0; }
+    .rev-q {
+      font-size: 13.5px; font-weight: 550; color: var(--text); line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .rev-meta { margin-top: 3px; font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; }
+    .rev-essay { color: var(--essay-text); font-weight: 600; }
+
+    /* ==================== SHEETS / MODALS ==================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+    .overlay[hidden] { display: none; }
+    html[data-theme="dark"] .overlay { background: rgba(0, 0, 0, 0.66); }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+
+    .sheet {
+      width: 100%; max-width: 620px; max-height: 86dvh;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 26px 26px 0 0; box-shadow: var(--shadow-modal);
+      display: flex; flex-direction: column;
+      transform: translateY(28px);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .overlay.open .sheet { transform: translateY(0); }
+    .sheet.dialog { max-width: 420px; }
+    .sheet-grabber { width: 38px; height: 4px; border-radius: 2px; background: var(--border-strong); margin: 10px auto 2px; flex-shrink: 0; }
+    .sheet-header {
+      padding: 12px 18px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+    }
+    .sheet-title { margin: 0; font-size: 16.5px; font-weight: 700; }
+    .sheet-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .sheet-body {
+      padding: 16px 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .sheet-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      border-radius: 0 0 26px 26px;
+    }
+    .sheet-footer-meta { font-size: 13px; font-weight: 550; color: var(--text-muted); }
+
+    .btn-reset-sm {
+      min-height: 40px; padding: 0 14px; border-radius: 11px;
+      border: 1px solid var(--danger-border); background: var(--danger-soft); color: var(--danger);
+      font-size: 13px; font-weight: 650; display: inline-flex; align-items: center; gap: 6px;
+      transition: background-color 140ms ease, transform 120ms ease;
+    }
+    .btn-reset-sm:hover { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
+    .btn-reset-sm:active { transform: scale(0.96); }
+
+    .map-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .map-stat {
+      padding: 10px 8px; border-radius: 14px; border: 1.5px solid var(--border);
+      background: var(--bg-subtle); text-align: center; display: flex; flex-direction: column;
+      align-items: center; gap: 2px;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+    }
+    .map-stat:active { transform: scale(0.96); }
+    .map-stat-num { font-size: 20px; font-weight: 750; line-height: 1.1; display: inline-flex; align-items: center; gap: 4px; }
+    .map-stat-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .map-stat.correct .map-stat-num { color: var(--success); }
+    .map-stat.wrong .map-stat-num { color: var(--danger); }
+    .map-stat.left .map-stat-num { color: var(--text-secondary); }
+    .map-stat.active.correct { background: var(--success-soft); border-color: var(--success-solid); box-shadow: 0 0 0 2px var(--success-soft); }
+    .map-stat.active.wrong { background: var(--danger-soft); border-color: var(--danger-solid); box-shadow: 0 0 0 2px var(--danger-soft); }
+    .map-stat.active.left { background: var(--bg-elevated); border-color: var(--text); box-shadow: 0 0 0 2px var(--border); }
+
+    .map-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+    .map-filters::-webkit-scrollbar { display: none; }
+    .map-chip {
+      flex-shrink: 0; min-height: 32px; padding: 0 11px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-secondary);
+      font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .map-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .map-chip.active { background: var(--text); color: var(--bg-elevated); border-color: var(--text); }
+
+    .map-empty {
+      padding: 28px 16px; text-align: center; color: var(--text-muted); font-size: 13.5px;
+      border-radius: 14px; background: var(--bg-subtle); border: 1px dashed var(--border-strong); margin-top: 4px;
+    }
+    .map-empty button {
+      margin-top: 10px; background: none; border: 0; color: var(--accent);
+      font-weight: 650; font-size: 13px; text-decoration: underline; text-underline-offset: 2px;
+    }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px; font-size: 11.5px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--border-strong); background: var(--bg-subtle); }
+    .legend-swatch.correct { background: var(--success-solid); border-color: var(--success-solid); }
+    .legend-swatch.wrong { background: var(--danger-solid); border-color: var(--danger-solid); }
+    .legend-swatch.current { background: transparent; border: 2px solid var(--accent); }
+    .legend-swatch.essay { background: var(--essay-bg); border: 1.5px solid var(--essay-border); }
+    .legend-swatch.flag { background: var(--warn-solid); border-color: var(--warn-solid); border-radius: 50%; }
+
+    .nav-group-label {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-muted); margin: 14px 0 8px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-group-label:first-child { margin-top: 0; }
+
+    .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .q-tile {
+      position: relative; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle); color: var(--text-secondary);
+      font-size: 13.5px; font-weight: 700; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1px; line-height: 1;
+      transition: transform 110ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+    .q-tile .tile-status { font-size: 10px; font-weight: 800; line-height: 1; opacity: 0.92; }
+    .q-tile:hover { border-color: var(--accent); }
+    .q-tile:active { transform: scale(0.94); }
+    .q-tile.is-essay:not(.is-correct):not(.is-wrong) { background: var(--essay-bg); border-color: var(--essay-border); color: var(--essay-text); }
+    .q-tile.is-correct { background: rgba(22, 163, 74, 0.16); border-color: var(--success-solid); color: var(--success); }
+    .q-tile.is-wrong { background: rgba(220, 38, 38, 0.16); border-color: var(--danger-solid); color: var(--danger); }
+    html[data-theme="dark"] .q-tile.is-correct { background: rgba(34, 197, 94, 0.22); }
+    html[data-theme="dark"] .q-tile.is-wrong { background: rgba(239, 68, 68, 0.22); }
+    .q-tile.is-current { box-shadow: 0 0 0 2.5px var(--accent); border-color: var(--accent); }
+    .q-tile.is-current:not(.is-correct):not(.is-wrong) { color: var(--accent); }
+    .q-tile .tile-flag { position: absolute; top: 4px; right: 4px; width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--warn-solid); }
+    .q-tile .tile-essay-dot { position: absolute; top: 4px; left: 4px; width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--essay-text); opacity: 0.8; }
+
+    .dialog-text { margin: 0 0 18px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.55; }
+    .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .toast {
+      position: fixed; left: 50%;
+      bottom: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 14px);
+      transform: translate(-50%, 16px); z-index: 70; padding: 10px 16px;
+      border-radius: var(--radius-pill); background: var(--text); color: var(--bg-elevated);
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-modal);
+      opacity: 0; pointer-events: none; transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (min-width: 768px) {
+      .container { padding: 24px 24px 56px; }
+      .icon-btn .btn-label { display: inline; }
+      .card { padding: 32px; }
+      .card-nav { display: flex; }
+      .kbd-hint { display: flex; }
+      .bottom-bar { display: none; }
+      .toast { bottom: 28px; }
+      .summary-grid { grid-template-columns: repeat(4, 1fr); }
+      .scope-compare { grid-template-columns: 1fr 1fr; }
+      .overlay { align-items: center; padding: 24px; }
+      .sheet { border-radius: 26px; transform: scale(0.96) translateY(10px); }
+      .overlay.open .sheet { transform: scale(1) translateY(0); }
+      .sheet-grabber { display: none; }
+      .q-grid { grid-template-columns: repeat(10, 1fr); }
+      .q-tile { min-height: 44px; }
+      .figure-body { font-size: 12.5px; line-height: 1.65; }
+      .sql-line { padding: 0 14px; white-space: pre; }
+      .sql-ln { width: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="home-btn" aria-label="Go to current question">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Database Security</span>
+          <span class="brand-sub">Trial Exam 2 · Model B</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="open-map-btn" aria-label="Open question navigator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span class="btn-label tabular" id="map-btn-count">Questions</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+
+        <button type="button" class="icon-btn danger" id="reset-btn" aria-label="Reset exam">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span class="btn-label">Reset</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-seg correct" id="prog-correct" style="width: 0%"></div>
+      <div class="progress-seg wrong" id="prog-wrong" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <nav class="exam-switcher" aria-label="Switch exam">
+      <a class="exam-tab" href="index.html">Fall 2025 Final <span class="tabular">(50)</span></a>
+      <a class="exam-tab active" href="trial-exam-2.html" aria-current="page">Trial Exam 2 <span class="tabular">(66)</span></a>
+    </nav>
+
+    <section class="toolbar" aria-label="Progress and filters">
+      <div class="stats-row">
+        <div class="score-chips tabular" id="stats-chips"></div>
+        <button type="button" class="results-link" id="toggle-summary-btn"></button>
+      </div>
+      <div class="filter-strip" id="filter-strip" role="tablist" aria-label="Filter questions"></div>
+    </section>
+
+    <div id="view-mount"></div>
+
+    <div class="kbd-hint" id="kbd-hint" aria-hidden="true">
+      <span><kbd>A–D</kbd> / <kbd>1–4</kbd> Answer</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+      <span><kbd>F</kbd> Flag</span>
+      <span><kbd>G</kbd> Question map</span>
+    </div>
+  </main>
+
+  <nav class="bottom-bar" id="bottom-bar" aria-label="Question navigation">
+    <div class="bottom-bar-inner">
+      <button type="button" class="bb-btn" id="bb-prev" aria-label="Previous question">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Prev</span>
+      </button>
+
+      <button type="button" class="bb-grid-btn tabular" id="bb-map" aria-label="Jump to any question">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span id="bb-map-label">1 / 66</span>
+      </button>
+
+      <button type="button" class="bb-btn primary" id="bb-next" aria-label="Next question">
+        <span id="bb-next-label">Next</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Question Navigator Sheet -->
+  <div class="overlay" id="map-overlay" role="dialog" aria-modal="true" aria-labelledby="map-title" hidden>
+    <div class="sheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 class="sheet-title" id="map-title">Question Navigator</h2>
+          <div class="sheet-sub tabular" id="map-sub">0 of 66 answered</div>
+        </div>
+        <button type="button" class="icon-btn" id="close-map-btn" aria-label="Close question navigator">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="map-stats tabular" id="map-stats"></div>
+        <div class="map-filters" id="map-filters" role="tablist" aria-label="Filter navigator tiles"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-swatch current"></span>Current</span>
+          <span class="legend-item"><span class="legend-swatch correct"></span>Correct (✓)</span>
+          <span class="legend-item"><span class="legend-swatch wrong"></span>Wrong (✗)</span>
+          <span class="legend-item"><span class="legend-swatch"></span>Left</span>
+          <span class="legend-item"><span class="legend-swatch essay"></span>Essay MCQ</span>
+          <span class="legend-item"><span class="legend-swatch flag"></span>Flagged</span>
+        </div>
+        <div id="map-groups"></div>
+      </div>
+      <div class="sheet-footer">
+        <span class="sheet-footer-meta tabular" id="map-footer-meta">0 answered · 66 left</span>
+        <button type="button" class="btn-reset-sm" id="map-reset-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Dialog -->
+  <div class="overlay" id="reset-overlay" role="dialog" aria-modal="true" aria-labelledby="reset-title" hidden>
+    <div class="sheet dialog">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 class="sheet-title" id="reset-title">Reset Trial Exam 2?</h2>
+        </div>
+        <button type="button" class="icon-btn" id="close-reset-btn" aria-label="Cancel reset">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <p class="dialog-text">
+          This will clear all saved answers and flagged questions across all 66 questions in Trial Exam 2 and take you back to <strong>Q1</strong>.
+        </p>
+        <div class="dialog-actions">
+          <button type="button" class="btn" id="cancel-reset-btn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirm-reset-btn">Reset All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "dbsec_trial_exam_2_model_b_v1";
+      const THEME_KEY = "dbsec_theme_v1";
+
+      // Context snippets for Part 2 Essay-as-MCQ questions
+      const CONTEXTS = {
+        essay1b: {
+          type: "table",
+          title: "Given Table — Employee(EmpID, C_EmpID, Name, C_Name, Salary, C_Salary, TC)",
+          rows: [
+            { EmpID: "301", C_EmpID: "U", Name: "Omar", C_Name: "U", Salary: "6000",  C_Salary: "C",  TC: "C" },
+            { EmpID: "302", C_EmpID: "S", Name: "Mona", C_Name: "S", Salary: "12000", C_Salary: "TS", TC: "TS" }
+          ]
+        },
+        essay2a: {
+          type: "sql",
+          title: "Essay 2(a) — Safe ETL Column Whitelisting",
+          sub: "dbo.SafeETL_EmployeeReport",
+          lines: [
+            `<span class="tok-kw">CREATE PROCEDURE</span> <span class="tok-obj">dbo.SafeETL_EmployeeReport</span>`,
+            `<span class="tok-kw">AS</span>`,
+            `<span class="tok-kw">BEGIN</span>`,
+            `    <span class="tok-kw">DECLARE</span> @ApprovedCols <span class="tok-kw">TABLE</span> (ColName <span class="tok-kw">NVARCHAR</span>(100));`,
+            `    <span class="tok-kw">INSERT INTO</span> @ApprovedCols <span class="tok-kw">VALUES</span> <span class="tok-blank" data-b="1">___(1)___</span>;`,
+            ``,
+            `    <span class="tok-kw">IF EXISTS</span> (`,
+            `        <span class="tok-kw">SELECT</span> c.name`,
+            `        <span class="tok-kw">FROM</span> sys.<span class="tok-blank" data-b="2">___(2)___</span> c`,
+            `        <span class="tok-kw">WHERE</span> c.object_id = <span class="tok-fn">OBJECT_ID</span>(<span class="tok-str">'dbo.EmployeeData'</span>)`,
+            `          <span class="tok-kw">AND</span> c.name <span class="tok-kw">NOT IN</span> (<span class="tok-kw">SELECT</span> ColName <span class="tok-kw">FROM</span> <span class="tok-blank" data-b="3">___(3)___</span>)`,
+            `    )`,
+            `        <span class="tok-kw">PRINT</span> <span class="tok-str">'WARNING: Sensitive columns exist. Only approved columns will be copied.'</span>;`,
+            ``,
+            `    <span class="tok-kw">SELECT</span> <span class="tok-blank" data-b="4">___(4)___</span>`,
+            `    <span class="tok-kw">INTO</span> <span class="tok-obj">dbo.PublicEmployeeReport</span>`,
+            `    <span class="tok-kw">FROM</span> <span class="tok-obj">dbo.EmployeeData</span>;`,
+            `<span class="tok-kw">END</span>;`
+          ]
+        },
+        essay2b: {
+          type: "sql",
+          title: "Essay 2(b) — 3-Step K-Safe Defense (k = 4)",
+          sub: "dbo.Grades(StudentID, Name, Course, Section, Grade)",
+          lines: [
+            `<span class="tok-cmt">-- 1. Create k-safe view (avoid integer division!)</span>`,
+            `<span class="tok-kw">CREATE VIEW</span> <span class="tok-obj">dbo.Avg_DB101_A_KSafe</span> <span class="tok-kw">AS</span>`,
+            `<span class="tok-kw">SELECT</span> <span class="tok-fn">COUNT</span>(*) <span class="tok-kw">AS</span> n,`,
+            `       <span class="tok-kw">CASE WHEN</span> <span class="tok-fn">COUNT</span>(*) &gt;= <span class="tok-blank" data-b="1">___(1a)___</span> <span class="tok-kw">THEN</span> <span class="tok-fn">AVG</span>(Grade * <span class="tok-blank" data-b="1">___(1b)___</span>) <span class="tok-kw">END AS</span> avg_grade`,
+            `<span class="tok-kw">FROM</span> <span class="tok-obj">dbo.Grades</span>`,
+            `<span class="tok-kw">WHERE</span> Course = <span class="tok-str">'DB101'</span> <span class="tok-kw">AND</span> Section = <span class="tok-str">'A'</span>`,
+            `<span class="tok-kw">HAVING</span> <span class="tok-fn">COUNT</span>(*) &gt;= <span class="tok-blank" data-b="1">___(1c)___</span>;`,
+            `<span class="tok-kw">GO</span>`,
+            `<span class="tok-cmt">-- 2. Drop unsafe exclude-one view</span>`,
+            `<span class="tok-kw">DROP VIEW</span> <span class="tok-obj">dbo.Avg_DB101_A_No_Ali</span>;`,
+            `<span class="tok-cmt">-- 3. Stop students from creating new personal views</span>`,
+            `<span class="tok-blank" data-b="2">___(2)___</span> <span class="tok-kw">TO</span> student_role;`
+          ]
+        }
+      };
+
+      // DSC 303 Final Trial Exam 2 — Model B (50 MCQs + 16 Essay-as-MCQ = 66 total)
+      const QUESTIONS = [
+        // ==================== PART 1: MCQs (1–50) ====================
+        {
+          id: 1, section: "mcq",
+          text: "Which threat occurs when an attacker steals a credit card table without altering it?",
+          options: [
+            { id: "a", label: "A", text: "Availability loss" },
+            { id: "b", label: "B", text: "Theft" },
+            { id: "c", label: "C", text: "Deadlock" },
+            { id: "d", label: "D", text: "Fraud" }
+          ],
+          answer: "b", reason: "Theft"
+        },
+        {
+          id: 2, section: "mcq",
+          text: "SELECT * FROM Users WHERE username = 'admin' AND password = '123' OR '1'='1'; demonstrates:",
+          codeInline: true,
+          options: [
+            { id: "a", label: "A", text: "TDE" },
+            { id: "b", label: "B", text: "Column whitelisting" },
+            { id: "c", label: "C", text: "RBAC hierarchy" },
+            { id: "d", label: "D", text: "SQL Injection (auth bypass)" }
+          ],
+          answer: "d", reason: "SQL Injection (auth bypass)"
+        },
+        {
+          id: 3, section: "mcq",
+          text: "Which SQL category includes COMMIT, ROLLBACK, SAVEPOINT?",
+          options: [
+            { id: "a", label: "A", text: "DCL" },
+            { id: "b", label: "B", text: "DML" },
+            { id: "c", label: "C", text: "TCL" },
+            { id: "d", label: "D", text: "DDL" }
+          ],
+          answer: "c", reason: "TCL (Transaction Control Language)"
+        },
+        {
+          id: 4, section: "mcq",
+          text: "In SQL Server, which statement is server-level (run in master)?",
+          options: [
+            { id: "a", label: "A", text: "CREATE LOGIN" },
+            { id: "b", label: "B", text: "CREATE USER" },
+            { id: "c", label: "C", text: "CREATE VIEW" },
+            { id: "d", label: "D", text: "ALTER ROLE" }
+          ],
+          answer: "a", reason: "CREATE LOGIN"
+        },
+        {
+          id: 5, section: "mcq",
+          text: "What are the four main database security countermeasures?",
+          options: [
+            { id: "a", label: "A", text: "Access Control, Inference Control, Flow Control, Encryption" },
+            { id: "b", label: "B", text: "SMK, DMK, Cert, AES" },
+            { id: "c", label: "C", text: "DDL, DML, DCL, TCL" },
+            { id: "d", label: "D", text: "Theft, Fraud, Privacy, SLA" }
+          ],
+          answer: "a", reason: "Access Control, Inference Control, Flow Control, Encryption"
+        },
+        {
+          id: 6, section: "mcq",
+          text: "Study the graph: S→O (10), S→L (20), O→K (30), K→N (40), L→K (50), K→T (60), N→Y (70). At t = 45, how many independent paths support K?",
+          options: [
+            { id: "a", label: "A", text: "2" },
+            { id: "b", label: "B", text: "0" },
+            { id: "c", label: "C", text: "3" },
+            { id: "d", label: "D", text: "1 (from O at t=30)" }
+          ],
+          answer: "d",
+          reason: "1 (from O at t=30)",
+          extra: "At t = 45, L→K (t=50) has not occurred yet, so only S→O(10)→K(30) supports K."
+        },
+        {
+          id: 7, section: "mcq",
+          text: "In Q6, O revokes K (t = 80). Which users lose SELECT?",
+          options: [
+            { id: "a", label: "A", text: "Only K" },
+            { id: "b", label: "B", text: "K, T, N, Y" },
+            { id: "c", label: "C", text: "N and Y" },
+            { id: "d", label: "D", text: "K and T" }
+          ],
+          answer: "c",
+          reason: "N and Y",
+          extra: "K stays supported via S→L(20)→K(50), and T stays supported since K→T(60) happened after L→K(50). N (t=40) and Y (t=70 via N) only depended on the revoked O→K(30) grant."
+        },
+        {
+          id: 8, section: "mcq",
+          text: "Given FDs: Title → Grade, Dept, Grade → Bonus. Which Armstrong axioms prove Dept, Title → Bonus?",
+          options: [
+            { id: "a", label: "A", text: "Reflexivity only" },
+            { id: "b", label: "B", text: "Augmentation + Transitivity" },
+            { id: "c", label: "C", text: "Union only" },
+            { id: "d", label: "D", text: "Commutativity + Identity" }
+          ],
+          answer: "b",
+          reason: "Augmentation + Transitivity",
+          extra: "Augment Title → Grade with Dept to get Dept, Title → Dept, Grade; then apply Transitivity with Dept, Grade → Bonus."
+        },
+        {
+          id: 9, section: "mcq",
+          text: "A class of 5 students has average 82.0. After removing Mona, the 4 remaining students have average 80.0. What is Mona's grade?",
+          options: [
+            { id: "a", label: "A", text: "86" },
+            { id: "b", label: "B", text: "92" },
+            { id: "c", label: "C", text: "90" },
+            { id: "d", label: "D", text: "84" }
+          ],
+          answer: "c",
+          reason: "90",
+          extra: "Math check: 5 × 82 − 4 × 80 = 410 − 320 = 90."
+        },
+        {
+          id: 10, section: "mcq",
+          text: "Why does a unified error message (THROW 50001) get returned in usp_AvgSalary_Protected even if @ExcludeName isn't in @Dept?",
+          options: [
+            { id: "a", label: "A", text: "To bypass k-anonymity" },
+            { id: "b", label: "B", text: "To fix integer division" },
+            { id: "c", label: "C", text: "To unlock DMK" },
+            { id: "d", label: "D", text: "To prevent a membership side-channel" }
+          ],
+          answer: "d", reason: "To prevent a membership side-channel"
+        },
+        {
+          id: 11, section: "mcq",
+          text: "If all k records in a group have the exact same sensitive value (Salary = 90,000), which weakness occurs?",
+          options: [
+            { id: "a", label: "A", text: "Ownership chain" },
+            { id: "b", label: "B", text: "Homogeneity (solved by l-diversity)" },
+            { id: "c", label: "C", text: "Privilege creep" },
+            { id: "d", label: "D", text: "Read-up" }
+          ],
+          answer: "b", reason: "Homogeneity (solved by l-diversity)"
+        },
+        {
+          id: 12, section: "mcq",
+          text: "Hiding a 1-person Sales department while publishing Total, IT, and HR lets attackers compute Sales. What prevents this?",
+          options: [
+            { id: "a", label: "A", text: "Complementary suppression" },
+            { id: "b", label: "B", text: "NEWID()" },
+            { id: "c", label: "C", text: "WITH GRANT OPTION" },
+            { id: "d", label: "D", text: "RSA" }
+          ],
+          answer: "a", reason: "Complementary suppression"
+        },
+        {
+          id: 13, section: "mcq",
+          text: "Which error message appears when you try to SELECT a view that was dropped (DROP VIEW)?",
+          options: [
+            { id: "a", label: "A", text: "Msg 208 (Invalid object name)" },
+            { id: "b", label: "B", text: "Msg 207" },
+            { id: "c", label: "C", text: "Msg 230" },
+            { id: "d", label: "D", text: "Msg 229" }
+          ],
+          answer: "a", reason: "Msg 208 (Invalid object name)"
+        },
+        {
+          id: 14, section: "mcq",
+          text: "Why does REVERT; need to be in a separate batch (GO) when testing THROW inside EXECUTE AS USER?",
+          options: [
+            { id: "a", label: "A", text: "SQL Server ignores REVERT otherwise" },
+            { id: "b", label: "B", text: "THROW aborts the batch before REVERT executes, leaving you impersonated" },
+            { id: "c", label: "C", text: "GO encrypts the session" },
+            { id: "d", label: "D", text: "REVERT is a DDL command" }
+          ],
+          answer: "b", reason: "THROW aborts the batch before REVERT executes, leaving you impersonated"
+        },
+        {
+          id: 15, section: "mcq",
+          text: "In Lecture 5, what happens if you run SELECT * FROM dbo.PublicNames; as public_role?",
+          options: [
+            { id: "a", label: "A", text: "Automatically joins with PublicSalaries" },
+            { id: "b", label: "B", text: "Returns all GUIDs and names" },
+            { id: "c", label: "C", text: "Only vPublicNames (without IDs) is granted to public_role" },
+            { id: "d", label: "D", text: "Drops AdminMap" }
+          ],
+          answer: "c", reason: "Only vPublicNames (without IDs) is granted to public_role"
+        },
+        {
+          id: 16, section: "mcq",
+          text: "In Lecture 5 Practice.sql, admin1 (admin_role) runs SELECT * FROM dbo.AdminMap;. Result?",
+          options: [
+            { id: "a", label: "A", text: "Returns shuffled salaries" },
+            { id: "b", label: "B", text: "Creates a view" },
+            { id: "c", label: "C", text: "Allowed" },
+            { id: "d", label: "D", text: "Denied (AdminMap is restricted to dbo)" }
+          ],
+          answer: "d", reason: "Denied (AdminMap is restricted to dbo)"
+        },
+        {
+          id: 17, section: "mcq",
+          text: "Why is v_EmployeesAnonymized (AnonID + SalaryBand) strictly pseudonymized instead of fully anonymous?",
+          options: [
+            { id: "a", label: "A", text: "It uses ORDER BY" },
+            { id: "b", label: "B", text: "It uses AES_256" },
+            { id: "c", label: "C", text: "It contains SSN" },
+            { id: "d", label: "D", text: "EmployeeMap can re-identify rows and there is still 1 row per person" }
+          ],
+          answer: "d", reason: "EmployeeMap can re-identify rows and there is still 1 row per person"
+        },
+        {
+          id: 18, section: "mcq",
+          text: "Which flow control threat involves an unauthorized hidden channel using a non-communication system resource?",
+          options: [
+            { id: "a", label: "A", text: "ETL pipeline" },
+            { id: "b", label: "B", text: "Covert channel" },
+            { id: "c", label: "C", text: "Declassification gate" },
+            { id: "d", label: "D", text: "Replication stream" }
+          ],
+          answer: "b", reason: "Covert channel"
+        },
+        {
+          id: 19, section: "mcq",
+          text: "A developer sets an ETL job to extract SELECT id, name, ssn FROM students into a public dashboard table. Which three controls fix ETL leakage?",
+          options: [
+            { id: "a", label: "A", text: "Column whitelisting, Data labeling (conf_level), Least-privilege service account (views only)" },
+            { id: "b", label: "B", text: "Weak passwords, SELECT *, Verbose logs" },
+            { id: "c", label: "C", text: "PUBLIC grant, DENY, ROLLBACK" },
+            { id: "d", label: "D", text: "Dropping PK, FK, and UNIQUE" }
+          ],
+          answer: "a", reason: "Column whitelisting, Data labeling (conf_level), Least-privilege service account (views only)"
+        },
+        {
+          id: 20, section: "mcq",
+          text: "Why does Replication Stream copying production data to a reporting DB pose a Flow Control risk?",
+          options: [
+            { id: "a", label: "A", text: "It creates too many GUIDs" },
+            { id: "b", label: "B", text: "It encrypts logs twice" },
+            { id: "c", label: "C", text: "High-confidentiality data flows downward to low-security systems / insider threats" },
+            { id: "d", label: "D", text: "It prevents COMMIT" }
+          ],
+          answer: "c", reason: "High-confidentiality data flows downward to low-security systems / insider threats"
+        },
+        {
+          id: 21, section: "mcq",
+          text: "What is the purpose of rotating and expiring logs?",
+          options: [
+            { id: "a", label: "A", text: "Making logs permanently public" },
+            { id: "b", label: "B", text: "Replacing SMK" },
+            { id: "c", label: "C", text: "Increasing disk size forever" },
+            { id: "d", label: "D", text: "Limiting exposure if verbose logs are later accessed or leaked" }
+          ],
+          answer: "d", reason: "Limiting exposure if verbose logs are later accessed or leaked"
+        },
+        {
+          id: 22, section: "mcq",
+          text: "Information Flow Control (IFC) works together with approved points where sanitized data can move High → Low, called:",
+          options: [
+            { id: "a", label: "A", text: "Declassification gates" },
+            { id: "b", label: "B", text: "Tracker attacks" },
+            { id: "c", label: "C", text: "Covert channels" },
+            { id: "d", label: "D", text: "Apparent keys" }
+          ],
+          answer: "a", reason: "Declassification gates"
+        },
+        {
+          id: 23, section: "mcq",
+          text: "Which access control model uses job functions (e.g., Cashier, Auditor) as bundles of privileges?",
+          options: [
+            { id: "a", label: "A", text: "MAC" },
+            { id: "b", label: "B", text: "DAC" },
+            { id: "c", label: "C", text: "RBAC" },
+            { id: "d", label: "D", text: "Bell-LaPadula" }
+          ],
+          answer: "c", reason: "RBAC"
+        },
+        {
+          id: 24, section: "mcq",
+          text: "In RBAC, what is privilege creep?",
+          options: [
+            { id: "a", label: "A", text: "Removing PUBLIC" },
+            { id: "b", label: "B", text: "Users accumulating unnecessary extra permissions over time (often via hidden role inheritance)" },
+            { id: "c", label: "C", text: "Forcing AES_256" },
+            { id: "d", label: "D", text: "Dropping roles automatically" }
+          ],
+          answer: "b", reason: "Users accumulating unnecessary extra permissions over time (often via hidden role inheritance)"
+        },
+        {
+          id: 25, section: "mcq",
+          text: "Which statement about MAC is TRUE?",
+          options: [
+            { id: "a", label: "A", text: "MAC replaces encryption completely" },
+            { id: "b", label: "B", text: "Object owners can freely override clearance levels" },
+            { id: "c", label: "C", text: "System-wide policy enforces clearance vs. classification rules (cannot be overridden by owners)" },
+            { id: "d", label: "D", text: "MAC only uses GRANT OPTION" }
+          ],
+          answer: "c", reason: "System-wide policy enforces clearance vs. classification rules (cannot be overridden by owners)"
+        },
+        {
+          id: 26, section: "mcq",
+          text: "In Bell-LaPadula, No Read Up is formally known as:",
+          options: [
+            { id: "a", label: "A", text: "Simple Security Property (class(S) ≥ class(O))" },
+            { id: "b", label: "B", text: "Entity Integrity" },
+            { id: "c", label: "C", text: "Null Integrity" },
+            { id: "d", label: "D", text: "*-Property" }
+          ],
+          answer: "a", reason: "Simple Security Property (class(S) ≥ class(O))"
+        },
+        {
+          id: 27, section: "mcq",
+          text: "In Bell-LaPadula, No Write Down is formally known as:",
+          options: [
+            { id: "a", label: "A", text: "Simple Security Property" },
+            { id: "b", label: "B", text: "*-Property (class(S) ≤ class(O))" },
+            { id: "c", label: "C", text: "Interinstance Integrity" },
+            { id: "d", label: "D", text: "Polyinstantiation" }
+          ],
+          answer: "b", reason: "*-Property (class(S) ≤ class(O))"
+        },
+        {
+          id: 28, section: "mcq",
+          text: "Study this request: Nour (TS) writes to Staff_List (C). Decision?",
+          options: [
+            { id: "a", label: "A", text: "Denied — Read Up" },
+            { id: "b", label: "B", text: "Allowed" },
+            { id: "c", label: "C", text: "Filtered" },
+            { id: "d", label: "D", text: "Denied — Write Down (TS ≤ C is false)" }
+          ],
+          answer: "d", reason: "Denied — Write Down (TS ≤ C is false)"
+        },
+        {
+          id: 29, section: "mcq",
+          text: "Study this request: Hoda (C) reads Menu_Page (U). Decision?",
+          options: [
+            { id: "a", label: "A", text: "Denied — Integrity" },
+            { id: "b", label: "B", text: "Denied — Read Up" },
+            { id: "c", label: "C", text: "Denied — Write Down" },
+            { id: "d", label: "D", text: "Allowed (C ≥ U)" }
+          ],
+          answer: "d", reason: "Allowed (C ≥ U)"
+        },
+        {
+          id: 30, section: "mcq",
+          text: "Study this request: Sami (U) reads Contracts_Table (S). Decision?",
+          options: [
+            { id: "a", label: "A", text: "Allowed" },
+            { id: "b", label: "B", text: "Denied — Read Up (U ≥ S is false)" },
+            { id: "c", label: "C", text: "Denied — Write Down" },
+            { id: "d", label: "D", text: "Filtered to S" }
+          ],
+          answer: "b", reason: "Denied — Read Up (U ≥ S is false)"
+        },
+        {
+          id: 31, section: "mcq",
+          text: "In a multilevel relation, a row has C_Key = U, C_Name = U, C_Salary = C. What must TC be?",
+          options: [
+            { id: "a", label: "A", text: "C" },
+            { id: "b", label: "B", text: "S" },
+            { id: "c", label: "C", text: "TS" },
+            { id: "d", label: "D", text: "U" }
+          ],
+          answer: "a", reason: "C", extra: "TC = highest attribute classification in the tuple = max(U, U, C) = C."
+        },
+        {
+          id: 32, section: "mcq",
+          text: "A Secret (S) user reads a row with TC = S containing EmpID=102 (U), Name='Jane' (S), Salary=8000 (S). What does the user see?",
+          options: [
+            { id: "a", label: "A", text: "NULL for Name" },
+            { id: "b", label: "B", text: "102 only" },
+            { id: "c", label: "C", text: "Full row (102, Jane, 8000)" },
+            { id: "d", label: "D", text: "Nothing" }
+          ],
+          answer: "c", reason: "Full row (102, Jane, 8000)"
+        },
+        {
+          id: 33, section: "mcq",
+          text: "Why must the key be classified ≤ every other attribute in the tuple (Entity Integrity)?",
+          options: [
+            { id: "a", label: "A", text: "To speed up INSERT" },
+            { id: "b", label: "B", text: "For identification — if a user can see any attribute, they must see which row it belongs to" },
+            { id: "c", label: "C", text: "To allow Write Down" },
+            { id: "d", label: "D", text: "To compress the table" }
+          ],
+          answer: "b", reason: "For identification — if a user can see any attribute, they must see which row it belongs to"
+        },
+        {
+          id: 34, section: "mcq",
+          text: "Two rows exist in Orders_ML: (101, 5000, Public) and (101, 95000, Secret). Which concept is this?",
+          options: [
+            { id: "a", label: "A", text: "Null integrity" },
+            { id: "b", label: "B", text: "Column whitelisting" },
+            { id: "c", label: "C", text: "Filtering" },
+            { id: "d", label: "D", text: "Polyinstantiation" }
+          ],
+          answer: "d", reason: "Polyinstantiation"
+        },
+        {
+          id: 35, section: "mcq",
+          text: "Storing (5001, Sarah, 3.90, Top Secret) and letting a Public user see (5001, Sarah, NULL) without storing a second row is allowed by:",
+          options: [
+            { id: "a", label: "A", text: "Null / Interinstance Integrity" },
+            { id: "b", label: "B", text: "ABAC" },
+            { id: "c", label: "C", text: "*-Property" },
+            { id: "d", label: "D", text: "Polyinstantiation" }
+          ],
+          answer: "a", reason: "Null / Interinstance Integrity"
+        },
+        {
+          id: 36, section: "mcq",
+          text: "Which condition makes inserting (101, 2000, Public) acceptable when (101, 8000, Secret) already exists?",
+          options: [
+            { id: "a", label: "A", text: "Values must match" },
+            { id: "b", label: "B", text: "Secret row must be deleted" },
+            { id: "c", label: "C", text: "They differ in security level" },
+            { id: "d", label: "D", text: "Key must be NULL" }
+          ],
+          answer: "c", reason: "They differ in security level"
+        },
+        {
+          id: 37, section: "mcq",
+          text: 'In Data Base Encryption.pdf, "HELLO WORLD" → "KHOOR ZRUOG" is an example of:',
+          options: [
+            { id: "a", label: "A", text: "Hashing" },
+            { id: "b", label: "B", text: "RSA" },
+            { id: "c", label: "C", text: "AES_256" },
+            { id: "d", label: "D", text: "Plaintext → Ciphertext (Caesar shift +3)" }
+          ],
+          answer: "d", reason: "Plaintext → Ciphertext (Caesar shift +3)"
+        },
+        {
+          id: 38, section: "mcq",
+          text: "Which encryption state protects sensitive fields inside RAM?",
+          options: [
+            { id: "a", label: "A", text: "In-Memory Encryption" },
+            { id: "b", label: "B", text: "Data-in-Transit" },
+            { id: "c", label: "C", text: "TDE" },
+            { id: "d", label: "D", text: "Data-at-Rest" }
+          ],
+          answer: "a", reason: "In-Memory Encryption"
+        },
+        {
+          id: 39, section: "mcq",
+          text: "Which granularity is best when you want to encrypt only CreditCard and SSN, leaving Name and Dept indexed normally?",
+          options: [
+            { id: "a", label: "A", text: "Database-level (TDE)" },
+            { id: "b", label: "B", text: "Column-level" },
+            { id: "c", label: "C", text: "Log-level" },
+            { id: "d", label: "D", text: "Table-level" }
+          ],
+          answer: "b", reason: "Column-level"
+        },
+        {
+          id: 40, section: "mcq",
+          text: "Which granularity is best for isolating individual customer rows in a multi-tenant SaaS database?",
+          options: [
+            { id: "a", label: "A", text: "View-level" },
+            { id: "b", label: "B", text: "Table-level" },
+            { id: "c", label: "C", text: "Row / Cell-level" },
+            { id: "d", label: "D", text: "Database-level" }
+          ],
+          answer: "c", reason: "Row / Cell-level"
+        },
+        {
+          id: 41, section: "mcq",
+          text: "In Client-Side Encryption, what happens during Step 4 → Step 6?",
+          options: [
+            { id: "a", label: "A", text: "PUBLIC rotates FeesCert" },
+            { id: "b", label: "B", text: "Server decrypts and sends plaintext" },
+            { id: "c", label: "C", text: "User decrypts with SMK" },
+            { id: "d", label: "D", text: "Server sends encrypted result → Client decrypts using local key → User sees plaintext" }
+          ],
+          answer: "d", reason: "Server sends encrypted result → Client decrypts using local key → User sees plaintext"
+        },
+        {
+          id: 42, section: "mcq",
+          text: "Which two models are rated Very High in Lecture 10's Security Models table?",
+          options: [
+            { id: "a", label: "A", text: "Searchable & Row-level" },
+            { id: "b", label: "B", text: "Client-Side Encryption & Hybrid (Secure Enclaves + HSM)" },
+            { id: "c", label: "C", text: "Caesar & TDE" },
+            { id: "d", label: "D", text: "AES_128 & RSA" }
+          ],
+          answer: "b", reason: "Client-Side Encryption & Hybrid (Secure Enclaves + HSM)"
+        },
+        {
+          id: 43, section: "mcq",
+          text: "Why are Asymmetric keys (RSA) NOT used to encrypt entire database tables directly?",
+          options: [
+            { id: "a", label: "A", text: "They expire in 5 minutes" },
+            { id: "b", label: "B", text: "They only have 1 key" },
+            { id: "c", label: "C", text: "They are mathematically heavier and much slower than symmetric keys (AES)" },
+            { id: "d", label: "D", text: "They cannot encrypt numbers" }
+          ],
+          answer: "c", reason: "They are mathematically heavier and much slower than symmetric keys (AES)"
+        },
+        {
+          id: 44, section: "mcq",
+          text: "Which AES version is the fastest (strong, shortest key)?",
+          options: [
+            { id: "a", label: "A", text: "AES_128" },
+            { id: "b", label: "B", text: "AES_192" },
+            { id: "c", label: "C", text: "AES_512" },
+            { id: "d", label: "D", text: "AES_256" }
+          ],
+          answer: "a", reason: "AES_128"
+        },
+        {
+          id: 45, section: "mcq",
+          text: "Which key is created automatically when SQL Server is installed and protected by Windows DPAPI?",
+          options: [
+            { id: "a", label: "A", text: "FeesKey" },
+            { id: "b", label: "B", text: "SMK (Service Master Key)" },
+            { id: "c", label: "C", text: "DMK" },
+            { id: "d", label: "D", text: "DEK" }
+          ],
+          answer: "b", reason: "SMK (Service Master Key)"
+        },
+        {
+          id: 46, section: "mcq",
+          text: "What happens if you try to implement a DEK (for TDE) or ENCRYPTION BY CERTIFICATE without a certificate?",
+          options: [
+            { id: "a", label: "A", text: "It uses AES_128" },
+            { id: "b", label: "B", text: "It silently disables encryption" },
+            { id: "c", label: "C", text: "SQL Server uses NEWID() instead" },
+            { id: "d", label: "D", text: "It cannot be done (certificate/asymmetric key is required)" }
+          ],
+          answer: "d", reason: "It cannot be done (certificate/asymmetric key is required)"
+        },
+        {
+          id: 47, section: "mcq",
+          text: "Which two things protect SQL Server's DMK?",
+          options: [
+            { id: "a", label: "A", text: "FeesKey and PUBLIC" },
+            { id: "b", label: "B", text: "AES_256 and RSA" },
+            { id: "c", label: "C", text: "SMK and a password" },
+            { id: "d", label: "D", text: "DPAPI and NEWID()" }
+          ],
+          answer: "c", reason: "SMK and a password"
+        },
+        {
+          id: 48, section: "mcq",
+          text: "Which function converts encrypted binary data back to readable plaintext inside SQL Server (requires open symmetric key)?",
+          options: [
+            { id: "a", label: "A", text: "DecryptByKey" },
+            { id: "b", label: "B", text: "NEWID" },
+            { id: "c", label: "C", text: "EncryptByKey" },
+            { id: "d", label: "D", text: "Key_GUID" }
+          ],
+          answer: "a", reason: "DecryptByKey"
+        },
+        {
+          id: 49, section: "mcq",
+          text: "Which statement is TRUE about OPEN SYMMETRIC KEY?",
+          options: [
+            { id: "a", label: "A", text: "Never needed for UPDATE" },
+            { id: "b", label: "B", text: "Mandatory for DELETE without decryption" },
+            { id: "c", label: "C", text: "Only needed for CREATE TABLE" },
+            { id: "d", label: "D", text: "Mandatory for INSERT/UPDATE encrypted values, and for SELECT/DELETE using DecryptByKey" }
+          ],
+          answer: "d", reason: "Mandatory for INSERT/UPDATE encrypted values, and for SELECT/DELETE using DecryptByKey"
+        },
+        {
+          id: 50, section: "mcq",
+          text: "Who can access a Symmetric Key in SQL Server?",
+          options: [
+            { id: "a", label: "A", text: "Any user with CREATE VIEW" },
+            { id: "b", label: "B", text: "sysadmin, dbo, and users granted CONTROL access (must be opened with cert or password)" },
+            { id: "c", label: "C", text: "All members of PUBLIC" },
+            { id: "d", label: "D", text: "Only Windows DPAPI" }
+          ],
+          answer: "b", reason: "sysadmin, dbo, and users granted CONTROL access (must be opened with cert or password)"
+        },
+
+        // ==================== PART 2: ESSAY 1 AS MCQ (51–60) ====================
+        {
+          id: 51, section: "essay1", essayLabel: "Essay 1(a) · Cell (1)",
+          text: "In the Multilevel Security Summary Table, what is the definition/rule for TC (Tuple Classification)?",
+          options: [
+            { id: "a", label: "A", text: "The lowest attribute classification inside the tuple (TC ≤ Cᵢ for all i)" },
+            { id: "b", label: "B", text: "The highest attribute classification inside the tuple (TC ≥ Cᵢ for all i)" },
+            { id: "c", label: "C", text: "The security level assigned only to the apparent key attribute" },
+            { id: "d", label: "D", text: "A dynamic label computed solely from the querying user's clearance" }
+          ],
+          answer: "b",
+          reason: "The highest attribute classification inside the tuple (TC ≥ Cᵢ for all i)."
+        },
+        {
+          id: 52, section: "essay1", essayLabel: "Essay 1(a) · Cell (2)",
+          text: "In the Multilevel Security Summary Table, how is Apparent Key defined?",
+          options: [
+            { id: "a", label: "A", text: "The composite key formed by combining TC with a random row GUID" },
+            { id: "b", label: "B", text: "Any sensitive column hidden from Public users via column-level DENY" },
+            { id: "c", label: "C", text: "The attribute(s) that would form the primary key in a normal single-level table" },
+            { id: "d", label: "D", text: "The classification column storing U, C, S, or TS values per tuple" }
+          ],
+          answer: "c",
+          reason: "The attribute(s) that would form the primary key in a normal single-level table."
+        },
+        {
+          id: 53, section: "essay1", essayLabel: "Essay 1(a) · Cell (3)",
+          text: "What is the Real Primary Key (Real PK) in Employee_ML(EmpID, Name, Salary, SecurityLevel)?",
+          options: [
+            { id: "a", label: "A", text: "(EmpID) only" },
+            { id: "b", label: "B", text: "(EmpID, Name)" },
+            { id: "c", label: "C", text: "(Name, SecurityLevel)" },
+            { id: "d", label: "D", text: "(EmpID, SecurityLevel)" }
+          ],
+          answer: "d",
+          reason: "(EmpID, SecurityLevel) — combining the apparent key with SecurityLevel uniquely identifies polyinstantiated rows."
+        },
+        {
+          id: 54, section: "essay1", essayLabel: "Essay 1(a) · Cell (4)",
+          text: "Which option accurately distinguishes Filtering vs. Polyinstantiation?",
+          options: [
+            { id: "a", label: "A", text: "Filtering stores 1 row and displays masked/NULL values to lower users; Polyinstantiation stores multiple separate rows sharing the same apparent key at different security levels" },
+            { id: "b", label: "B", text: "Polyinstantiation stores 1 row and displays masked/NULL values to lower users; Filtering stores multiple separate rows at different security levels" },
+            { id: "c", label: "C", text: "Both always store multiple duplicate rows for every classification level and merge them during SELECT" },
+            { id: "d", label: "D", text: "Filtering encrypts sensitive attributes in RAM while Polyinstantiation revokes SELECT permissions" }
+          ],
+          answer: "a",
+          reason: "Filtering = 1 stored row (masks/NULLs fields for lower users); Polyinstantiation = multiple separate rows with the same apparent key at different security levels."
+        },
+        {
+          id: 55, section: "essay1", essayLabel: "Essay 1(a) · Cell (5)",
+          text: "Which statement states the Entity Integrity rule in a multilevel table (key level vs. other column levels)?",
+          options: [
+            { id: "a", label: "A", text: "Apparent key attributes may be NULL when higher-level tuples exist, provided TC is set to TS" },
+            { id: "b", label: "B", text: "Apparent key attributes must have a strictly higher classification than all non-key attributes" },
+            { id: "c", label: "C", text: "Apparent key attributes must be NOT NULL and share the same security level within a tuple; all other attributes must have level ≥ key level" },
+            { id: "d", label: "D", text: "Every non-key attribute must share the exact same security level as TC regardless of the key level" }
+          ],
+          answer: "c",
+          reason: "Apparent key attrs must be NOT NULL and share the same security level within a tuple; all other attributes must have level ≥ key level."
+        },
+        {
+          id: 56, section: "essay1", essayLabel: "Essay 1(a) · Cell (6)",
+          text: "Which statement correctly defines Null Integrity?",
+          options: [
+            { id: "a", label: "A", text: "Every table must disallow NULL values in all non-key attributes to stop inference attacks" },
+            { id: "b", label: "B", text: "If a lower-level tuple can be derived by filtering a higher-level tuple (forbidden fields set to NULL), storing only the higher-level tuple is sufficient" },
+            { id: "c", label: "C", text: "A lower-level user must never receive NULL values when querying a higher-level tuple" },
+            { id: "d", label: "D", text: "When a column is NULL, the DBMS must duplicate the row across all lower security levels" }
+          ],
+          answer: "b",
+          reason: "If a lower-level tuple can be derived by filtering a higher-level tuple (forbidden fields set to NULL), storing only the higher-level tuple is sufficient."
+        },
+        {
+          id: 57, section: "essay1", essayLabel: "Essay 1(b) · Query 1", context: "essay1b",
+          text: "User_U (clearance U) runs: SELECT EmpID, Name, Salary FROM Employee WHERE EmpID = 301; — Decision, reason, and output?",
+          options: [
+            { id: "a", label: "A", text: "Allowed (Full) — returns (301, Omar, 6000) because U can read row 301" },
+            { id: "b", label: "B", text: "Denied completely — TC = C > U, so no columns are returned" },
+            { id: "c", label: "C", text: "Denied — violates *-Property (No Write Down, U ≤ C)" },
+            { id: "d", label: "D", text: "Partially Allowed (Filtered) — U ≥ U for EmpID & Name, U < C for Salary → returns (301, Omar, NULL)" }
+          ],
+          answer: "d",
+          reason: "Partially Allowed (Filtered) — U ≥ U for EmpID and Name, so user sees 301, Omar; U < C for Salary, so Salary is hidden / NULL."
+        },
+        {
+          id: 58, section: "essay1", essayLabel: "Essay 1(b) · Query 2", context: "essay1b",
+          text: "User_S (clearance S) runs: SELECT Salary FROM Employee WHERE EmpID = 302; — Decision and reason?",
+          options: [
+            { id: "a", label: "A", text: "Denied — violates Simple Security (No Read Up, S < TS)" },
+            { id: "b", label: "B", text: "Allowed — returns Salary = 12000 because EmpID and Name are S" },
+            { id: "c", label: "C", text: "Denied — violates *-Property (No Write Down, S ≤ TS is false)" },
+            { id: "d", label: "D", text: "Partially Allowed — returns (302, Mona, 12000) with a warning" }
+          ],
+          answer: "a",
+          reason: "Denied — violates Simple Security (No Read Up, S < TS)."
+        },
+        {
+          id: 59, section: "essay1", essayLabel: "Essay 1(b) · Query 3", context: "essay1b",
+          text: "User_TS (clearance TS) runs: UPDATE Employee SET Salary = 7000 WHERE EmpID = 301; — Decision and reason?",
+          options: [
+            { id: "a", label: "A", text: "Allowed — Salary becomes 7000 because TS ≥ C (higher clearance dominates)" },
+            { id: "b", label: "B", text: "Denied — violates Simple Security (No Read Up, TS ≥ C is false)" },
+            { id: "c", label: "C", text: "Denied — violates *-Property (No Write Down, TS ≤ C is false)" },
+            { id: "d", label: "D", text: "Partially Allowed — creates a new NULL Salary for EmpID = 301" }
+          ],
+          answer: "c",
+          reason: "Denied — violates *-Property (No Write Down, TS ≤ C is false)."
+        },
+        {
+          id: 60, section: "essay1", essayLabel: "Essay 1(b) · Query 4", context: "essay1b",
+          text: "User_TS (clearance TS) runs: UPDATE Employee SET Salary = 15000 WHERE EmpID = 302; — Decision and output?",
+          options: [
+            { id: "a", label: "A", text: "Denied — violates *-Property because TS cannot write to TS" },
+            { id: "b", label: "B", text: "Allowed — same level (TS ≤ TS), Salary becomes 15000" },
+            { id: "c", label: "C", text: "Denied — violates Entity Integrity on EmpID = 302" },
+            { id: "d", label: "D", text: "Partially Allowed — updates only Name, leaving Salary = 12000" }
+          ],
+          answer: "b",
+          reason: "Allowed — same level (TS ≤ TS). Salary becomes 15000."
+        },
+
+        // ==================== PART 2: ESSAY 2 AS MCQ (61–66) ====================
+        {
+          id: 61, section: "essay2", essayLabel: "Essay 2(a) · Blank (1)", context: "essay2a", activeBlank: "1",
+          text: "Which values correctly complete Blank (1) so @ApprovedCols inserts 3 separate rows (EmpID, Name, Department)?",
+          options: [
+            { id: "a", label: "A", text: "('EmpID'), ('Name'), ('Department')", code: true },
+            { id: "b", label: "B", text: "('EmpID', 'Name', 'Department')", code: true },
+            { id: "c", label: "C", text: "'EmpID', 'Name', 'Department'", code: true },
+            { id: "d", label: "D", text: "('EmpID'), ('Salary'), ('SSN')", code: true }
+          ],
+          answer: "a",
+          reason: "('EmpID'), ('Name'), ('Department')",
+          extra: "@ApprovedCols has 1 column (ColName), so each approved column name must be inserted as its own tuple."
+        },
+        {
+          id: 62, section: "essay2", essayLabel: "Essay 2(a) · Blank (2)", context: "essay2a", activeBlank: "2",
+          text: "Which SQL Server system catalog view completes Blank (2): FROM sys.___(2)___ c ?",
+          options: [
+            { id: "a", label: "A", text: "tables", code: true },
+            { id: "b", label: "B", text: "objects", code: true },
+            { id: "c", label: "C", text: "schemas", code: true },
+            { id: "d", label: "D", text: "columns", code: true }
+          ],
+          answer: "d",
+          reason: "columns (sys.columns lists every column and its object_id in SQL Server)."
+        },
+        {
+          id: 63, section: "essay2", essayLabel: "Essay 2(a) · Blank (3)", context: "essay2a", activeBlank: "3",
+          text: "Which table variable completes Blank (3): NOT IN (SELECT ColName FROM ___(3)___) ?",
+          options: [
+            { id: "a", label: "A", text: "dbo.EmployeeData", code: true },
+            { id: "b", label: "B", text: "@ApprovedCols", code: true },
+            { id: "c", label: "C", text: "dbo.PublicEmployeeReport", code: true },
+            { id: "d", label: "D", text: "sys.columns", code: true }
+          ],
+          answer: "b",
+          reason: "@ApprovedCols"
+        },
+        {
+          id: 64, section: "essay2", essayLabel: "Essay 2(a) · Blank (4)", context: "essay2a", activeBlank: "4",
+          text: "Which column list completes Blank (4): SELECT ___(4)___ INTO dbo.PublicEmployeeReport FROM dbo.EmployeeData; ?",
+          options: [
+            { id: "a", label: "A", text: "*", code: true },
+            { id: "b", label: "B", text: "EmpID, Name, SSN", code: true },
+            { id: "c", label: "C", text: "EmpID, Name, Department", code: true },
+            { id: "d", label: "D", text: "DISTINCT Salary, Department", code: true }
+          ],
+          answer: "c",
+          reason: "EmpID, Name, Department (strictly whitelisted — no sensitive columns copied)."
+        },
+        {
+          id: 65, section: "essay2", essayLabel: "Essay 2(b) · Blanks (1a, 1b, 1c)", context: "essay2b", activeBlank: "1",
+          text: "Which values correctly complete Blanks (1a), (1b), and (1c) for k = 4 while avoiding integer division?",
+          options: [
+            { id: "a", label: "A", text: "4, 1, 4", code: true },
+            { id: "b", label: "B", text: "4, 1.0, 4", code: true },
+            { id: "c", label: "C", text: "1, 4.0, 1", code: true },
+            { id: "d", label: "D", text: "4, 1.0, 0", code: true }
+          ],
+          answer: "b",
+          reason: "4, 1.0, 4",
+          extra: "Multiplying Grade * 1.0 promotes it to decimal/float so AVG() doesn't truncate via integer division, and both COUNT(*) checks enforce k = 4."
+        },
+        {
+          id: 66, section: "essay2", essayLabel: "Essay 2(b) · Blank (2)", context: "essay2b", activeBlank: "2",
+          text: "Which SQL statement completes Blank (2) to stop student_role from creating new personal views?",
+          options: [
+            { id: "a", label: "A", text: "REVOKE SELECT VIEW", code: true },
+            { id: "b", label: "B", text: "DROP CREATE VIEW", code: true },
+            { id: "c", label: "C", text: "GRANT DENY VIEW", code: true },
+            { id: "d", label: "D", text: "DENY CREATE VIEW", code: true }
+          ],
+          answer: "d",
+          reason: "DENY CREATE VIEW (DENY CREATE VIEW TO student_role;)."
+        }
+      ];
+
+      const FILTERS = [
+        { id: "all", label: "All" },
+        { id: "mcq", label: "Part 1 · MCQ" },
+        { id: "essay", label: "Essay as MCQ" },
+        { id: "unanswered", label: "Unanswered" },
+        { id: "wrong", label: "Wrong" },
+        { id: "flagged", label: "Flagged" }
+      ];
+
+      const ICONS = {
+        sun: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`,
+        moon: `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`,
+        check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+        x: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+        flag: (filled) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+        chevLeft: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
+        chevRight: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
+        chevDown: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
+        chart: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
+        grid: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+        inbox: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`
+      };
+
+      function getSharedTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          if (saved === "dark" || saved === "light") return saved;
+        } catch {}
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function saveSharedTheme(theme) {
+        try { localStorage.setItem(THEME_KEY, theme); } catch {}
+      }
+
+      function getDefaultState() {
+        return {
+          answers: {},
+          flagged: {},
+          filter: "all",
+          currentId: 1,
+          view: "quiz",
+          contextOpen: true,
+          theme: getSharedTheme()
+        };
+      }
+
+      function loadState() {
+        const fallback = getDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return fallback;
+          return {
+            answers: parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {},
+            flagged: parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {},
+            filter: FILTERS.some(f => f.id === parsed.filter) ? parsed.filter : "all",
+            currentId: Number.isInteger(parsed.currentId) && parsed.currentId >= 1 && parsed.currentId <= QUESTIONS.length ? parsed.currentId : 1,
+            view: parsed.view === "summary" ? "summary" : "quiz",
+            contextOpen: typeof parsed.contextOpen === "boolean" ? parsed.contextOpen : true,
+            theme: getSharedTheme()
+          };
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      let state = loadState();
+      let mapFilter = "all";
+      let resetFromMap = false;
+      let navDir = null;
+      let lastFocused = null;
+      let toastTimer = null;
+
+      const els = {
+        themeMeta: document.getElementById("theme-color-meta"),
+        themeBtn: document.getElementById("theme-btn"),
+        themeIcon: document.getElementById("theme-icon"),
+        homeBtn: document.getElementById("home-btn"),
+        openMapBtn: document.getElementById("open-map-btn"),
+        mapBtnCount: document.getElementById("map-btn-count"),
+        resetBtn: document.getElementById("reset-btn"),
+        progCorrect: document.getElementById("prog-correct"),
+        progWrong: document.getElementById("prog-wrong"),
+        statsChips: document.getElementById("stats-chips"),
+        toggleSummaryBtn: document.getElementById("toggle-summary-btn"),
+        filterStrip: document.getElementById("filter-strip"),
+        viewMount: document.getElementById("view-mount"),
+        kbdHint: document.getElementById("kbd-hint"),
+        bottomBar: document.getElementById("bottom-bar"),
+        bbPrev: document.getElementById("bb-prev"),
+        bbNext: document.getElementById("bb-next"),
+        bbNextLabel: document.getElementById("bb-next-label"),
+        bbMap: document.getElementById("bb-map"),
+        bbMapLabel: document.getElementById("bb-map-label"),
+        mapOverlay: document.getElementById("map-overlay"),
+        closeMapBtn: document.getElementById("close-map-btn"),
+        mapSub: document.getElementById("map-sub"),
+        mapStats: document.getElementById("map-stats"),
+        mapFilters: document.getElementById("map-filters"),
+        mapGroups: document.getElementById("map-groups"),
+        mapFooterMeta: document.getElementById("map-footer-meta"),
+        mapResetBtn: document.getElementById("map-reset-btn"),
+        resetOverlay: document.getElementById("reset-overlay"),
+        closeResetBtn: document.getElementById("close-reset-btn"),
+        cancelResetBtn: document.getElementById("cancel-reset-btn"),
+        confirmResetBtn: document.getElementById("confirm-reset-btn"),
+        toast: document.getElementById("toast")
+      };
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getQuestion(id) { return QUESTIONS.find(q => q.id === id); }
+      function isEssay(q) { return q.section === "essay1" || q.section === "essay2"; }
+      function isWrong(q) { const p = state.answers[q.id]; return p !== undefined && p !== q.answer; }
+
+      function getFilteredQuestions(filterId = state.filter) {
+        switch (filterId) {
+          case "mcq":        return QUESTIONS.filter(q => q.section === "mcq");
+          case "essay":      return QUESTIONS.filter(q => isEssay(q));
+          case "unanswered": return QUESTIONS.filter(q => state.answers[q.id] === undefined);
+          case "wrong":      return QUESTIONS.filter(q => isWrong(q));
+          case "flagged":    return QUESTIONS.filter(q => !!state.flagged[q.id]);
+          default:           return QUESTIONS;
+        }
+      }
+
+      function computeStats(list) {
+        let correct = 0, wrong = 0, flagged = 0;
+        for (const q of list) {
+          if (state.answers[q.id] !== undefined) {
+            if (state.answers[q.id] === q.answer) correct++;
+            else wrong++;
+          }
+          if (state.flagged[q.id]) flagged++;
+        }
+        const answered = correct + wrong;
+        const total = list.length;
+        return {
+          total, answered, unanswered: total - answered,
+          correct, wrong, flagged,
+          acc: answered > 0 ? Math.round((correct / answered) * 100) : 0
+        };
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        const isDark = state.theme === "dark";
+        els.themeIcon.innerHTML = isDark ? ICONS.sun : ICONS.moon;
+        els.themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        els.themeMeta.setAttribute("content", isDark ? "#0E0F12" : "#F5F5F7");
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2300);
+      }
+
+      function ensureValidCurrentId(list) {
+        if (list.length === 0) return null;
+        if (list.some(q => q.id === state.currentId)) return state.currentId;
+        state.currentId = list[0].id;
+        return state.currentId;
+      }
+
+      function scrollTopIfNeeded() {
+        if (window.scrollY > 90) window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderContextHtml(q) {
+        if (!q.context) return "";
+        const ctx = CONTEXTS[q.context];
+        if (!ctx) return "";
+
+        if (ctx.type === "table") {
+          const rowsHtml = ctx.rows.map(r => `
+            <tr>
+              <td class="hl-row">${esc(r.EmpID)}</td>
+              <td><span class="lvl-tag">${esc(r.C_EmpID)}</span></td>
+              <td class="hl-row">${esc(r.Name)}</td>
+              <td><span class="lvl-tag">${esc(r.C_Name)}</span></td>
+              <td class="hl-row">${esc(r.Salary)}</td>
+              <td><span class="lvl-tag">${esc(r.C_Salary)}</span></td>
+              <td><span class="lvl-tag">${esc(r.TC)}</span></td>
+            </tr>
+          `).join("");
+          return `
+            <div class="table-card">
+              <div class="table-card-head">${esc(ctx.title)}</div>
+              <div class="table-scroll">
+                <table class="ml-table">
+                  <thead>
+                    <tr>
+                      <th>EmpID</th><th>C_EmpID</th><th>Name</th><th>C_Name</th><th>Salary</th><th>C_Salary</th><th>TC</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+
+        const linesHtml = ctx.lines.map((line, i) => {
+          let rendered = line || " ";
+          if (q.activeBlank) {
+            rendered = rendered.replaceAll(
+              `class="tok-blank" data-b="${q.activeBlank}"`,
+              `class="tok-blank active-blank" data-b="${q.activeBlank}"`
+            );
+          }
+          return `<div class="sql-line"><span class="sql-ln">${i + 1}.</span><span class="sql-code">${rendered}</span></div>`;
+        }).join("");
+
+        return `
+          <div class="figure-box" data-open="${state.contextOpen ? "true" : "false"}" id="figure-box">
+            <button type="button" class="figure-header" id="figure-toggle" aria-expanded="${state.contextOpen ? "true" : "false"}">
+              <span>${esc(ctx.title)} <span class="fig-sub">· ${esc(ctx.sub)}</span></span>
+              <span class="chev">${ICONS.chevDown}</span>
+            </button>
+            <div class="figure-body code-scroll" role="region" aria-label="${esc(ctx.title)}">${linesHtml}</div>
+          </div>
+        `;
+      }
+
+      function renderHeaderAndToolbar() {
+        const allStats = computeStats(QUESTIONS);
+        const railBase = state.filter === "mcq"
+          ? QUESTIONS.filter(q => q.section === "mcq")
+          : state.filter === "essay"
+            ? QUESTIONS.filter(q => isEssay(q))
+            : QUESTIONS;
+        const railStats = computeStats(railBase);
+        els.progCorrect.style.width = `${railStats.total ? (railStats.correct / railStats.total) * 100 : 0}%`;
+        els.progWrong.style.width = `${railStats.total ? (railStats.wrong / railStats.total) * 100 : 0}%`;
+        els.mapBtnCount.textContent = `${allStats.answered}/${allStats.total}`;
+
+        els.statsChips.innerHTML = `
+          <span class="stat-pill">${allStats.answered}/${allStats.total} answered</span>
+          <span class="stat-pill correct"><span class="dot" aria-hidden="true"></span>${allStats.correct}</span>
+          <span class="stat-pill wrong"><span class="dot" aria-hidden="true"></span>${allStats.wrong}</span>
+        `;
+
+        if (state.view === "summary") {
+          els.toggleSummaryBtn.innerHTML = `${ICONS.chevLeft} Back to Quiz`;
+          els.toggleSummaryBtn.setAttribute("aria-label", "Back to quiz");
+        } else {
+          els.toggleSummaryBtn.innerHTML = `${ICONS.chart} Results`;
+          els.toggleSummaryBtn.setAttribute("aria-label", "View results summary");
+        }
+
+        els.filterStrip.innerHTML = FILTERS.map(f => {
+          const count = getFilteredQuestions(f.id).length;
+          const active = state.filter === f.id;
+          const extra = f.id === "essay" ? " essay-chip" : "";
+          return `
+            <button type="button" role="tab" aria-selected="${active}"
+              class="chip${active ? " active" : ""}${extra}" data-filter="${f.id}">
+              <span>${esc(f.label)}</span>
+              <span class="chip-count tabular">${count}</span>
+            </button>
+          `;
+        }).join("");
+        els.filterStrip.style.display = state.view === "summary" ? "none" : "flex";
+      }
+
+      function renderQuizView() {
+        const list = getFilteredQuestions();
+        const totalInList = list.length;
+
+        if (totalInList === 0) {
+          const messages = {
+            wrong: ["No mistakes so far", "Every answered question is correct. Keep going!"],
+            flagged: ["No flagged questions", "Tap the bookmark icon on any question to save it for review."],
+            unanswered: ["All 66 questions answered", "Check your Results summary or reset to practice again."]
+          };
+          const [title, desc] = messages[state.filter] || ["Nothing in this filter", "Switch back to All questions to continue."];
+          const btn = state.filter === "unanswered"
+            ? `<button type="button" class="btn btn-primary" id="empty-summary-btn">View Results</button>`
+            : `<button type="button" class="btn btn-primary" id="empty-all-btn">Show All Questions</button>`;
+          els.viewMount.innerHTML = `
+            <section class="empty-card anim-fade">
+              <div class="empty-icon">${ICONS.inbox}</div>
+              <h2 class="empty-title">${esc(title)}</h2>
+              <p class="empty-desc">${esc(desc)}</p>
+              ${btn}
+            </section>
+          `;
+          els.kbdHint.style.visibility = "hidden";
+          updateBottomBar(null, 0, 0);
+          return;
+        }
+
+        ensureValidCurrentId(list);
+        const idx = list.findIndex(q => q.id === state.currentId);
+        const q = list[idx];
+        const picked = state.answers[q.id];
+        const answered = picked !== undefined;
+        const flagged = !!state.flagged[q.id];
+        const animClass = navDir === "next" ? "anim-next" : navDir === "prev" ? "anim-prev" : navDir === "fade" ? "anim-fade" : "";
+        navDir = null;
+
+        const isLast = idx === totalInList - 1;
+        const posLabel = state.filter === "all" ? `of ${QUESTIONS.length}` : `${idx + 1} of ${totalInList} in filter`;
+        const badgeHtml = isEssay(q)
+          ? `<span class="badge badge-essay">${esc(q.essayLabel)}</span>`
+          : `<span class="badge badge-part">Part 1 · MCQ</span>`;
+
+        const optionsHtml = q.options.map(opt => {
+          const isPicked = picked === opt.id;
+          const isAnswer = opt.id === q.answer;
+          let cls = "", icon = "";
+          if (answered) {
+            if (isAnswer) {
+              cls = " is-correct";
+              icon = `<span class="opt-status-icon" aria-label="Correct answer">${ICONS.check}</span>`;
+            } else if (isPicked) {
+              cls = " is-wrong";
+              icon = `<span class="opt-status-icon" aria-label="Your incorrect choice">${ICONS.x}</span>`;
+            } else {
+              cls = " is-dimmed";
+            }
+          }
+          const textHtml = opt.code ? `<code>${esc(opt.text)}</code>` : esc(opt.text);
+          return `
+            <button type="button" class="opt-btn${cls}"
+              data-opt="${esc(opt.id)}" ${answered ? "disabled" : ""}
+              aria-pressed="${isPicked ? "true" : "false"}">
+              <span class="opt-letter">${esc(opt.label)}</span>
+              <span class="opt-content"><span class="opt-text">${textHtml}</span></span>
+              ${icon}
+            </button>
+          `;
+        }).join("");
+
+        let feedbackHtml = "";
+        if (answered) {
+          const right = picked === q.answer;
+          const correctOpt = q.options.find(o => o.id === q.answer);
+          feedbackHtml = `
+            <div class="feedback ${right ? "correct" : "wrong"}" role="status" aria-live="polite">
+              <div class="feedback-icon" aria-hidden="true">${right ? ICONS.check : ICONS.x}</div>
+              <div class="feedback-body">
+                <div class="feedback-title">
+                  ${right ? "Correct!" : `Incorrect — Answer is (${esc(correctOpt.label)}) ${esc(correctOpt.text)}`}
+                </div>
+                <div class="feedback-reason"><strong>Model Answer:</strong> ${esc(q.reason)}</div>
+                ${q.extra ? `<div class="feedback-extra">${esc(q.extra)}</div>` : ""}
+                <button type="button" class="change-answer-btn" id="clear-one-btn">Clear this answer</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const qTextHtml = q.codeInline ? `<code>${esc(q.text.split(" demonstrates:")[0])}</code> demonstrates:` : esc(q.text);
+
+        els.viewMount.innerHTML = `
+          <article class="card ${animClass}" id="question-card" aria-label="Question ${q.id}">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-num tabular">Q${q.id}</span>
+                <span class="q-pos tabular">${esc(posLabel)}</span>
+                ${badgeHtml}
+              </div>
+              <button type="button" class="flag-btn" id="flag-btn"
+                aria-pressed="${flagged ? "true" : "false"}"
+                aria-label="${flagged ? "Remove bookmark" : "Flag question for review"}"
+                title="${flagged ? "Flagged (F)" : "Flag for review (F)"}">
+                ${ICONS.flag(flagged)}
+              </button>
+            </div>
+
+            ${renderContextHtml(q)}
+
+            <h1 class="q-text">${qTextHtml}</h1>
+
+            <div class="options" role="group" aria-label="Answer choices">${optionsHtml}</div>
+
+            ${feedbackHtml}
+
+            <div class="card-nav">
+              <button type="button" class="btn" id="desk-prev" ${idx === 0 ? "disabled" : ""}>
+                ${ICONS.chevLeft} Previous
+              </button>
+              <button type="button" class="btn btn-ghost tabular" id="desk-map">
+                ${ICONS.grid} ${idx + 1} / ${totalInList}
+              </button>
+              <button type="button" class="btn btn-primary" id="desk-next">
+                ${isLast ? "View Results" : "Next"} ${ICONS.chevRight}
+              </button>
+            </div>
+          </article>
+        `;
+
+        els.kbdHint.style.visibility = "visible";
+        updateBottomBar(q, idx, totalInList);
+      }
+
+      function updateBottomBar(q, idx, totalInList) {
+        if (state.view === "summary" || !q) { els.bottomBar.style.display = "none"; return; }
+        els.bottomBar.style.display = "";
+        els.bbPrev.disabled = idx === 0;
+        els.bbMapLabel.textContent = `${idx + 1} / ${totalInList}`;
+        els.bbNextLabel.textContent = idx === totalInList - 1 ? "Results" : "Next";
+      }
+
+      function renderSummaryView() {
+        const allStats = computeStats(QUESTIONS);
+        const mcqStats = computeStats(QUESTIONS.filter(q => q.section === "mcq"));
+        const essayStats = computeStats(QUESTIONS.filter(q => isEssay(q)));
+
+        const r = 62, circ = 2 * Math.PI * r;
+        const pct = allStats.answered > 0 ? allStats.acc : 0;
+        const ringColor = pct >= 80
+          ? "var(--success-solid)"
+          : pct >= 50
+            ? "var(--accent)"
+            : allStats.answered > 0
+              ? "var(--danger-solid)"
+              : "var(--border-strong)";
+
+        let headline = "Ready when you are";
+        let subtitle = "Start answering Trial Exam 2 to track your score.";
+        if (allStats.answered > 0) {
+          if (pct >= 90) { headline = "Excellent mastery!"; subtitle = "Strong performance across MCQs and essay items."; }
+          else if (pct >= 75) { headline = "Solid progress"; subtitle = "Review your few mistakes below before exam day."; }
+          else if (pct >= 50) { headline = "Getting there"; subtitle = "Drill the wrong questions and check the model answers."; }
+          else { headline = "Keep practicing"; subtitle = "Use the model explanations to lock in every concept."; }
+        }
+
+        const rows = QUESTIONS.map(q => {
+          const picked = state.answers[q.id];
+          const right = picked !== undefined && picked === q.answer;
+          const wrong = picked !== undefined && picked !== q.answer;
+          const pickedOpt = q.options.find(o => o.id === picked);
+          const correctOpt = q.options.find(o => o.id === q.answer);
+          let status = "Not answered";
+          if (right) status = `Correct (${correctOpt.label})`;
+          else if (wrong) status = `You: (${pickedOpt.label}) · Key: (${correctOpt.label})`;
+
+          return `
+            <button type="button" class="review-item" data-jump="${q.id}">
+              <span class="rev-badge tabular ${right ? "correct" : wrong ? "wrong" : ""}">Q${q.id}</span>
+              <span class="rev-body">
+                <div class="rev-q">${esc(q.text)}</div>
+                <div class="rev-meta">
+                  <span>${esc(status)}</span>
+                  ${isEssay(q) ? `<span class="rev-essay">· ${esc(q.essayLabel)}</span>` : ""}
+                  ${state.flagged[q.id] ? `<span>· Flagged</span>` : ""}
+                </div>
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        els.viewMount.innerHTML = `
+          <section class="summary-card anim-fade">
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 148 148" aria-hidden="true">
+                <circle class="ring-track" cx="74" cy="74" r="${r}" />
+                <circle class="ring-fill" cx="74" cy="74" r="${r}"
+                  style="stroke:${ringColor}; stroke-dasharray:${circ}; stroke-dashoffset:${circ - (pct / 100) * circ}" />
+              </svg>
+              <div class="ring-center tabular">
+                <span class="ring-pct">${pct}%</span>
+                <span class="ring-label">Accuracy</span>
+              </div>
+            </div>
+
+            <h1 class="summary-title">${esc(headline)}</h1>
+            <p class="summary-sub">${esc(subtitle)}</p>
+
+            <div class="summary-grid tabular">
+              <div class="sum-stat"><div class="sum-stat-label">Answered</div><div class="sum-stat-val">${allStats.answered}/${allStats.total}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Correct</div><div class="sum-stat-val correct">${allStats.correct}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Wrong</div><div class="sum-stat-val wrong">${allStats.wrong}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Flagged</div><div class="sum-stat-val">${allStats.flagged}</div></div>
+            </div>
+
+            <div class="scope-compare tabular">
+              <div class="scope-row">
+                <div>
+                  <div class="scope-row-title">Part 1 — MCQs (50)</div>
+                  <div class="scope-row-sub">${mcqStats.answered} answered · ${mcqStats.wrong} wrong</div>
+                </div>
+                <div class="scope-row-score" style="color:var(--accent)">${mcqStats.correct}/${mcqStats.total}</div>
+              </div>
+              <div class="scope-row">
+                <div>
+                  <div class="scope-row-title">Part 2 — Essay as MCQ (16)</div>
+                  <div class="scope-row-sub">${essayStats.answered} answered · Essay 1 &amp; Essay 2</div>
+                </div>
+                <div class="scope-row-score" style="color:var(--essay-text)">${essayStats.correct}/${essayStats.total}</div>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              ${allStats.wrong > 0 ? `<button type="button" class="btn btn-primary" id="sum-review-wrong">Review Wrong (${allStats.wrong})</button>` : ""}
+              ${allStats.flagged > 0 ? `<button type="button" class="btn" id="sum-review-flagged">Review Flagged (${allStats.flagged})</button>` : ""}
+              ${allStats.unanswered > 0 ? `<button type="button" class="btn ${allStats.wrong === 0 ? "btn-primary" : ""}" id="sum-continue">Continue Remaining (${allStats.unanswered})</button>` : ""}
+              <button type="button" class="btn" id="sum-reset">Reset &amp; Retake</button>
+            </div>
+          </section>
+
+          <section class="review-list-card">
+            <div class="review-list-header">
+              <h3>All 66 Questions</h3>
+              <span class="badge badge-part">Tap any row to jump</span>
+            </div>
+            <div>${rows}</div>
+          </section>
+        `;
+
+        els.kbdHint.style.visibility = "hidden";
+        updateBottomBar(null, 0, 0);
+      }
+
+      function renderNavigatorGrid() {
+        const allStats = computeStats(QUESTIONS);
+        els.mapSub.textContent = `${allStats.answered} of ${allStats.total} answered · ${allStats.unanswered} left`;
+        els.mapFooterMeta.textContent = `${allStats.answered} answered · ${allStats.unanswered} left`;
+
+        els.mapStats.innerHTML = `
+          <button type="button" class="map-stat correct${mapFilter === "correct" ? " active" : ""}" data-map-filter="${mapFilter === "correct" ? "all" : "correct"}" aria-pressed="${mapFilter === "correct"}">
+            <span class="map-stat-num"><span aria-hidden="true">✓</span>${allStats.correct}</span>
+            <span class="map-stat-lbl">Correct</span>
+          </button>
+          <button type="button" class="map-stat wrong${mapFilter === "wrong" ? " active" : ""}" data-map-filter="${mapFilter === "wrong" ? "all" : "wrong"}" aria-pressed="${mapFilter === "wrong"}">
+            <span class="map-stat-num"><span aria-hidden="true">✗</span>${allStats.wrong}</span>
+            <span class="map-stat-lbl">Wrong</span>
+          </button>
+          <button type="button" class="map-stat left${mapFilter === "unanswered" ? " active" : ""}" data-map-filter="${mapFilter === "unanswered" ? "all" : "unanswered"}" aria-pressed="${mapFilter === "unanswered"}">
+            <span class="map-stat-num">${allStats.unanswered}</span>
+            <span class="map-stat-lbl">Left</span>
+          </button>
+        `;
+
+        const mapFilterDefs = [
+          { id: "all", label: `All (${allStats.total})` },
+          { id: "correct", label: `Correct (${allStats.correct})` },
+          { id: "wrong", label: `Wrong (${allStats.wrong})` },
+          { id: "unanswered", label: `Left (${allStats.unanswered})` },
+          { id: "flagged", label: `Flagged (${allStats.flagged})` }
+        ];
+        els.mapFilters.innerHTML = mapFilterDefs.map(f => `
+          <button type="button" role="tab" aria-selected="${mapFilter === f.id}"
+            class="map-chip tabular${mapFilter === f.id ? " active" : ""}"
+            data-map-filter="${f.id}">${esc(f.label)}</button>
+        `).join("");
+
+        const matchMap = q => {
+          const picked = state.answers[q.id];
+          if (mapFilter === "correct") return picked !== undefined && picked === q.answer;
+          if (mapFilter === "wrong") return picked !== undefined && picked !== q.answer;
+          if (mapFilter === "unanswered") return picked === undefined;
+          if (mapFilter === "flagged") return !!state.flagged[q.id];
+          return true;
+        };
+
+        const makeTile = q => {
+          const picked = state.answers[q.id];
+          const cls = ["q-tile", "tabular"];
+          if (isEssay(q)) cls.push("is-essay");
+          let sym = "·", st = "unanswered";
+          if (picked !== undefined) {
+            if (picked === q.answer) { cls.push("is-correct"); sym = "✓"; st = "correct"; }
+            else { cls.push("is-wrong"); sym = "✗"; st = "wrong"; }
+          }
+          if (q.id === state.currentId && state.view === "quiz") cls.push("is-current");
+          const aria = `Question ${q.id}, ${st}${isEssay(q) ? ", " + q.essayLabel : ""}${state.flagged[q.id] ? ", flagged" : ""}`;
+          return `
+            <button type="button" class="${cls.join(" ")}" data-jump="${q.id}" aria-label="${esc(aria)}">
+              <span>${q.id}</span>
+              <span class="tile-status" aria-hidden="true">${sym}</span>
+              ${state.flagged[q.id] ? `<span class="tile-flag" aria-hidden="true"></span>` : ""}
+              ${isEssay(q) ? `<span class="tile-essay-dot" aria-hidden="true"></span>` : ""}
+            </button>
+          `;
+        };
+
+        const p1 = QUESTIONS.filter(q => q.section === "mcq" && matchMap(q));
+        const e1 = QUESTIONS.filter(q => q.section === "essay1" && matchMap(q));
+        const e2 = QUESTIONS.filter(q => q.section === "essay2" && matchMap(q));
+
+        if (p1.length === 0 && e1.length === 0 && e2.length === 0) {
+          const msg = {
+            correct: "No correct answers yet — start solving!",
+            wrong: "No wrong answers — nice work!",
+            unanswered: "You answered every single question!",
+            flagged: "No flagged questions yet."
+          }[mapFilter] || "No matching questions.";
+          els.mapGroups.innerHTML = `
+            <div class="map-empty">
+              <div>${esc(msg)}</div>
+              <button type="button" data-map-filter="all">Show all 66 questions</button>
+            </div>
+          `;
+          return;
+        }
+
+        let html = "";
+        if (p1.length) html += `<div class="nav-group-label"><span>Part 1 — Multiple Choice (Q1–Q50)</span><span class="tabular">${p1.length}</span></div><div class="q-grid">${p1.map(makeTile).join("")}</div>`;
+        if (e1.length) html += `<div class="nav-group-label"><span>Part 2 · Essay 1 — Multilevel &amp; BLP (Q51–Q60)</span><span class="tabular">${e1.length}</span></div><div class="q-grid">${e1.map(makeTile).join("")}</div>`;
+        if (e2.length) html += `<div class="nav-group-label"><span>Part 2 · Essay 2 — SQL Code Blanks (Q61–Q66)</span><span class="tabular">${e2.length}</span></div><div class="q-grid">${e2.map(makeTile).join("")}</div>`;
+        els.mapGroups.innerHTML = html;
+      }
+
+      function render() {
+        applyTheme();
+        renderHeaderAndToolbar();
+        if (state.view === "summary") renderSummaryView();
+        else renderQuizView();
+        if (els.mapOverlay.classList.contains("open")) renderNavigatorGrid();
+      }
+
+      // ==================== ACTIONS ====================
+      function selectOption(optId) {
+        const q = getQuestion(state.currentId);
+        if (!q || state.answers[q.id] !== undefined) return;
+        state.answers[q.id] = optId;
+        saveState();
+        render();
+      }
+
+      function clearCurrentAnswer() {
+        const q = getQuestion(state.currentId);
+        if (!q || state.answers[q.id] === undefined) return;
+        delete state.answers[q.id];
+        saveState();
+        render();
+        showToast(`Cleared answer for Q${q.id}`);
+      }
+
+      function toggleFlag() {
+        if (state.view !== "quiz") return;
+        const q = getQuestion(state.currentId);
+        if (!q) return;
+        if (state.flagged[q.id]) { delete state.flagged[q.id]; showToast(`Removed flag from Q${q.id}`); }
+        else { state.flagged[q.id] = true; showToast(`Flagged Q${q.id} for review`); }
+        saveState();
+        render();
+      }
+
+      function stepQuestion(delta) {
+        const list = getFilteredQuestions();
+        if (list.length === 0) return;
+        const idx = list.findIndex(q => q.id === state.currentId);
+        if (idx === -1) return;
+        if (delta > 0 && idx === list.length - 1) {
+          state.view = "summary";
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        const nextIdx = Math.max(0, Math.min(list.length - 1, idx + delta));
+        if (nextIdx === idx) return;
+        state.currentId = list[nextIdx].id;
+        navDir = delta > 0 ? "next" : "prev";
+        saveState();
+        render();
+        scrollTopIfNeeded();
+      }
+
+      function jumpToQuestion(qId) {
+        if (!getFilteredQuestions().some(q => q.id === qId)) state.filter = "all";
+        state.currentId = qId;
+        state.view = "quiz";
+        navDir = "fade";
+        saveState();
+        closeOverlay(els.mapOverlay);
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function setFilter(filterId) {
+        state.filter = filterId;
+        state.view = "quiz";
+        const list = getFilteredQuestions(filterId);
+        if (list.length > 0 && !list.some(q => q.id === state.currentId)) state.currentId = list[0].id;
+        navDir = "fade";
+        saveState();
+        render();
+      }
+
+      function openOverlay(overlayEl, focusSelector) {
+        lastFocused = document.activeElement;
+        overlayEl.hidden = false;
+        void overlayEl.offsetWidth;
+        requestAnimationFrame(() => {
+          overlayEl.classList.add("open");
+          const target = focusSelector ? overlayEl.querySelector(focusSelector) : null;
+          if (target) target.focus();
+        });
+      }
+
+      function closeOverlay(overlayEl) {
+        if (!overlayEl.classList.contains("open")) return;
+        overlayEl.classList.remove("open");
+        setTimeout(() => { if (!overlayEl.classList.contains("open")) overlayEl.hidden = true; }, 220);
+        if (lastFocused && typeof lastFocused.focus === "function") { lastFocused.focus(); lastFocused = null; }
+      }
+
+      function resetExam() {
+        const keepTheme = state.theme;
+        state = getDefaultState();
+        state.theme = keepTheme;
+        mapFilter = "all";
+        resetFromMap = false;
+        navDir = "fade";
+        saveState();
+        closeOverlay(els.resetOverlay);
+        closeOverlay(els.mapOverlay);
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("Trial Exam 2 reset — starting fresh from Q1");
+      }
+
+      // ==================== EVENTS ====================
+      els.themeBtn.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        saveSharedTheme(state.theme);
+        saveState();
+        applyTheme();
+      });
+
+      els.homeBtn.addEventListener("click", () => {
+        state.view = "quiz"; navDir = "fade"; saveState(); render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      els.toggleSummaryBtn.addEventListener("click", () => {
+        state.view = state.view === "summary" ? "quiz" : "summary";
+        navDir = "fade"; saveState(); render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      els.openMapBtn.addEventListener("click", () => { renderNavigatorGrid(); openOverlay(els.mapOverlay, "#close-map-btn"); });
+      els.bbMap.addEventListener("click", () => { renderNavigatorGrid(); openOverlay(els.mapOverlay, "#close-map-btn"); });
+      els.closeMapBtn.addEventListener("click", () => closeOverlay(els.mapOverlay));
+      els.mapOverlay.addEventListener("click", e => { if (e.target === els.mapOverlay) closeOverlay(els.mapOverlay); });
+
+      function cancelReset() {
+        closeOverlay(els.resetOverlay);
+        if (resetFromMap) {
+          resetFromMap = false;
+          renderNavigatorGrid();
+          openOverlay(els.mapOverlay, "#close-map-btn");
+        }
+      }
+
+      els.resetBtn.addEventListener("click", () => { resetFromMap = false; openOverlay(els.resetOverlay, "#cancel-reset-btn"); });
+      els.mapResetBtn.addEventListener("click", () => {
+        resetFromMap = true;
+        closeOverlay(els.mapOverlay);
+        openOverlay(els.resetOverlay, "#cancel-reset-btn");
+      });
+      els.closeResetBtn.addEventListener("click", cancelReset);
+      els.cancelResetBtn.addEventListener("click", cancelReset);
+      els.resetOverlay.addEventListener("click", e => { if (e.target === els.resetOverlay) cancelReset(); });
+      els.confirmResetBtn.addEventListener("click", resetExam);
+
+      els.bbPrev.addEventListener("click", () => stepQuestion(-1));
+      els.bbNext.addEventListener("click", () => stepQuestion(1));
+
+      els.filterStrip.addEventListener("click", e => {
+        const chip = e.target.closest("[data-filter]");
+        if (chip) setFilter(chip.dataset.filter);
+      });
+
+      els.viewMount.addEventListener("click", e => {
+        const optBtn = e.target.closest("[data-opt]");
+        if (optBtn) { selectOption(optBtn.dataset.opt); return; }
+        const jumpBtn = e.target.closest("[data-jump]");
+        if (jumpBtn) { jumpToQuestion(Number(jumpBtn.dataset.jump)); return; }
+        if (e.target.closest("#flag-btn")) { toggleFlag(); return; }
+        if (e.target.closest("#clear-one-btn")) { clearCurrentAnswer(); return; }
+        if (e.target.closest("#desk-prev")) { stepQuestion(-1); return; }
+        if (e.target.closest("#desk-next")) { stepQuestion(1); return; }
+        if (e.target.closest("#desk-map")) { renderNavigatorGrid(); openOverlay(els.mapOverlay, "#close-map-btn"); return; }
+        if (e.target.closest("#figure-toggle")) {
+          state.contextOpen = !state.contextOpen;
+          saveState();
+          const box = document.getElementById("figure-box");
+          const tog = document.getElementById("figure-toggle");
+          if (box && tog) {
+            box.dataset.open = state.contextOpen ? "true" : "false";
+            tog.setAttribute("aria-expanded", state.contextOpen ? "true" : "false");
+          }
+          return;
+        }
+        if (e.target.closest("#empty-all-btn")) { setFilter("all"); return; }
+        if (e.target.closest("#empty-summary-btn")) { state.view = "summary"; saveState(); render(); return; }
+        if (e.target.closest("#sum-review-wrong")) { setFilter("wrong"); return; }
+        if (e.target.closest("#sum-review-flagged")) { setFilter("flagged"); return; }
+        if (e.target.closest("#sum-continue")) { setFilter("unanswered"); return; }
+        if (e.target.closest("#sum-reset")) { openOverlay(els.resetOverlay, "#cancel-reset-btn"); return; }
+      });
+
+      els.mapOverlay.addEventListener("click", e => {
+        const mf = e.target.closest("[data-map-filter]");
+        if (mf) {
+          mapFilter = mf.dataset.mapFilter;
+          renderNavigatorGrid();
+          return;
+        }
+        const tile = e.target.closest("[data-jump]");
+        if (tile) jumpToQuestion(Number(tile.dataset.jump));
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (els.resetOverlay.classList.contains("open")) cancelReset();
+          else if (els.mapOverlay.classList.contains("open")) closeOverlay(els.mapOverlay);
+          return;
+        }
+        if (els.resetOverlay.classList.contains("open") || els.mapOverlay.classList.contains("open")) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+
+        const key = e.key.toLowerCase();
+        if (key === "g" || key === "m") { e.preventDefault(); renderNavigatorGrid(); openOverlay(els.mapOverlay, "#close-map-btn"); return; }
+        if (state.view !== "quiz") return;
+        if (e.key === "ArrowRight") { e.preventDefault(); stepQuestion(1); return; }
+        if (e.key === "ArrowLeft")  { e.preventDefault(); stepQuestion(-1); return; }
+        if (key === "f")            { e.preventDefault(); toggleFlag(); return; }
+
+        const q = getQuestion(state.currentId);
+        if (!q) return;
+        if (e.key === "Enter" && state.answers[q.id] !== undefined && document.activeElement === document.body) {
+          e.preventDefault(); stepQuestion(1); return;
+        }
+        if (state.answers[q.id] !== undefined) return;
+
+        const numIdx = ["1", "2", "3", "4"].indexOf(key);
+        if (numIdx !== -1 && q.options[numIdx]) { e.preventDefault(); selectOption(q.options[numIdx].id); return; }
+        if (["a", "b", "c", "d"].includes(key)) {
+          const match = q.options.find(o => o.id === key);
+          if (match) { e.preventDefault(); selectOption(match.id); }
+        }
+      });
+
+      let touchStart = null;
+      els.viewMount.addEventListener("touchstart", e => {
+        if (state.view !== "quiz" || e.touches.length !== 1) return;
+        if (e.target.closest(".code-scroll, .table-scroll")) { touchStart = null; return; }
+        const t = e.touches[0];
+        touchStart = { x: t.clientX, y: t.clientY, time: Date.now() };
+      }, { passive: true });
+
+      els.viewMount.addEventListener("touchend", e => {
+        if (!touchStart || e.changedTouches.length !== 1) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
+        const dt = Date.now() - touchStart.time;
+        touchStart = null;
+        if (dt > 550 || Math.abs(dx) < 64 || Math.abs(dy) > Math.abs(dx) * 0.65) return;
+        if (dx < 0) stepQuestion(1);
+        else stepQuestion(-1);
+      }, { passive: true });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
