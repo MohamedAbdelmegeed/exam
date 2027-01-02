@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F5F7" id="theme-color-meta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>COM104 Data Analysis — Fall 2024 Final Exam (Model A)</title>
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #EFEFF4;
+      --bg-glass: rgba(245, 245, 247, 0.80);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --text: #1D1D1F;
+      --text-secondary: #515154;
+      --text-muted: #6E6E73;
+
+      --accent: #0071E3;
+      --accent-hover: #0066CC;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+
+      --indigo: #5E5CE6;
+      --indigo-soft: rgba(94, 92, 230, 0.11);
+      --indigo-border: rgba(94, 92, 230, 0.28);
+
+      --success: #15803D;
+      --success-solid: #16A34A;
+      --success-soft: rgba(22, 163, 74, 0.11);
+      --success-border: rgba(22, 163, 74, 0.42);
+
+      --danger: #B91C1C;
+      --danger-solid: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --danger-border: rgba(220, 38, 38, 0.40);
+
+      --warn: #B45309;
+      --warn-solid: #D97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --warn-border: rgba(217, 119, 6, 0.38);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+
+      --radius-card: 24px;
+      --radius-inner: 14px;
+      --radius-pill: 999px;
+      --header-h: 64px;
+      --bottom-bar-h: 68px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0E0F12;
+      --bg-elevated: #16181D;
+      --bg-subtle: #1F2229;
+      --bg-glass: rgba(14, 15, 18, 0.80);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F5F5F7;
+      --text-secondary: #D1D1D6;
+      --text-muted: #98989F;
+
+      --accent: #2997FF;
+      --accent-hover: #40A3FF;
+      --accent-soft: rgba(41, 151, 255, 0.14);
+
+      --indigo: #8E8CFF;
+      --indigo-soft: rgba(125, 122, 255, 0.16);
+      --indigo-border: rgba(142, 140, 255, 0.34);
+
+      --success: #4ADE80;
+      --success-solid: #22C55E;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --success-border: rgba(74, 222, 128, 0.42);
+
+      --danger: #F87171;
+      --danger-solid: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.42);
+
+      --warn: #FBBF24;
+      --warn-solid: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.38);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      font-size: 16px; line-height: 1.5; color: var(--text); background-color: var(--bg);
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+
+    body { margin: 0; min-height: 100dvh; background-color: var(--bg); color: var(--text); overflow-x: clip; transition: background-color 200ms ease, color 200ms ease; }
+    button, a { font-family: inherit; font-size: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* HEADER */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { max-width: 920px; margin: 0 auto; height: var(--header-h); padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; background: none; border: 0; padding: 4px 0; text-align: left; }
+    .brand-icon { width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; background: var(--indigo-soft); color: var(--indigo); display: grid; place-items: center; }
+    .brand-text { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-title { font-size: 14px; font-weight: 650; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-btn {
+      min-width: 40px; min-height: 40px; padding: 0 10px; border-radius: 12px;
+      border: 1px solid transparent; background: transparent; color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 13px; font-weight: 550; transition: background-color 150ms ease, color 150ms ease;
+    }
+    .icon-btn:hover { background: var(--bg-subtle); color: var(--text); }
+    .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+    .icon-btn .btn-label { display: none; }
+
+    .progress-rail { position: relative; height: 3px; width: 100%; background: var(--border); overflow: hidden; display: flex; }
+    .progress-seg { height: 100%; transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .progress-seg.correct { background: var(--success-solid); }
+    .progress-seg.wrong { background: var(--danger-solid); }
+
+    /* MAIN */
+    .container { max-width: 780px; margin: 0 auto; padding: 16px 16px calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 28px); }
+
+    /* 4-Tab Switcher */
+    .exam-switcher { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 4px; margin-bottom: 16px; border-radius: 14px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .exam-tab {
+      min-width: 0; min-height: 42px; padding: 5px 2px; border-radius: 10px; text-decoration: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      font-size: 11px; font-weight: 600; line-height: 1.15; color: var(--text-muted); text-align: center;
+      transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+    .exam-tab .tab-count { font-size: 9.5px; opacity: 0.78; font-weight: 550; }
+    .exam-tab:hover { color: var(--text); }
+    .exam-tab.active { background: var(--bg-elevated); color: var(--text); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+
+    /* Toolbar */
+    .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .stats-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .score-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+      border-radius: var(--radius-pill); background: var(--bg-elevated); border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 550; color: var(--text-secondary); box-shadow: var(--shadow-sm);
+    }
+    .stat-pill .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .stat-pill.correct { color: var(--success); }
+    .stat-pill.correct .dot { background: var(--success-solid); }
+    .stat-pill.wrong { color: var(--danger); }
+    .stat-pill.wrong .dot { background: var(--danger-solid); }
+
+    .row-links { display: flex; align-items: center; gap: 4px; }
+    .results-link {
+      border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 600;
+      padding: 6px 9px; border-radius: 10px; display: inline-flex; align-items: center; gap: 4px;
+      transition: background-color 150ms ease;
+    }
+    .results-link:hover { background: var(--accent-soft); }
+    .results-link.notes-link { color: var(--indigo); background: var(--indigo-soft); border: 1px solid var(--indigo-border); }
+
+    .filter-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .filter-strip::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0; min-height: 36px; padding: 0 13px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-secondary);
+      font-size: 13px; font-weight: 550; display: inline-flex; align-items: center; gap: 6px;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip:active { transform: scale(0.97); }
+    .chip.active { background: var(--text); color: var(--bg-elevated); border-color: var(--text); }
+    .chip-count { font-size: 11.5px; font-weight: 600; opacity: 0.72; }
+
+    /* CARD */
+    .card {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card); padding: 20px; touch-action: pan-y;
+    }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInLeft  { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeUp       { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .anim-next { animation: slideInRight 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-prev { animation: slideInLeft 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-fade { animation: fadeUp 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .q-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .q-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 36px; }
+    .q-num { font-size: 14px; font-weight: 700; color: var(--indigo); background: var(--indigo-soft); padding: 4px 11px; border-radius: var(--radius-pill); }
+    .q-pos { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: var(--radius-pill); }
+    .badge-part { background: var(--bg-subtle); color: var(--text-secondary); }
+    .badge-quirk { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+
+    .flag-btn {
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-muted);
+      display: grid; place-items: center; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .flag-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .flag-btn:active { transform: scale(0.94); }
+    .flag-btn[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+
+    .q-note {
+      margin: 0 0 14px; padding: 10px 13px; border-radius: 12px;
+      background: var(--warn-soft); border: 1px solid var(--warn-border);
+      font-size: 12.5px; font-weight: 550; color: var(--warn); line-height: 1.45;
+    }
+
+    .q-text { margin: 0 0 20px; font-size: clamp(1.04rem, 2.4vw, 1.22rem); font-weight: 600; line-height: 1.48; letter-spacing: -0.015em; color: var(--text); }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%; min-height: 54px; padding: 13px 15px; border-radius: var(--radius-inner);
+      border: 1.5px solid var(--border); background: var(--bg-elevated); color: var(--text);
+      display: flex; align-items: center; gap: 12px; text-align: left;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+    }
+    .opt-btn:not(:disabled):hover { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn:not(:disabled):active { transform: scale(0.988); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 9px;
+      background: var(--bg-subtle); color: var(--text-secondary); display: grid; place-items: center;
+      font-size: 12.5px; font-weight: 700; border: 1px solid var(--border);
+    }
+    .opt-content { flex: 1; min-width: 0; }
+    .opt-text { font-size: 14.5px; font-weight: 500; line-height: 1.42; word-break: break-word; }
+    .opt-status-icon { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
+
+    .opt-btn.is-correct { border-color: var(--success-border); background: var(--success-soft); }
+    .opt-btn.is-correct .opt-letter { background: var(--success-solid); border-color: var(--success-solid); color: #FFFFFF; }
+    .opt-btn.is-correct .opt-status-icon { color: var(--success); }
+    .opt-btn.is-wrong { border-color: var(--danger-border); background: var(--danger-soft); }
+    .opt-btn.is-wrong .opt-letter { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
+    .opt-btn.is-wrong .opt-status-icon { color: var(--danger); }
+    .opt-btn.is-dimmed { opacity: 0.56; }
+
+    .feedback {
+      margin-top: 18px; padding: 15px 16px; border-radius: var(--radius-inner);
+      border: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-start;
+      animation: fadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .feedback.correct { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback.wrong { background: var(--danger-soft); border-color: var(--danger-border); }
+    .feedback-icon { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; }
+    .feedback.correct .feedback-icon { background: var(--success-solid); color: #FFFFFF; }
+    .feedback.wrong .feedback-icon { background: var(--danger-solid); color: #FFFFFF; }
+    .feedback-body { flex: 1; min-width: 0; }
+    .feedback-title { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
+    .feedback.correct .feedback-title { color: var(--success); }
+    .feedback.wrong .feedback-title { color: var(--danger); }
+    .feedback-reason { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
+    .feedback-meta { margin-top: 6px; font-size: 11.5px; color: var(--text-muted); }
+    .change-answer-btn { margin-top: 8px; background: none; border: 0; padding: 0; font-size: 12px; font-weight: 600; color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
+    .change-answer-btn:hover { color: var(--text); }
+
+    .card-nav { display: none; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .btn {
+      min-height: 44px; padding: 0 18px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--text); font-size: 14px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    .btn:not(:disabled):hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .btn:not(:disabled):active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn-primary:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-danger { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--bg-subtle); color: var(--text); }
+
+    .kbd-hint { display: none; margin-top: 14px; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-muted); }
+    .kbd-hint kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; padding: 2px 6px; border-radius: 5px; background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-secondary); margin-right: 3px; }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      background: var(--bg-glass); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-top: 1px solid var(--border); padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+    .bottom-bar-inner { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+    .bb-btn {
+      min-height: 46px; min-width: 46px; padding: 0 14px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text);
+      font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow-sm);
+    }
+    .bb-btn:disabled { opacity: 0.35; }
+    .bb-btn.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .bb-grid-btn { min-height: 46px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: var(--shadow-sm); }
+
+    /* Empty & Summary */
+    .empty-card, .summary-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 32px 22px; text-align: center; margin-bottom: 16px; }
+    .empty-icon { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 16px; background: var(--bg-subtle); color: var(--text-muted); display: grid; place-items: center; }
+    .empty-title { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+    .empty-desc { margin: 0 0 20px; font-size: 14px; color: var(--text-muted); }
+
+    .ring-wrap { position: relative; width: 148px; height: 148px; margin: 0 auto 16px; }
+    .ring-svg { width: 148px; height: 148px; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--bg-subtle); stroke-width: 11; }
+    .ring-fill { fill: none; stroke: var(--indigo); stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-pct { font-size: 32px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; }
+    .ring-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+    .summary-title { margin: 0 0 4px; font-size: 22px; font-weight: 750; }
+    .summary-sub { margin: 0 0 22px; font-size: 14px; color: var(--text-muted); }
+    .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; text-align: left; }
+    .sum-stat { padding: 13px 14px; border-radius: var(--radius-inner); background: var(--bg-subtle); border: 1px solid var(--border); }
+    .sum-stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-bottom: 3px; }
+    .sum-stat-val { font-size: 20px; font-weight: 700; }
+    .sum-stat-val.correct { color: var(--success); }
+    .sum-stat-val.wrong { color: var(--danger); }
+    .scope-compare { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 22px; text-align: left; }
+    .scope-row { padding: 12px 14px; border-radius: var(--radius-inner); border: 1px solid var(--border); background: var(--bg-elevated); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .scope-row-title { font-size: 13.5px; font-weight: 600; }
+    .scope-row-sub { font-size: 12px; color: var(--text-muted); }
+    .scope-row-score { font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .review-list-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; }
+    .review-list-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .review-list-header h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .review-item { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--border); padding: 13px 18px; display: flex; align-items: flex-start; gap: 12px; text-align: left; transition: background-color 140ms ease; }
+    .review-item:last-child { border-bottom: 0; }
+    .review-item:hover { background: var(--bg-subtle); }
+    .rev-badge { flex-shrink: 0; width: 46px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; background: var(--bg-subtle); color: var(--text-muted); }
+    .rev-badge.correct { background: var(--success-soft); color: var(--success); }
+    .rev-badge.wrong { background: var(--danger-soft); color: var(--danger); }
+    .rev-body { flex: 1; min-width: 0; }
+    .rev-q { font-size: 13.5px; font-weight: 550; color: var(--text); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rev-meta { margin-top: 3px; font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* SHEETS / MODALS */
+    .overlay {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 200ms ease;
+    }
+    .overlay[hidden] { display: none; }
+    html[data-theme="dark"] .overlay { background: rgba(0, 0, 0, 0.66); }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+
+    .sheet {
+      width: 100%; max-width: 680px; max-height: 88dvh; background: var(--bg-elevated);
+      border: 1px solid var(--border); border-radius: 26px 26px 0 0; box-shadow: var(--shadow-modal);
+      display: flex; flex-direction: column; transform: translateY(28px);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1); padding-bottom: env(safe-area-inset-bottom);
+    }
+    .overlay.open .sheet { transform: translateY(0); }
+    .sheet.dialog { max-width: 420px; }
+    .sheet-grabber { width: 38px; height: 4px; border-radius: 2px; background: var(--border-strong); margin: 10px auto 2px; flex-shrink: 0; }
+    .sheet-header { padding: 12px 18px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .sheet-title { margin: 0; font-size: 16.5px; font-weight: 700; }
+    .sheet-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .sheet-body { padding: 16px 18px 20px; overflow-y: auto; flex: 1; min-height: 0; }
+    .sheet-footer { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--bg-elevated); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; border-radius: 0 0 26px 26px; }
+    .sheet-footer-meta { font-size: 13px; font-weight: 550; color: var(--text-muted); }
+
+    .btn-reset-sm { min-height: 40px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--danger-border); background: var(--danger-soft); color: var(--danger); font-size: 13px; font-weight: 650; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-reset-sm:hover { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
+
+    .ref-card { padding: 14px 15px; border-radius: var(--radius-inner); background: var(--bg-subtle); border: 1px solid var(--border); margin-bottom: 12px; }
+    .ref-card h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--text); }
+    .ref-card p { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+    .ref-card ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+    .ref-card li { margin-bottom: 5px; }
+    .ref-card li:last-child { margin-bottom: 0; }
+    .warn-card { background: var(--warn-soft); border-color: var(--warn-border); }
+    .warn-card h3 { color: var(--warn); }
+
+    /* Navigator */
+    .map-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .map-stat { padding: 10px 8px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg-subtle); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: border-color 140ms ease, background-color 140ms ease; }
+    .map-stat-num { font-size: 20px; font-weight: 750; line-height: 1.1; display: inline-flex; align-items: center; gap: 4px; }
+    .map-stat-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .map-stat.correct .map-stat-num { color: var(--success); }
+    .map-stat.wrong .map-stat-num { color: var(--danger); }
+    .map-stat.left .map-stat-num { color: var(--text-secondary); }
+    .map-stat.active.correct { background: var(--success-soft); border-color: var(--success-solid); }
+    .map-stat.active.wrong { background: var(--danger-soft); border-color: var(--danger-solid); }
+    .map-stat.active.left { background: var(--bg-elevated); border-color: var(--text); }
+
+    .map-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+    .map-filters::-webkit-scrollbar { display: none; }
+    .map-chip { flex-shrink: 0; min-height: 32px; padding: 0 11px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+    .map-chip.active { background: var(--text); color: var(--bg-elevated); border-color: var(--text); }
+    .map-empty { padding: 26px 16px; text-align: center; color: var(--text-muted); font-size: 13.5px; border-radius: 14px; background: var(--bg-subtle); border: 1px dashed var(--border-strong); }
+    .map-empty button { margin-top: 8px; background: none; border: 0; color: var(--accent); font-weight: 650; text-decoration: underline; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px; font-size: 11.5px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--border-strong); background: var(--bg-subtle); }
+    .legend-swatch.correct { background: var(--success-solid); border-color: var(--success-solid); }
+    .legend-swatch.wrong { background: var(--danger-solid); border-color: var(--danger-solid); }
+    .legend-swatch.current { background: transparent; border: 2px solid var(--accent); }
+    .legend-swatch.flag { background: var(--warn-solid); border-color: var(--warn-solid); border-radius: 50%; }
+
+    .nav-group-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin: 14px 0 8px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-group-label:first-child { margin-top: 0; }
+    .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .q-tile {
+      position: relative; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle); color: var(--text-secondary); font-size: 13px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1;
+    }
+    .q-tile .tile-status { font-size: 10px; font-weight: 800; line-height: 1; }
+    .q-tile.is-correct { background: rgba(22, 163, 74, 0.16); border-color: var(--success-solid); color: var(--success); }
+    .q-tile.is-wrong { background: rgba(220, 38, 38, 0.16); border-color: var(--danger-solid); color: var(--danger); }
+    html[data-theme="dark"] .q-tile.is-correct { background: rgba(34, 197, 94, 0.22); }
+    html[data-theme="dark"] .q-tile.is-wrong { background: rgba(239, 68, 68, 0.22); }
+    .q-tile.is-current { box-shadow: 0 0 0 2.5px var(--accent); border-color: var(--accent); }
+    .q-tile.is-current:not(.is-correct):not(.is-wrong) { color: var(--accent); }
+    .q-tile .tile-flag { position: absolute; top: 4px; right: 4px; width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--warn-solid); }
+    .q-tile .tile-quirk { position: absolute; top: 4px; left: 4px; width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--warn-solid); opacity: 0.9; }
+
+    .dialog-text { margin: 0 0 18px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.55; }
+    .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 14px);
+      transform: translate(-50%, 16px); z-index: 70; padding: 10px 16px; border-radius: var(--radius-pill);
+      background: var(--text); color: var(--bg-elevated); font-size: 13px; font-weight: 600;
+      box-shadow: var(--shadow-modal); opacity: 0; pointer-events: none; transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1); white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (min-width: 768px) {
+      .container { padding: 24px 24px 56px; }
+      .icon-btn .btn-label { display: inline; }
+      .exam-tab { flex-direction: row; gap: 5px; font-size: 12.5px; min-height: 38px; padding: 6px 8px; }
+      .exam-tab .tab-count { font-size: 11.5px; }
+      .card { padding: 32px; }
+      .card-nav { display: flex; }
+      .kbd-hint { display: flex; }
+      .bottom-bar { display: none; }
+      .toast { bottom: 28px; }
+      .summary-grid { grid-template-columns: repeat(4, 1fr); }
+      .scope-compare { grid-template-columns: 1fr 1fr; }
+      .overlay { align-items: center; padding: 24px; }
+      .sheet { border-radius: 26px; transform: scale(0.96) translateY(10px); }
+      .overlay.open .sheet { transform: scale(1) translateY(0); }
+      .sheet-grabber { display: none; }
+      .q-grid { grid-template-columns: repeat(10, 1fr); }
+      .q-tile { min-height: 46px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="home-btn" aria-label="Go to current question">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">COM104 · Data Analysis</span>
+          <span class="brand-sub">Fall 2024 Final · Model A (51)</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="open-map-btn" aria-label="Open question navigator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span class="btn-label tabular" id="map-btn-count">Questions</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+
+        <button type="button" class="icon-btn danger" id="reset-btn" aria-label="Reset exam">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          <span class="btn-label">Reset</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-seg correct" id="prog-correct" style="width: 0%"></div>
+      <div class="progress-seg wrong" id="prog-wrong" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="exam-switcher" aria-label="Switch page">
+      <a class="exam-tab" href="index.html"><span>Practice 30</span><span class="tab-count tabular">(30)</span></a>
+      <a class="exam-tab" href="mock-exam.html"><span>Full Mock</span><span class="tab-count tabular">(50m)</span></a>
+      <a class="exam-tab active" href="fall-2024-final.html" aria-current="page"><span>Fall 2024</span><span class="tab-count tabular">(51)</span></a>
+      <a class="exam-tab" href="duas.html" lang="ar"><span>أدعية</span><span class="tab-count tabular">(14)</span></a>
+    </nav>
+
+    <section class="toolbar" aria-label="Progress and filters">
+      <div class="stats-row">
+        <div class="score-chips tabular" id="stats-chips"></div>
+        <div class="row-links">
+          <button type="button" class="results-link notes-link" id="open-notes-btn">Paper Notes</button>
+          <button type="button" class="results-link" id="toggle-summary-btn"></button>
+        </div>
+      </div>
+      <div class="filter-strip" id="filter-strip" role="tablist" aria-label="Filter questions"></div>
+    </section>
+
+    <div id="view-mount"></div>
+
+    <div class="kbd-hint" id="kbd-hint" aria-hidden="true">
+      <span><kbd>A–E</kbd> / <kbd>1–4</kbd> Answer</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+      <span><kbd>F</kbd> Flag</span>
+      <span><kbd>G</kbd> Map</span>
+      <span><kbd>R</kbd> Paper notes</span>
+    </div>
+  </main>
+
+  <nav class="bottom-bar" id="bottom-bar" aria-label="Question navigation">
+    <div class="bottom-bar-inner">
+      <button type="button" class="bb-btn" id="bb-prev" aria-label="Previous question">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Prev</span>
+      </button>
+      <button type="button" class="bb-grid-btn tabular" id="bb-map" aria-label="Jump to any question">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span id="bb-map-label">1 / 51</span>
+      </button>
+      <button type="button" class="bb-btn primary" id="bb-next" aria-label="Next question">
+        <span id="bb-next-label">Next</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Original Paper Notes & Disclaimer Sheet -->
+  <div class="overlay" id="notes-overlay" role="dialog" aria-modal="true" aria-labelledby="notes-title" hidden>
+    <div class="sheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 class="sheet-title" id="notes-title">Fall 2024–2025 Final (Model A) — Notes</h2>
+          <div class="sheet-sub">Dr. Marwa Moustafa · HNU · Closed-book · No calculator · 2 Hours</div>
+        </div>
+        <button type="button" class="icon-btn" id="close-notes-btn" aria-label="Close paper notes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="ref-card warn-card">
+          <h3>About the Answer Key</h3>
+          <p>The original <strong>FinalNU_ModelA.PDF</strong> has <strong>no printed answer key page</strong>. All 51 answers and explanations here were carefully derived from standard COM104 course concepts (Kuhn &amp; Johnson / lectures).</p>
+        </div>
+        <div class="ref-card">
+          <h3>Printed Paper Quirks Preserved</h3>
+          <ul>
+            <li><strong>Q16 (Duplicate):</strong> Identical wording and options to <strong>Q7</strong> on the original printed paper.</li>
+            <li><strong>Q43 (Fused into 2 questions):</strong> On page 4, two separate questions were merged under number 43. Split cleanly into <strong>Q43a</strong> (K-Fold CV fold size) and <strong>Q43b</strong> (outlier-robust rank/tree models) → 51 interactive items total.</li>
+            <li><strong>Q35 (Duplicate label D):</strong> Printed options list <code>A, D, D, E</code>. The second <code>D)</code> is labeled <strong>D*</strong> here so both stay distinct.</li>
+            <li><strong>Non-consecutive letters:</strong> Several items skip letters on the original paper (e.g., <code>A, B, D, E</code>, <code>A, C, D, E</code>, Q26 starts at <code>B</code>, and Q49 uses <code>D) True / E) False</code>). Original printed labels are kept verbatim.</li>
+            <li><strong>Keyboard tip:</strong> Press <code>A–E</code> by printed letter, or <code>1–4</code> by option position.</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h3>Topic Breakdown (51 Items)</h3>
+          <ul>
+            <li><strong>Analytics &amp; Stats (14):</strong> Q1, Q2, Q8, Q9, Q10, Q11, Q12, Q14, Q15, Q17, Q18, Q20, Q21, Q23</li>
+            <li><strong>Wrangling &amp; Scaling (9):</strong> Q3, Q4, Q5, Q6, Q7, Q16, Q29, Q30, Q31</li>
+            <li><strong>Encoding &amp; Text (6):</strong> Q13, Q22, Q24, Q25, Q26, Q46</li>
+            <li><strong>Transforms &amp; Dim. Reduction (10):</strong> Q27, Q28, Q32, Q33, Q34, Q35, Q36, Q37, Q47, Q48</li>
+            <li><strong>Selection, Eval &amp; Models (12):</strong> Q19, Q38, Q39, Q40, Q41, Q42, Q43a, Q43b, Q44, Q45, Q49, Q50</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Navigator Sheet -->
+  <div class="overlay" id="map-overlay" role="dialog" aria-modal="true" aria-labelledby="map-title" hidden>
+    <div class="sheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 class="sheet-title" id="map-title">Question Navigator</h2>
+          <div class="sheet-sub tabular" id="map-sub">0 of 51 answered</div>
+        </div>
+        <button type="button" class="icon-btn" id="close-map-btn" aria-label="Close question navigator">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="map-stats tabular" id="map-stats"></div>
+        <div class="map-filters" id="map-filters" role="tablist" aria-label="Filter navigator tiles"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-swatch current"></span>Current</span>
+          <span class="legend-item"><span class="legend-swatch correct"></span>Correct (✓)</span>
+          <span class="legend-item"><span class="legend-swatch wrong"></span>Wrong (✗)</span>
+          <span class="legend-item"><span class="legend-swatch"></span>Left</span>
+          <span class="legend-item"><span class="legend-swatch flag"></span>Flagged / Note</span>
+        </div>
+        <div id="map-groups"></div>
+      </div>
+      <div class="sheet-footer">
+        <span class="sheet-footer-meta tabular" id="map-footer-meta">0 answered · 51 left</span>
+        <button type="button" class="btn-reset-sm" id="map-reset-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Dialog -->
+  <div class="overlay" id="reset-overlay" role="dialog" aria-modal="true" aria-labelledby="reset-title" hidden>
+    <div class="sheet dialog">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="reset-title">Reset Fall 2024 Final?</h2>
+        <button type="button" class="icon-btn" id="close-reset-btn" aria-label="Cancel reset">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <p class="dialog-text">This clears all saved answers and flags across all 51 items and takes you back to <strong>Q1</strong>.</p>
+        <div class="dialog-actions">
+          <button type="button" class="btn" id="cancel-reset-btn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirm-reset-btn">Reset All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "com104_fall2024_final_v1";
+      const THEME_KEY = "com104_theme_v1";
+
+      // COM104 Final EXAM (Model A), Fall 2024-2025, Dr. Marwa Moustafa — 51 items (Q43 split into 43a & 43b)
+      // Original printed option labels preserved verbatim; derived answer key (PDF has no answer key page).
+      const QUESTIONS = [
+        {
+          id: "1", group: "analytics", tag: "Analytics",
+          text: "A retail manager reviews a weekly report showing that sales dropped by 15% last Tuesday. Which category of analytics is this report providing?",
+          options: [
+            { id: "a", label: "A", text: "Predictive Analytics" },
+            { id: "b", label: "B", text: "Prescriptive Analytics" },
+            { id: "c", label: "C", text: "Descriptive Analytics" },
+            { id: "d", label: "D", text: "Diagnostic Analytics" }
+          ],
+          answer: "c",
+          reason: "Descriptive Analytics summarizes what happened in historical data (sales dropped 15% last Tuesday)."
+        },
+        {
+          id: "2", group: "analytics", tag: "Probability",
+          text: "In a class, 50% of students are female (Event A) and 50% are above the median height (Event B). If P(A and B) = 0.25, what is the relationship between Events A and B?",
+          options: [
+            { id: "a", label: "A", text: "Mutually Exclusive" },
+            { id: "b", label: "B", text: "Dependent" },
+            { id: "d", label: "D", text: "Correlated" },
+            { id: "e", label: "E", text: "Independent" }
+          ],
+          answer: "e",
+          reason: "P(A) × P(B) = 0.50 × 0.50 = 0.25 = P(A and B), which satisfies the definition of independence."
+        },
+        {
+          id: "3", group: "wrangling", tag: "Missing Data",
+          text: "In a survey about sensitive health topics, individuals with high levels of depression are found to be less likely to answer. This type of missing data is classified as:",
+          options: [
+            { id: "a", label: "A", text: "Missing Completely at Random (MCAR)" },
+            { id: "b", label: "B", text: "Missing Not at Random (MNAR)" },
+            { id: "c", label: "C", text: "Missing at Random (MAR)." },
+            { id: "d", label: "D", text: "Randomly Missing (RM)" }
+          ],
+          answer: "b",
+          reason: "When missingness depends directly on the unobserved missing value itself (level of depression), it is MNAR."
+        },
+        {
+          id: "4", group: "wrangling", tag: "Missing Data",
+          text: "To handle missing values in a dataset, a researcher creates 10 different versions of the dataset with various plausible estimates and then pools the results. This technique is known as:",
+          options: [
+            { id: "a", label: "A", text: "Multiple Imputation" },
+            { id: "b", label: "B", text: "Mean Imputation" },
+            { id: "c", label: "C", text: "Nearest Neighbor Imputation" },
+            { id: "d", label: "D", text: "Regression Interpolation" }
+          ],
+          answer: "a",
+          reason: "Multiple Imputation (e.g., MICE) creates m complete datasets (typically 5–20), analyzes each, and pools estimates."
+        },
+        {
+          id: "5", group: "wrangling", tag: "Record Linkage",
+          text: "When using blocking for record linkage, why might a team prefer Canopy (Non-Disjoint) blocking over Standard (Disjoint) blocking?",
+          options: [
+            { id: "a", label: "A", text: "It guarantees no false matches." },
+            { id: "b", label: "B", text: "It forces each record into one block only." },
+            { id: "c", label: "C", text: "It removes the need for similarity scoring." },
+            { id: "d", label: "D", text: "It reduces missed matches by allowing overlap." }
+          ],
+          answer: "d",
+          reason: "Non-disjoint (Canopy) blocking places records into multiple overlapping blocks, increasing recall and reducing missed matches."
+        },
+        {
+          id: "6", group: "wrangling", tag: "Binning",
+          text: "A data scientist bins Customer Age into groups: Student (18–24), Adult (25–60), Senior (61+). What is the main risk of this?",
+          options: [
+            { id: "a", label: "A", text: "Adds too many values" },
+            { id: "b", label: "B", text: "Can’t use Random Forest" },
+            { id: "c", label: "C", text: "Always underfits" },
+            { id: "d", label: "D", text: "Loses detail within each bin" }
+          ],
+          answer: "d",
+          reason: "Discretization treats everyone inside a wide interval (e.g., age 25 and 60) as identical, losing fine-grained information."
+        },
+        {
+          id: "7", group: "wrangling", tag: "Scaling",
+          text: "A dataset includes a feature with a few extreme outliers. Before training a neural network, the features must be scaled. Which statement is most accurate?",
+          options: [
+            { id: "a", label: "A", text: "Min-Max is always best; makes mean = 0." },
+            { id: "b", label: "B", text: "Z-score is the best option." },
+            { id: "c", label: "C", text: "Min-Max is required; ReLU only works 0–1." },
+            { id: "d", label: "D", text: "Z-score is bad because negatives kill gradients." }
+          ],
+          answer: "b",
+          reason: "Extreme outliers squeeze normal values into a tiny band under Min-Max; Z-score standardization centers at 0 and handles outliers far better."
+        },
+        {
+          id: "8", group: "analytics", tag: "Analytics",
+          text: "After seeing the 15% drop in sales, the manager uses correlation techniques to discover that a severe rainstorm occurred that same day, discouraging shoppers. This \"deep-dive\" to find the \"why\" is an example of:",
+          options: [
+            { id: "a", label: "A", text: "Descriptive Analytics" },
+            { id: "b", label: "B", text: "Predictive Analytics" },
+            { id: "d", label: "D", text: "Simulation" },
+            { id: "e", label: "E", text: "Diagnostic Analytics" }
+          ],
+          answer: "e",
+          reason: "Diagnostic Analytics digs into why an event occurred (linking the drop to the rainstorm)."
+        },
+        {
+          id: "9", group: "analytics", tag: "Probability",
+          text: "A doctor knows that 1% of the population has a certain disease. A test for the disease is 99% accurate. To update the likelihood that a patient has the disease after a positive test result, the doctor should use:",
+          options: [
+            { id: "a", label: "A", text: "Bayes' Theorem" },
+            { id: "b", label: "B", text: "The Central Limit Theorem" },
+            { id: "d", label: "D", text: "Pearson Correlation" },
+            { id: "e", label: "E", text: "Markov’s Inequality" }
+          ],
+          answer: "a",
+          reason: "Bayes' Theorem updates the prior probability (1% base rate) using new evidence (positive test result)."
+        },
+        {
+          id: "10", group: "analytics", tag: "Distributions",
+          text: "A tech company wants to show the growth of iPhone sales over time. They choose to plot a Cumulative Distribution Function (CDF). What is a potential risk of using a CDF for this purpose?",
+          options: [
+            { id: "a", label: "A", text: "Hides total sales" },
+            { id: "b", label: "B", text: "Can’t use discrete data" },
+            { id: "c", label: "C", text: "Misleads current growth rate" },
+            { id: "d", label: "D", text: "Can’t get mean" }
+          ],
+          answer: "c",
+          reason: "A cumulative plot is monotonically non-decreasing, so it can look impressive even when current period sales slow or drop."
+        },
+        {
+          id: "11", group: "analytics", tag: "Statistics",
+          text: "A small town has 9 residents with the following wealth (in thousands): {20, 30, 40, 50, 60, 70, 80, 90, 10,000}. Which measure of central tendency best represents the \"typical\" resident?",
+          options: [
+            { id: "a", label: "A", text: "Mean" },
+            { id: "c", label: "C", text: "Standard Deviation" },
+            { id: "d", label: "D", text: "Geometric Mean" },
+            { id: "e", label: "E", text: "Median" }
+          ],
+          answer: "e",
+          reason: "The median (60k) resists the extreme 10,000k outlier, whereas the mean is pulled far upward (~1,160k)."
+        },
+        {
+          id: "12", group: "analytics", tag: "Statistics",
+          text: "An investor's annual performance fluctuates wildly due to luck, though their average return is high. This \"noise\" in the data is a measure of:",
+          options: [
+            { id: "a", label: "A", text: "Variance" },
+            { id: "b", label: "B", text: "Central Tendency" },
+            { id: "d", label: "D", text: "Precision" },
+            { id: "e", label: "E", text: "Correlation" }
+          ],
+          answer: "a",
+          reason: "Variance measures how widely values fluctuate / spread around their average."
+        },
+        {
+          id: "13", group: "encoding", tag: "Encoding",
+          text: "A categorical variable Education Level has: High School, Bachelor’s, Master’s, PhD. Which encoding best keeps the natural order?",
+          options: [
+            { id: "a", label: "A", text: "One-Hot Encoding." },
+            { id: "b", label: "B", text: "Nominal Encoding" },
+            { id: "c", label: "C", text: "Weight of Evidence (WoE)." },
+            { id: "d", label: "D", text: "Ordinal Encoding." }
+          ],
+          answer: "d",
+          reason: "Ordinal Encoding assigns ordered integers reflecting the intrinsic ranking from High School to PhD."
+        },
+        {
+          id: "14", group: "analytics", tag: "Distributions",
+          text: "A factory has a 5% defect rate. If you pick 20 bulbs, the probability that exactly 2 are defective uses the ______________ distribution.",
+          options: [
+            { id: "a", label: "A", text: "Normal" },
+            { id: "b", label: "B", text: "Poisson" },
+            { id: "c", label: "C", text: "Binomial" },
+            { id: "d", label: "D", text: "Power Law." }
+          ],
+          answer: "c",
+          reason: "Fixed n = 20 independent trials with constant defect probability p = 0.05 → Binomial distribution."
+        },
+        {
+          id: "15", group: "analytics", tag: "Distributions",
+          text: "A website gets 10 visitors per minute. To find the probability of exactly 12 visitors in the next minute, use the _____________ distribution.",
+          options: [
+            { id: "a", label: "A", text: "Geometric." },
+            { id: "b", label: "B", text: "Poisson." },
+            { id: "c", label: "C", text: "Log-Normal." },
+            { id: "d", label: "D", text: "Uniform." }
+          ],
+          answer: "b",
+          reason: "Counting random events arriving in a fixed time interval at a known average rate (λ = 10/min) → Poisson."
+        },
+        {
+          id: "16", group: "wrangling", tag: "Scaling", quirk: "Dup of Q7",
+          note: "Duplicate of Q7 on the original Fall 2024 printed paper.",
+          text: "A dataset includes a feature with a few extreme outliers. Before training a neural network, the features must be scaled. Which statement is most accurate?",
+          options: [
+            { id: "a", label: "A", text: "Min-Max is always best; makes mean = 0." },
+            { id: "b", label: "B", text: "Z-score is the best option." },
+            { id: "c", label: "C", text: "Min-Max is required; ReLU only works 0–1." },
+            { id: "d", label: "D", text: "Z-score is bad because negatives kill gradients." }
+          ],
+          answer: "b",
+          reason: "Same as Q7: Z-score standardization is far more resilient to extreme outliers than Min-Max scaling."
+        },
+        {
+          id: "17", group: "analytics", tag: "Distributions",
+          text: "On social media, most videos get very few views, while a tiny handful of videos get millions. This \"viral\" pattern, where the mean and standard deviation do not cluster data well, is typical of:",
+          options: [
+            { id: "a", label: "A", text: "Normal Distribution" },
+            { id: "b", label: "B", text: "Binomial Distribution" },
+            { id: "c", label: "C", text: "Bell Curve" },
+            { id: "d", label: "D", text: "Power Law Distribution" }
+          ],
+          answer: "d",
+          reason: "Power Law distributions have heavy tails ('many small, few gigantic/viral')."
+        },
+        {
+          id: "18", group: "analytics", tag: "Statistics",
+          text: "A university's overall admission data shows men are admitted at a higher rate than women. However, when looking at individual departments (Arts vs. Engineering), women have equal or higher rates. This phenomenon is:",
+          options: [
+            { id: "a", label: "A", text: "The Central Limit Theorem" },
+            { id: "b", label: "B", text: "Bayes' Fallacy" },
+            { id: "d", label: "D", text: "Correlation-Causation Error" },
+            { id: "e", label: "E", text: "Simpson's Paradox" }
+          ],
+          answer: "e",
+          reason: "Simpson's Paradox occurs when a trend seen in aggregated data reverses inside subgroup breakdowns."
+        },
+        {
+          id: "19", group: "selection", tag: "Evaluation",
+          text: "A data scientist increases the capacity of a model (making it more complex). They notice the training error continues to drop, but the testing error starts to increase. The model is likely:",
+          options: [
+            { id: "a", label: "A", text: "Underfitting" },
+            { id: "b", label: "B", text: "Overfitting" },
+            { id: "c", label: "C", text: "Perfectly Scaled" },
+            { id: "d", label: "D", text: "Normally Distributed" }
+          ],
+          answer: "b",
+          reason: "Falling train error paired with rising test error means the complex model is memorizing noise (overfitting)."
+        },
+        {
+          id: "20", group: "analytics", tag: "Time Series",
+          text: "In an experiment, Y Granger causes X. This means:",
+          options: [
+            { id: "a", label: "A", text: "Y directly causes X." },
+            { id: "b", label: "B", text: "With a time lag, Y predicts X better." },
+            { id: "c", label: "C", text: "X and Y are unrelated." },
+            { id: "d", label: "D", text: "X comes before Y." }
+          ],
+          answer: "b",
+          reason: "Granger causality tests lagged predictive utility — whether past values of Y improve forecasts of X, not true causal proof."
+        },
+        {
+          id: "21", group: "analytics", tag: "Visualization",
+          text: "Financial ratios like (new_price / old_price) are being analyzed. To make a 50% drop and a 100% rise appear equally distant on a chart, what should be plotted?",
+          options: [
+            { id: "a", label: "A", text: "The raw ratios" },
+            { id: "b", label: "B", text: "The squares of the ratios" },
+            { id: "c", label: "C", text: "The logarithms of the ratios" },
+            { id: "d", label: "D", text: "The cumulative sum of the ratios" }
+          ],
+          answer: "c",
+          reason: "log(0.5) = −log(2), making halving and doubling symmetric in distance around 0."
+        },
+        {
+          id: "22", group: "encoding", tag: "Encoding",
+          text: "A dataset has City Names (e.g., New York, London, Cairo). If Label Encoding assigns 1, 2, 3…, what is the main risk for a linear model?",
+          options: [
+            { id: "a", label: "A", text: "Won’t converge" },
+            { id: "b", label: "B", text: "Assumes fake order (3 > 2)" },
+            { id: "c", label: "C", text: "Auto one-hot" },
+            { id: "d", label: "D", text: "No risk" }
+          ],
+          answer: "b",
+          reason: "Linear models interpret integer labels numerically, inventing false ordinal relationships between nominal cities."
+        },
+        {
+          id: "23", group: "analytics", tag: "Correlation",
+          text: "A correlation coefficient between video games and violent behavior is r = 0.19. What does this value imply?",
+          options: [
+            { id: "a", label: "A", text: "Very strong +" },
+            { id: "b", label: "B", text: "Strong −" },
+            { id: "c", label: "C", text: "No link" },
+            { id: "d", label: "D", text: "Very weak +" }
+          ],
+          answer: "d",
+          reason: "r = +0.19 is positive and close to 0 (r² ≈ 3.6%), indicating a very weak positive linear relationship."
+        },
+        {
+          id: "24", group: "encoding", tag: "Encoding",
+          text: "A dataset has a User ID column with 50,000 unique values. Why is One-Hot Encoding a bad choice?",
+          options: [
+            { id: "a", label: "A", text: "Too many columns (high dimensions, high memory)" },
+            { id: "b", label: "B", text: "Creates perfectly correlated features" },
+            { id: "c", label: "C", text: "Removes user info" },
+            { id: "d", label: "D", text: "Works only for numeric data" }
+          ],
+          answer: "a",
+          reason: "One-Hot Encoding creates 50,000 sparse binary columns, exploding dimensionality and memory usage."
+        },
+        {
+          id: "25", group: "encoding", tag: "Encoding",
+          text: "Target encoding is applied to a feature with many categories. How is overfitting reduced?",
+          options: [
+            { id: "a", label: "A", text: "keep only top category" },
+            { id: "c", label: "C", text: "use label encoding instead" },
+            { id: "d", label: "D", text: "add more predictors" },
+            { id: "e", label: "E", text: "use smoothing or cv encoding" }
+          ],
+          answer: "e",
+          reason: "Smoothing rare category means toward the global mean and out-of-fold CV encoding prevent target leakage and overfitting."
+        },
+        {
+          id: "26", group: "encoding", tag: "Encoding", quirk: "Starts at B",
+          note: "Printed options start at B) (B, C, D, E) on the original paper.",
+          text: "Weight of Evidence (WoE) encoding is used for a binary classification problem. What is a main benefit of this method?",
+          options: [
+            { id: "b", label: "B", text: "Ignores the target" },
+            { id: "c", label: "C", text: "Makes predictor–target relation more linear" },
+            { id: "d", label: "D", text: "Only for unsupervised learning" },
+            { id: "e", label: "E", text: "increases number of features" }
+          ],
+          answer: "c",
+          reason: "WoE maps categories to log-odds ln(P(1)/P(0)), creating a monotonic/linear relationship with binary log-odds."
+        },
+        {
+          id: "27", group: "transforms", tag: "Transforms",
+          text: "A \"House Price\" dataset has a highly right-skewed \"Lot Area\" feature. Which transformation is specifically designed to find the optimal power (lambda) to make this distribution more normal?",
+          options: [
+            { id: "a", label: "A", text: "Standard Scaling" },
+            { id: "b", label: "B", text: "Logit Transformation" },
+            { id: "d", label: "D", text: "Min-Max Normalization" },
+            { id: "e", label: "E", text: "Box-Cox Transformation" }
+          ],
+          answer: "e",
+          reason: "Box-Cox automatically estimates the power parameter λ to reduce skewness and approximate normality for positive values."
+        },
+        {
+          id: "28", group: "transforms", tag: "Transforms",
+          text: "A model is predicting “Probability of Rain” (values from 0 to 1). To use linear regression, which expects values from −∞ to +∞, which transformation should be applied?",
+          options: [
+            { id: "a", label: "A", text: "Polynomial Expansion." },
+            { id: "b", label: "B", text: "5-point Running Mean." },
+            { id: "c", label: "C", text: "Logit Transformation." },
+            { id: "d", label: "D", text: "Label Encoding." }
+          ],
+          answer: "c",
+          reason: "Logit, ln(p / (1 − p)), maps probabilities in (0, 1) smoothly onto (−∞, +∞)."
+        },
+        {
+          id: "29", group: "wrangling", tag: "Scaling",
+          text: "Two features are “Height” (150–200 cm) and “Weight” (50–120 kg). A K-Nearest Neighbors (KNN) model will be used. Why is feature scaling necessary?",
+          options: [
+            { id: "a", label: "A", text: "No scaling needed." },
+            { id: "b", label: "B", text: "Makes categorical." },
+            { id: "c", label: "C", text: "Only trees need it." },
+            { id: "d", label: "D", text: "Big values dominate distance." }
+          ],
+          answer: "d",
+          reason: "KNN relies on Euclidean distance; unscaled features with larger numeric magnitudes dominate neighbor selection."
+        },
+        {
+          id: "30", group: "wrangling", tag: "Scaling",
+          text: "You choose Standardization over Normalization. What is the resulting mean and standard deviation of your transformed feature?",
+          options: [
+            { id: "a", label: "A", text: "Mean = 1, SD = 0" },
+            { id: "b", label: "B", text: "Mean = 0, SD = 1" },
+            { id: "c", label: "C", text: "Values between 0 and 1" },
+            { id: "d", label: "D", text: "Values between -1 and 1" }
+          ],
+          answer: "b",
+          reason: "Z-score standardization (x − μ) / σ always produces mean = 0 and standard deviation = 1."
+        },
+        {
+          id: "31", group: "wrangling", tag: "Smoothing",
+          text: "A sensor data stream contains high-frequency noise that obscures a general trend. Which technique replaces each point with the average of its neighbors to \"smooth\" the signal?",
+          options: [
+            { id: "a", label: "A", text: "Moving Average." },
+            { id: "b", label: "B", text: "Polynomial Contrast." },
+            { id: "c", label: "C", text: "Basis Expansion" },
+            { id: "d", label: "D", text: "One-Hot Encoding." }
+          ],
+          answer: "a",
+          reason: "A moving average (running mean) dampens short-term noise to reveal the underlying trend."
+        },
+        {
+          id: "32", group: "transforms", tag: "Basis Expansion",
+          text: "A non-linear relationship is suspected: the effect of “Experience” on “Salary” grows but slows down over time. Terms like Experience² and Experience³ are added to the model. What is this an example of?",
+          options: [
+            { id: "a", label: "A", text: "Polynomial Basis Expansion." },
+            { id: "b", label: "B", text: "Feature Extraction." },
+            { id: "c", label: "C", text: "Dimensionality Reduction." },
+            { id: "d", label: "D", text: "Disjoint Blocking." }
+          ],
+          answer: "a",
+          reason: "Adding higher-order powers (x², x³) expands a single predictor via polynomial basis functions."
+        },
+        {
+          id: "33", group: "transforms", tag: "Dim. Reduction",
+          text: "A dataset has 100 highly correlated predictors. They are reduced to 5 principal components that capture most of the variance. What is this process called?",
+          options: [
+            { id: "a", label: "A", text: "Supervised." },
+            { id: "b", label: "B", text: "Unsupervised." },
+            { id: "c", label: "C", text: "Categorical Encoding" },
+            { id: "d", label: "D", text: "Polynomial Expansion" }
+          ],
+          answer: "b",
+          reason: "PCA reduces dimensions purely from variance among predictors without using target labels (unsupervised)."
+        },
+        {
+          id: "34", group: "transforms", tag: "PCA",
+          text: "After PCA, the dot product between PC1 and PC2 is zero. What does this mean about PC1 and PC2?",
+          options: [
+            { id: "a", label: "A", text: "Perfectly correlated" },
+            { id: "b", label: "B", text: "Redundant" },
+            { id: "c", label: "C", text: "Dependent" },
+            { id: "d", label: "D", text: "Orthogonal" }
+          ],
+          answer: "d",
+          reason: "A zero dot product means the principal components are perpendicular (orthogonal) and linearly uncorrelated."
+        },
+        {
+          id: "35", group: "transforms", tag: "Dim. Reduction", quirk: "Dup D* label",
+          note: "Printed paper lists D) twice — the second one (Partial Least Squares) is shown as D*.",
+          text: "Dimensionality reduction is needed to better separate two labeled classes (e.g., “Spam” vs. “Not Spam”). Which method is more suitable for this supervised task?",
+          options: [
+            { id: "a", label: "A", text: "Principal Component Analysis (PCA)." },
+            { id: "d1", label: "D", text: "Log Transformation." },
+            { id: "d2", label: "D*", text: "Partial Least Squares (PLS)." },
+            { id: "e", label: "E", text: "Linear Discriminant Analysis (LDA)." }
+          ],
+          answer: "e",
+          reason: "LDA is supervised and specifically maximizes separation between labeled classes (Spam vs. Not Spam)."
+        },
+        {
+          id: "36", group: "transforms", tag: "ICA",
+          text: "Audio signals contain two people speaking at the same time in one room. Which method is best known for this “Blind Source Separation” task?",
+          options: [
+            { id: "a", label: "A", text: "Principal Component Analysis (PCA)." },
+            { id: "b", label: "B", text: "Linear Discriminant Analysis (LDA)." },
+            { id: "c", label: "C", text: "independent component analysis (ICA)." },
+            { id: "d", label: "D", text: "Partial Least Squares (PLS)" }
+          ],
+          answer: "c",
+          reason: "ICA recovers statistically independent source signals from mixed observations (the cocktail-party problem)."
+        },
+        {
+          id: "37", group: "transforms", tag: "PLS",
+          text: "Partial Least Squares (PLS) is used. Unlike PCA, PLS finds components that:",
+          options: [
+            { id: "a", label: "A", text: "Max variance only." },
+            { id: "b", label: "B", text: "Always non-linear." },
+            { id: "c", label: "C", text: "Max covariance with target" },
+            { id: "d", label: "D", text: "No scaling needed" }
+          ],
+          answer: "c",
+          reason: "PCA maximizes variance in X alone; PLS is supervised and maximizes covariance between X and the target Y."
+        },
+        {
+          id: "38", group: "selection", tag: "Noise Sensitivity",
+          text: "Fifty random (noise) variables are added to a dataset. Which type of model is most likely to suffer the biggest drop in performance?",
+          options: [
+            { id: "a", label: "A", text: "Neural Networks." },
+            { id: "b", label: "B", text: "Random Forest" },
+            { id: "c", label: "C", text: "Lasso Regression" },
+            { id: "d", label: "D", text: "MARS" }
+          ],
+          answer: "a",
+          reason: "Neural Networks are strongly degraded by non-informative noise predictors, whereas Random Forest, Lasso, and MARS resist or zero them out."
+        },
+        {
+          id: "39", group: "selection", tag: "Evaluation",
+          text: "A model performs perfectly on the training data (0% error) but very poorly on the testing data (40% error). This is the definition of:",
+          options: [
+            { id: "a", label: "A", text: "Underfitting" },
+            { id: "b", label: "B", text: "Good Fit" },
+            { id: "d", label: "D", text: "High Bias" },
+            { id: "e", label: "E", text: "Overfitting" }
+          ],
+          answer: "e",
+          reason: "0% training error with 40% test error is classic overfitting (high variance, poor generalization)."
+        },
+        {
+          id: "40", group: "selection", tag: "Feature Selection",
+          text: "Recursive Feature Elimination (RFE) repeatedly removes the least important features based on a model’s performance. This is an example of what type of feature selection?",
+          options: [
+            { id: "a", label: "A", text: "Filter Method." },
+            { id: "b", label: "B", text: "Embedded Method." },
+            { id: "c", label: "C", text: "Manual Selection." },
+            { id: "d", label: "D", text: "Wrapper Method." }
+          ],
+          answer: "d",
+          reason: "RFE wraps around a predictive model, iteratively fitting and pruning subsets based on performance."
+        },
+        {
+          id: "41", group: "selection", tag: "Feature Selection",
+          text: "Lasso Regression (L1) is unique because it can shrink some feature coefficients exactly to zero. This makes it",
+          options: [
+            { id: "a", label: "A", text: "Wrapper Method." },
+            { id: "b", label: "B", text: "Embedded Method." },
+            { id: "c", label: "C", text: "Unsupervised Method." },
+            { id: "d", label: "D", text: "Feature Extraction Method" }
+          ],
+          answer: "b",
+          reason: "Embedded methods integrate feature selection directly into the model training optimization (L1 penalty)."
+        },
+        {
+          id: "42", group: "selection", tag: "Feature Selection",
+          text: "In a dataset where n=50 (samples) and p=10,000 (predictors), what is the most significant danger during feature selection?",
+          options: [
+            { id: "a", label: "A", text: "Underfitting" },
+            { id: "c", label: "C", text: "Data deduplication" },
+            { id: "d", label: "D", text: "Low variance error" },
+            { id: "e", label: "E", text: "Overfitting to the predictors" }
+          ],
+          answer: "e",
+          reason: "When p ≫ n, selecting features without strict CV leaks noise and produces severe overfitting to the predictors."
+        },
+        {
+          id: "43a", group: "selection", tag: "Validation", quirk: "Fused Q43 · 1/2",
+          note: "Printed Q43 merged two separate questions on page 4 — split into Q43a and Q43b.",
+          text: "In K-Fold Cross-Validation, a dataset has 100 samples and k = 10. How many samples are in each validation fold?",
+          options: [
+            { id: "a", label: "A", text: "1 sample" },
+            { id: "b", label: "B", text: "100 samples" },
+            { id: "c", label: "C", text: "90 samples" },
+            { id: "d", label: "D", text: "10 samples" }
+          ],
+          answer: "d",
+          reason: "100 ÷ 10 = 10 samples per validation fold (the remaining 90 samples form the training folds)."
+        },
+        {
+          id: "43b", group: "selection", tag: "Models", quirk: "Fused Q43 · 2/2",
+          note: "Second half of the merged Q43 on page 4 of the printed paper.",
+          text: "Which model type is naturally robust to outliers and skewed distributions because it uses the \"rank\" of the data rather than absolute values?",
+          options: [
+            { id: "a", label: "A", text: "Multiple Linear Regression" },
+            { id: "b", label: "B", text: "Tree-based models" },
+            { id: "c", label: "C", text: "Support Vector Machines" },
+            { id: "d", label: "D", text: "K-Nearest Neighbors" }
+          ],
+          answer: "b",
+          reason: "Tree-based models split on order thresholds rather than magnitudes or distances, making them robust to skewness and outliers."
+        },
+        {
+          id: "44", group: "selection", tag: "Feature Eng.",
+          text: "A dataset includes a “Timestamp” feature. To improve an ice-cream sales prediction model, new features like “Day of Week” and “Is Holiday” are created. What is this process called?",
+          options: [
+            { id: "a", label: "A", text: "Feature Extraction." },
+            { id: "b", label: "B", text: "Feature Selection." },
+            { id: "c", label: "C", text: "Feature Creation." },
+            { id: "d", label: "D", text: "Label Encoding." }
+          ],
+          answer: "c",
+          reason: "Constructing new informative domain columns from existing raw inputs is Feature Creation."
+        },
+        {
+          id: "45", group: "selection", tag: "Collinearity",
+          text: "Two features are \"Highly Correlated\" (Collinearity). Which model is most likely to have unstable coefficients or fail to perform well?",
+          options: [
+            { id: "a", label: "A", text: "Linear Regression." },
+            { id: "b", label: "B", text: "Partial Least Squares" },
+            { id: "c", label: "C", text: "PCA-based Regression" },
+            { id: "d", label: "D", text: "Lasso Regression" }
+          ],
+          answer: "a",
+          reason: "Ordinary Linear Regression suffers inflated variance and unstable coefficients under multicollinearity; PLS, PCR, and Lasso mitigate it."
+        },
+        {
+          id: "46", group: "encoding", tag: "Text · TF-IDF",
+          text: "Using Term Frequency-Inverse Document Frequency (TF-IDF) for a text analysis project. What does \"IDF\" help to do?",
+          options: [
+            { id: "a", label: "A", text: "Boost common words" },
+            { id: "b", label: "B", text: "Downweigh common, boost rare" },
+            { id: "c", label: "C", text: "Count total words" },
+            { id: "d", label: "D", text: "Make dense vectors" }
+          ],
+          answer: "b",
+          reason: "IDF = log(N / df) reduces weight on ubiquitous words (e.g., 'the') and boosts rare, informative terms."
+        },
+        {
+          id: "47", group: "transforms", tag: "PCA",
+          text: "When using PCA, why is it important to center and scale (normalize) the data first?",
+          options: [
+            { id: "a", label: "A", text: "Scale affects PCA" },
+            { id: "b", label: "B", text: "Only 0–1" },
+            { id: "c", label: "C", text: "Convert categories" },
+            { id: "d", label: "D", text: "PCA auto-scales" }
+          ],
+          answer: "a",
+          reason: "PCA maximizes variance, so unscaled predictors with larger units/ranges dominate the principal components."
+        },
+        {
+          id: "48", group: "transforms", tag: "ICA",
+          text: "Hidden patterns are suspected in the data. Why is Independent Component Analysis (ICA) used?",
+          options: [
+            { id: "a", label: "A", text: "Ranked by variance" },
+            { id: "b", label: "B", text: "Small, no-noise data" },
+            { id: "c", label: "C", text: "Independent factors" },
+            { id: "d", label: "D", text: "Max class separation" }
+          ],
+          answer: "c",
+          reason: "ICA seeks statistically independent underlying latent factors (unlike PCA's variance ranking or LDA's class separation)."
+        },
+        {
+          id: "49", group: "selection", tag: "Case Study", quirk: "D / E labels",
+          note: "Printed paper labels True/False as D) and E).",
+          text: "According to the \"Chicago Train Ridership\" example, the choice of the feature set often has a larger impact on performance than the choice of the model.",
+          options: [
+            { id: "d", label: "D", text: "True" },
+            { id: "e", label: "E", text: "False" }
+          ],
+          answer: "d",
+          reason: "True — better feature sets moved Linear Regression from the worst performer to among the best."
+        },
+        {
+          id: "50", group: "selection", tag: "Feature Selection",
+          text: "A Filter Method is used for feature selection. What is the defining characteristic of this approach?",
+          options: [
+            { id: "a", label: "A", text: "Model-based subsets" },
+            { id: "c", label: "C", text: "Trains a neural net" },
+            { id: "d", label: "D", text: "Only categorical data" },
+            { id: "e", label: "E", text: "Stats-based, no model" }
+          ],
+          answer: "e",
+          reason: "Filter methods rank/select predictors using statistical metrics (correlation, χ², mutual info) independent of any ML model."
+        }
+      ];
+
+      const FILTERS = [
+        { id: "all", label: "All" },
+        { id: "analytics", label: "Analytics & Stats" },
+        { id: "wrangling", label: "Wrangling" },
+        { id: "encoding", label: "Encoding & Text" },
+        { id: "transforms", label: "Transforms & DR" },
+        { id: "selection", label: "Selection & Eval" },
+        { id: "unanswered", label: "Unanswered" },
+        { id: "wrong", label: "Wrong" },
+        { id: "flagged", label: "Flagged" }
+      ];
+
+      const TOPIC_META = [
+        { id: "analytics", label: "Analytics & Stats" },
+        { id: "wrangling", label: "Wrangling & Scaling" },
+        { id: "encoding", label: "Encoding & Text" },
+        { id: "transforms", label: "Transforms & Dim. Reduction" },
+        { id: "selection", label: "Selection, Eval & Models" }
+      ];
+
+      const ICONS = {
+        sun: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`,
+        moon: `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`,
+        check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+        x: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+        flag: (f) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+        chevLeft: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
+        chevRight: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
+        chart: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
+        grid: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+        inbox: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`
+      };
+
+      const TOPIC_IDS = TOPIC_META.map(t => t.id);
+
+      function getSharedTheme() {
+        try { const s = localStorage.getItem(THEME_KEY); if (s === "dark" || s === "light") return s; } catch {}
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function saveSharedTheme(t) { try { localStorage.setItem(THEME_KEY, t); } catch {} }
+      function getDefaultState() { return { answers: {}, flagged: {}, filter: "all", currentId: "1", view: "quiz", theme: getSharedTheme() }; }
+      function loadState() {
+        const fb = getDefaultState();
+        try {
+          const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (!p || typeof p !== "object") return fb;
+          const validId = QUESTIONS.some(q => q.id === String(p.currentId)) ? String(p.currentId) : "1";
+          return {
+            answers: p.answers && typeof p.answers === "object" ? p.answers : {},
+            flagged: p.flagged && typeof p.flagged === "object" ? p.flagged : {},
+            filter: FILTERS.some(f => f.id === p.filter) ? p.filter : "all",
+            currentId: validId,
+            view: p.view === "summary" ? "summary" : "quiz",
+            theme: getSharedTheme()
+          };
+        } catch { return fb; }
+      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+
+      let state = loadState(), mapFilter = "all", resetFromMap = false, navDir = null, lastFocused = null, toastTimer = null;
+
+      const els = {
+        themeMeta: document.getElementById("theme-color-meta"),
+        themeBtn: document.getElementById("theme-btn"),
+        themeIcon: document.getElementById("theme-icon"),
+        homeBtn: document.getElementById("home-btn"),
+        openMapBtn: document.getElementById("open-map-btn"),
+        mapBtnCount: document.getElementById("map-btn-count"),
+        resetBtn: document.getElementById("reset-btn"),
+        openNotesBtn: document.getElementById("open-notes-btn"),
+        notesOverlay: document.getElementById("notes-overlay"),
+        closeNotesBtn: document.getElementById("close-notes-btn"),
+        progCorrect: document.getElementById("prog-correct"),
+        progWrong: document.getElementById("prog-wrong"),
+        statsChips: document.getElementById("stats-chips"),
+        toggleSummaryBtn: document.getElementById("toggle-summary-btn"),
+        filterStrip: document.getElementById("filter-strip"),
+        viewMount: document.getElementById("view-mount"),
+        kbdHint: document.getElementById("kbd-hint"),
+        bottomBar: document.getElementById("bottom-bar"),
+        bbPrev: document.getElementById("bb-prev"),
+        bbNext: document.getElementById("bb-next"),
+        bbNextLabel: document.getElementById("bb-next-label"),
+        bbMap: document.getElementById("bb-map"),
+        bbMapLabel: document.getElementById("bb-map-label"),
+        mapOverlay: document.getElementById("map-overlay"),
+        closeMapBtn: document.getElementById("close-map-btn"),
+        mapSub: document.getElementById("map-sub"),
+        mapStats: document.getElementById("map-stats"),
+        mapFilters: document.getElementById("map-filters"),
+        mapGroups: document.getElementById("map-groups"),
+        mapFooterMeta: document.getElementById("map-footer-meta"),
+        mapResetBtn: document.getElementById("map-reset-btn"),
+        resetOverlay: document.getElementById("reset-overlay"),
+        closeResetBtn: document.getElementById("close-reset-btn"),
+        cancelResetBtn: document.getElementById("cancel-reset-btn"),
+        confirmResetBtn: document.getElementById("confirm-reset-btn"),
+        toast: document.getElementById("toast")
+      };
+
+      const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      const getQ = id => QUESTIONS.find(q => q.id === String(id));
+      const isWrong = q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer;
+      const getFiltered = (fid = state.filter) => {
+        if (TOPIC_IDS.includes(fid)) return QUESTIONS.filter(q => q.group === fid);
+        if (fid === "unanswered") return QUESTIONS.filter(q => state.answers[q.id] === undefined);
+        if (fid === "wrong") return QUESTIONS.filter(isWrong);
+        if (fid === "flagged") return QUESTIONS.filter(q => !!state.flagged[q.id]);
+        return QUESTIONS;
+      };
+      const computeStats = list => {
+        let correct = 0, wrong = 0, flagged = 0;
+        for (const q of list) {
+          if (state.answers[q.id] !== undefined) { if (state.answers[q.id] === q.answer) correct++; else wrong++; }
+          if (state.flagged[q.id]) flagged++;
+        }
+        const answered = correct + wrong;
+        return { total: list.length, answered, unanswered: list.length - answered, correct, wrong, flagged, acc: answered ? Math.round((correct / answered) * 100) : 0 };
+      };
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        const dark = state.theme === "dark";
+        els.themeIcon.innerHTML = dark ? ICONS.sun : ICONS.moon;
+        els.themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        els.themeMeta.setAttribute("content", dark ? "#0E0F12" : "#F5F5F7");
+      }
+      function showToast(msg) {
+        els.toast.textContent = msg; els.toast.classList.add("show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2200);
+      }
+
+      function renderHeaderAndToolbar() {
+        const all = computeStats(QUESTIONS);
+        const rail = computeStats(TOPIC_IDS.includes(state.filter) ? getFiltered(state.filter) : QUESTIONS);
+        els.progCorrect.style.width = `${rail.total ? (rail.correct / rail.total) * 100 : 0}%`;
+        els.progWrong.style.width = `${rail.total ? (rail.wrong / rail.total) * 100 : 0}%`;
+        els.mapBtnCount.textContent = `${all.answered}/${all.total}`;
+        els.statsChips.innerHTML = `
+          <span class="stat-pill">${all.answered}/${all.total}</span>
+          <span class="stat-pill correct"><span class="dot"></span>${all.correct}</span>
+          <span class="stat-pill wrong"><span class="dot"></span>${all.wrong}</span>
+        `;
+        els.toggleSummaryBtn.innerHTML = state.view === "summary" ? `${ICONS.chevLeft} Back` : `${ICONS.chart} Results`;
+        els.filterStrip.innerHTML = FILTERS.map(f => `
+          <button type="button" role="tab" aria-selected="${state.filter === f.id}"
+            class="chip${state.filter === f.id ? " active" : ""}" data-filter="${f.id}">
+            <span>${esc(f.label)}</span><span class="chip-count tabular">${getFiltered(f.id).length}</span>
+          </button>
+        `).join("");
+        els.filterStrip.style.display = state.view === "summary" ? "none" : "flex";
+      }
+
+      function renderQuizView() {
+        const list = getFiltered();
+        if (!list.length) {
+          const msgs = {
+            wrong: ["No mistakes so far", "Every answered question is right!"],
+            flagged: ["No flagged questions", "Bookmark any question to revisit it here."],
+            unanswered: ["All 51 completed!", "Check your Results summary or retake anytime."]
+          };
+          const [t, d] = msgs[state.filter] || ["Empty filter", "Switch back to All questions."];
+          els.viewMount.innerHTML = `<section class="empty-card anim-fade"><div class="empty-icon">${ICONS.inbox}</div><h2 class="empty-title">${esc(t)}</h2><p class="empty-desc">${esc(d)}</p><button type="button" class="btn btn-primary" id="${state.filter === "unanswered" ? "empty-summary-btn" : "empty-all-btn"}">${state.filter === "unanswered" ? "View Results" : "Show All"}</button></section>`;
+          els.kbdHint.style.visibility = "hidden"; els.bottomBar.style.display = "none"; return;
+        }
+        if (!list.some(q => q.id === state.currentId)) state.currentId = list[0].id;
+        const idx = list.findIndex(q => q.id === state.currentId), q = list[idx];
+        const picked = state.answers[q.id], answered = picked !== undefined, flagged = !!state.flagged[q.id];
+        const anim = navDir === "next" ? "anim-next" : navDir === "prev" ? "anim-prev" : navDir === "fade" ? "anim-fade" : "";
+        navDir = null;
+
+        const optsHtml = q.options.map(o => {
+          let cls = "", ic = "";
+          if (answered) {
+            if (o.id === q.answer) { cls = " is-correct"; ic = `<span class="opt-status-icon">${ICONS.check}</span>`; }
+            else if (picked === o.id) { cls = " is-wrong"; ic = `<span class="opt-status-icon">${ICONS.x}</span>`; }
+            else cls = " is-dimmed";
+          }
+          return `<button type="button" class="opt-btn${cls}" data-opt="${o.id}" ${answered ? "disabled" : ""} aria-pressed="${picked === o.id}"><span class="opt-letter">${esc(o.label)}</span><span class="opt-content"><span class="opt-text">${esc(o.text)}</span></span>${ic}</button>`;
+        }).join("");
+
+        let fb = "";
+        if (answered) {
+          const ok = picked === q.answer, co = q.options.find(o => o.id === q.answer);
+          fb = `<div class="feedback ${ok ? "correct" : "wrong"}" role="status" aria-live="polite"><div class="feedback-icon">${ok ? ICONS.check : ICONS.x}</div><div class="feedback-body"><div class="feedback-title">${ok ? "Correct!" : `Incorrect — Answer is (${esc(co.label)}) ${esc(co.text)}`}</div><div class="feedback-reason"><strong>Why:</strong> ${esc(q.reason)}</div><div class="feedback-meta">Derived key — PDF has no printed answer key page.</div><button type="button" class="change-answer-btn" id="clear-one-btn">Clear this answer</button></div></div>`;
+        }
+
+        els.viewMount.innerHTML = `
+          <article class="card ${anim}" aria-label="Question ${esc(q.id)}">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-num tabular">Q${esc(q.id)}</span>
+                <span class="q-pos tabular">${state.filter === "all" ? `${idx + 1} of ${QUESTIONS.length}` : `${idx + 1} of ${list.length}`}</span>
+                <span class="badge badge-part">${esc(q.tag)}</span>
+                ${q.quirk ? `<span class="badge badge-quirk">${esc(q.quirk)}</span>` : ""}
+              </div>
+              <button type="button" class="flag-btn" id="flag-btn" aria-pressed="${flagged}" aria-label="Flag question">${ICONS.flag(flagged)}</button>
+            </div>
+            ${q.note ? `<p class="q-note">${esc(q.note)}</p>` : ""}
+            <h1 class="q-text">${esc(q.text)}</h1>
+            <div class="options" role="group">${optsHtml}</div>
+            ${fb}
+            <div class="card-nav">
+              <button type="button" class="btn" id="desk-prev" ${idx === 0 ? "disabled" : ""}>${ICONS.chevLeft} Previous</button>
+              <button type="button" class="btn btn-ghost tabular" id="desk-map">${ICONS.grid} ${idx + 1} / ${list.length}</button>
+              <button type="button" class="btn btn-primary" id="desk-next">${idx === list.length - 1 ? "View Results" : "Next"} ${ICONS.chevRight}</button>
+            </div>
+          </article>
+        `;
+        els.kbdHint.style.visibility = "visible";
+        els.bottomBar.style.display = "";
+        els.bbPrev.disabled = idx === 0;
+        els.bbMapLabel.textContent = `${idx + 1} / ${list.length}`;
+        els.bbNextLabel.textContent = idx === list.length - 1 ? "Results" : "Next";
+      }
+
+      function renderSummaryView() {
+        const all = computeStats(QUESTIONS);
+        const r = 62, circ = 2 * Math.PI * r, pct = all.answered ? all.acc : 0;
+        const rc = pct >= 80 ? "var(--success-solid)" : pct >= 50 ? "var(--indigo)" : all.answered ? "var(--danger-solid)" : "var(--border-strong)";
+        const topicRows = TOPIC_META.map(t => {
+          const st = computeStats(getFiltered(t.id));
+          return `<div class="scope-row"><div><div class="scope-row-title">${esc(t.label)}</div><div class="scope-row-sub">${st.answered}/${st.total} answered</div></div><div class="scope-row-score" style="color:var(--indigo)">${st.correct}/${st.total}</div></div>`;
+        }).join("");
+        const rows = QUESTIONS.map(q => {
+          const p = state.answers[q.id], ok = p !== undefined && p === q.answer, bad = p !== undefined && p !== q.answer;
+          const po = q.options.find(o => o.id === p), co = q.options.find(o => o.id === q.answer);
+          const st = ok ? `Correct (${co.label})` : bad ? `You: (${po.label}) · Key: (${co.label})` : "Not answered";
+          return `<button type="button" class="review-item" data-jump="${esc(q.id)}"><span class="rev-badge tabular ${ok ? "correct" : bad ? "wrong" : ""}">Q${esc(q.id)}</span><span class="rev-body"><div class="rev-q">${esc(q.text)}</div><div class="rev-meta"><span>${esc(st)}</span><span>· ${esc(q.tag)}</span>${q.quirk ? `<span>· ${esc(q.quirk)}</span>` : ""}</div></span></button>`;
+        }).join("");
+        els.viewMount.innerHTML = `
+          <section class="summary-card anim-fade">
+            <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 148 148"><circle class="ring-track" cx="74" cy="74" r="${r}"/><circle class="ring-fill" cx="74" cy="74" r="${r}" style="stroke:${rc};stroke-dasharray:${circ};stroke-dashoffset:${circ - (pct / 100) * circ}"/></svg><div class="ring-center tabular"><span class="ring-pct">${pct}%</span><span class="ring-label">Accuracy</span></div></div>
+            <h1 class="summary-title">${all.answered ? (pct >= 85 ? "Exam ready!" : pct >= 60 ? "Solid progress" : "Keep reviewing!") : "Ready to practice"}</h1>
+            <p class="summary-sub">Fall 2024–2025 Final Exam (Model A) · Derived key (no printed key in PDF)</p>
+            <div class="summary-grid tabular">
+              <div class="sum-stat"><div class="sum-stat-label">Answered</div><div class="sum-stat-val">${all.answered}/${all.total}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Correct</div><div class="sum-stat-val correct">${all.correct}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Wrong</div><div class="sum-stat-val wrong">${all.wrong}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Flagged</div><div class="sum-stat-val">${all.flagged}</div></div>
+            </div>
+            <div class="scope-compare tabular">${topicRows}</div>
+            <div class="summary-actions">
+              ${all.wrong ? `<button type="button" class="btn btn-primary" id="sum-review-wrong">Review Wrong (${all.wrong})</button>` : ""}
+              ${all.flagged ? `<button type="button" class="btn" id="sum-review-flagged">Review Flagged (${all.flagged})</button>` : ""}
+              ${all.unanswered ? `<button type="button" class="btn ${all.wrong ? "" : "btn-primary"}" id="sum-continue">Continue (${all.unanswered})</button>` : ""}
+              <button type="button" class="btn" id="sum-reset">Reset &amp; Retake</button>
+            </div>
+          </section>
+          <section class="review-list-card"><div class="review-list-header"><h3>All 51 Items</h3><span class="badge badge-part">Tap to jump</span></div><div>${rows}</div></section>
+        `;
+        els.kbdHint.style.visibility = "hidden"; els.bottomBar.style.display = "none";
+      }
+
+      function renderNavigatorGrid() {
+        const all = computeStats(QUESTIONS);
+        els.mapSub.textContent = `${all.answered} of ${all.total} answered · ${all.unanswered} left`;
+        els.mapFooterMeta.textContent = `${all.answered} answered · ${all.unanswered} left`;
+        els.mapStats.innerHTML = `
+          <button type="button" class="map-stat correct${mapFilter === "correct" ? " active" : ""}" data-map-filter="${mapFilter === "correct" ? "all" : "correct"}"><span class="map-stat-num">✓${all.correct}</span><span class="map-stat-lbl">Correct</span></button>
+          <button type="button" class="map-stat wrong${mapFilter === "wrong" ? " active" : ""}" data-map-filter="${mapFilter === "wrong" ? "all" : "wrong"}"><span class="map-stat-num">✗${all.wrong}</span><span class="map-stat-lbl">Wrong</span></button>
+          <button type="button" class="map-stat left${mapFilter === "unanswered" ? " active" : ""}" data-map-filter="${mapFilter === "unanswered" ? "all" : "unanswered"}"><span class="map-stat-num">${all.unanswered}</span><span class="map-stat-lbl">Left</span></button>
+        `;
+        const mfDefs = [
+          { id: "all", label: `All (${all.total})` },
+          { id: "correct", label: `Correct (${all.correct})` },
+          { id: "wrong", label: `Wrong (${all.wrong})` },
+          { id: "unanswered", label: `Left (${all.unanswered})` },
+          { id: "flagged", label: `Flagged (${all.flagged})` }
+        ];
+        els.mapFilters.innerHTML = mfDefs.map(f => `<button type="button" class="map-chip tabular${mapFilter === f.id ? " active" : ""}" data-map-filter="${f.id}">${esc(f.label)}</button>`).join("");
+        const match = q => {
+          const p = state.answers[q.id];
+          if (mapFilter === "correct") return p !== undefined && p === q.answer;
+          if (mapFilter === "wrong") return p !== undefined && p !== q.answer;
+          if (mapFilter === "unanswered") return p === undefined;
+          if (mapFilter === "flagged") return !!state.flagged[q.id];
+          return true;
+        };
+        const tile = q => {
+          const p = state.answers[q.id], cls = ["q-tile", "tabular"];
+          let sym = "·";
+          if (p !== undefined) { if (p === q.answer) { cls.push("is-correct"); sym = "✓"; } else { cls.push("is-wrong"); sym = "✗"; } }
+          if (q.id === state.currentId && state.view === "quiz") cls.push("is-current");
+          return `<button type="button" class="${cls.join(" ")}" data-jump="${esc(q.id)}"><span>${esc(q.id)}</span><span class="tile-status">${sym}</span>${state.flagged[q.id] ? `<span class="tile-flag"></span>` : ""}${q.quirk ? `<span class="tile-quirk" title="${esc(q.quirk)}"></span>` : ""}</button>`;
+        };
+        const sections = TOPIC_META
+          .map(t => [t.label, QUESTIONS.filter(q => q.group === t.id && match(q))])
+          .filter(([, arr]) => arr.length);
+        if (!sections.length) {
+          els.mapGroups.innerHTML = `<div class="map-empty"><div>No matching questions.</div><button type="button" data-map-filter="all">Show all 51 questions</button></div>`;
+          return;
+        }
+        els.mapGroups.innerHTML = sections.map(([lbl, arr]) => `<div class="nav-group-label"><span>${esc(lbl)}</span><span>${arr.length}</span></div><div class="q-grid">${arr.map(tile).join("")}</div>`).join("");
+      }
+
+      function render() { applyTheme(); renderHeaderAndToolbar(); if (state.view === "summary") renderSummaryView(); else renderQuizView(); if (els.mapOverlay.classList.contains("open")) renderNavigatorGrid(); }
+      function selectOpt(optId) { const q = getQ(state.currentId); if (!q || state.answers[q.id] !== undefined) return; state.answers[q.id] = optId; saveState(); render(); }
+      function step(d) {
+        const list = getFiltered(); if (!list.length) return;
+        const i = list.findIndex(q => q.id === state.currentId); if (i === -1) return;
+        if (d > 0 && i === list.length - 1) { state.view = "summary"; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+        const n = Math.max(0, Math.min(list.length - 1, i + d)); if (n === i) return;
+        state.currentId = list[n].id; navDir = d > 0 ? "next" : "prev"; saveState(); render(); if (window.scrollY > 90) window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function jump(id) { const key = String(id); if (!getFiltered().some(q => q.id === key)) state.filter = "all"; state.currentId = key; state.view = "quiz"; navDir = "fade"; saveState(); closeOv(els.mapOverlay); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      function setFilter(fid) { state.filter = fid; state.view = "quiz"; const l = getFiltered(fid); if (l.length && !l.some(q => q.id === state.currentId)) state.currentId = l[0].id; navDir = "fade"; saveState(); render(); }
+      function openOv(el, sel) { lastFocused = document.activeElement; el.hidden = false; void el.offsetWidth; requestAnimationFrame(() => { el.classList.add("open"); const t = sel ? el.querySelector(sel) : null; if (t) t.focus(); }); }
+      function closeOv(el) { if (!el.classList.contains("open")) return; el.classList.remove("open"); setTimeout(() => { if (!el.classList.contains("open")) el.hidden = true; }, 220); if (lastFocused && lastFocused.focus) { lastFocused.focus(); lastFocused = null; } }
+      function resetAll() { const t = state.theme; state = getDefaultState(); state.theme = t; mapFilter = "all"; resetFromMap = false; navDir = "fade"; saveState(); closeOv(els.resetOverlay); closeOv(els.mapOverlay); render(); window.scrollTo({ top: 0, behavior: "smooth" }); showToast("Reset — starting fresh from Q1"); }
+      function cancelReset() { closeOv(els.resetOverlay); if (resetFromMap) { resetFromMap = false; renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); } }
+
+      els.themeBtn.addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveSharedTheme(state.theme); saveState(); applyTheme(); });
+      els.homeBtn.addEventListener("click", () => { state.view = "quiz"; navDir = "fade"; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      els.toggleSummaryBtn.addEventListener("click", () => { state.view = state.view === "summary" ? "quiz" : "summary"; navDir = "fade"; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      els.openNotesBtn.addEventListener("click", () => openOv(els.notesOverlay, "#close-notes-btn"));
+      els.closeNotesBtn.addEventListener("click", () => closeOv(els.notesOverlay));
+      els.notesOverlay.addEventListener("click", e => { if (e.target === els.notesOverlay) closeOv(els.notesOverlay); });
+      els.openMapBtn.addEventListener("click", () => { renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); });
+      els.bbMap.addEventListener("click", () => { renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); });
+      els.closeMapBtn.addEventListener("click", () => closeOv(els.mapOverlay));
+      els.mapOverlay.addEventListener("click", e => {
+        if (e.target === els.mapOverlay) { closeOv(els.mapOverlay); return; }
+        const mf = e.target.closest("[data-map-filter]"); if (mf) { mapFilter = mf.dataset.mapFilter; renderNavigatorGrid(); return; }
+        const tile = e.target.closest("[data-jump]"); if (tile) jump(tile.dataset.jump);
+      });
+      els.resetBtn.addEventListener("click", () => { resetFromMap = false; openOv(els.resetOverlay, "#cancel-reset-btn"); });
+      els.mapResetBtn.addEventListener("click", () => { resetFromMap = true; closeOv(els.mapOverlay); openOv(els.resetOverlay, "#cancel-reset-btn"); });
+      els.closeResetBtn.addEventListener("click", cancelReset);
+      els.cancelResetBtn.addEventListener("click", cancelReset);
+      els.resetOverlay.addEventListener("click", e => { if (e.target === els.resetOverlay) cancelReset(); });
+      els.confirmResetBtn.addEventListener("click", resetAll);
+      els.bbPrev.addEventListener("click", () => step(-1));
+      els.bbNext.addEventListener("click", () => step(1));
+      els.filterStrip.addEventListener("click", e => { const c = e.target.closest("[data-filter]"); if (c) setFilter(c.dataset.filter); });
+      els.viewMount.addEventListener("click", e => {
+        const ob = e.target.closest("[data-opt]"); if (ob) { selectOpt(ob.dataset.opt); return; }
+        const jb = e.target.closest("[data-jump]"); if (jb) { jump(jb.dataset.jump); return; }
+        if (e.target.closest("#flag-btn")) { const q = getQ(state.currentId); if (q) { if (state.flagged[q.id]) { delete state.flagged[q.id]; showToast(`Removed flag from Q${q.id}`); } else { state.flagged[q.id] = true; showToast(`Flagged Q${q.id}`); } saveState(); render(); } return; }
+        if (e.target.closest("#clear-one-btn")) { const q = getQ(state.currentId); if (q) { delete state.answers[q.id]; saveState(); render(); showToast(`Cleared Q${q.id}`); } return; }
+        if (e.target.closest("#desk-prev")) { step(-1); return; }
+        if (e.target.closest("#desk-next")) { step(1); return; }
+        if (e.target.closest("#desk-map")) { renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); return; }
+        if (e.target.closest("#empty-all-btn")) { setFilter("all"); return; }
+        if (e.target.closest("#empty-summary-btn")) { state.view = "summary"; saveState(); render(); return; }
+        if (e.target.closest("#sum-review-wrong")) { setFilter("wrong"); return; }
+        if (e.target.closest("#sum-review-flagged")) { setFilter("flagged"); return; }
+        if (e.target.closest("#sum-continue")) { setFilter("unanswered"); return; }
+        if (e.target.closest("#sum-reset")) { resetFromMap = false; openOv(els.resetOverlay, "#cancel-reset-btn"); }
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (els.resetOverlay.classList.contains("open")) cancelReset();
+          else if (els.mapOverlay.classList.contains("open")) closeOv(els.mapOverlay);
+          else if (els.notesOverlay.classList.contains("open")) closeOv(els.notesOverlay);
+          return;
+        }
+        if (els.resetOverlay.classList.contains("open") || els.mapOverlay.classList.contains("open") || els.notesOverlay.classList.contains("open")) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key.toLowerCase();
+        if (k === "g" || k === "m") { e.preventDefault(); renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); return; }
+        if (k === "r") { e.preventDefault(); openOv(els.notesOverlay, "#close-notes-btn"); return; }
+        if (state.view !== "quiz") return;
+        if (e.key === "ArrowRight") { e.preventDefault(); step(1); return; }
+        if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); return; }
+        if (k === "f") { e.preventDefault(); document.getElementById("flag-btn")?.click(); return; }
+        const q = getQ(state.currentId); if (!q) return;
+        if (e.key === "Enter" && state.answers[q.id] !== undefined && document.activeElement === document.body) { e.preventDefault(); step(1); return; }
+        if (state.answers[q.id] !== undefined) return;
+        const ni = ["1", "2", "3", "4"].indexOf(k);
+        if (ni !== -1 && q.options[ni]) { e.preventDefault(); selectOpt(q.options[ni].id); return; }
+        if (["a", "b", "c", "d", "e"].includes(k)) {
+          const m = q.options.find(o => o.label.replace("*", "").toLowerCase() === k);
+          if (m) { e.preventDefault(); selectOpt(m.id); }
+        }
+      });
+
+      let ts = null;
+      els.viewMount.addEventListener("touchstart", e => { if (state.view === "quiz" && e.touches.length === 1) ts = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }; }, { passive: true });
+      els.viewMount.addEventListener("touchend", e => {
+        if (!ts || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - ts.x, dy = e.changedTouches[0].clientY - ts.y, dt = Date.now() - ts.t; ts = null;
+        if (dt > 550 || Math.abs(dx) < 64 || Math.abs(dy) > Math.abs(dx) * 0.65) return;
+        step(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
