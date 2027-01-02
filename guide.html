@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F5F7" id="theme-color-meta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>COM104 Data Analysis — Complete Syllabus Guide &amp; Formula Vault</title>
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #EFEFF4;
+      --bg-glass: rgba(245, 245, 247, 0.82);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --text: #1D1D1F;
+      --text-secondary: #48484A;
+      --text-muted: #6E6E73;
+
+      --accent: #0071E3;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+
+      --copper: #C2410C;
+      --copper-solid: #EA580C;
+      --copper-soft: rgba(234, 88, 12, 0.10);
+      --copper-border: rgba(234, 88, 12, 0.28);
+
+      --success: #15803D;
+      --success-solid: #16A34A;
+      --success-soft: rgba(22, 163, 74, 0.09);
+      --success-border: rgba(22, 163, 74, 0.30);
+
+      --danger: #B91C1C;
+      --danger-solid: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.075);
+      --danger-border: rgba(220, 38, 38, 0.28);
+
+      --warn: #B45309;
+      --warn-soft: rgba(217, 119, 6, 0.10);
+      --warn-border: rgba(217, 119, 6, 0.30);
+
+      --indigo: #4338CA;
+      --indigo-soft: rgba(99, 102, 241, 0.09);
+      --indigo-border: rgba(99, 102, 241, 0.28);
+
+      --formula-bg: #141923;
+      --formula-border: rgba(255, 255, 255, 0.09);
+      --formula-text: #F8FAFC;
+      --formula-muted: #94A3B8;
+      --formula-hl: #67E8F9;
+
+      --thead-bg: #1E293B;
+      --thead-text: #F8FAFC;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.055), 0 1px 3px rgba(0, 0, 0, 0.035);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.18);
+
+      --radius-card: 24px;
+      --radius-inner: 14px;
+      --radius-pill: 999px;
+      --header-h: 64px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0E0F12;
+      --bg-elevated: #16181D;
+      --bg-subtle: #1F2229;
+      --bg-glass: rgba(14, 15, 18, 0.82);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F5F5F7;
+      --text-secondary: #D1D1D6;
+      --text-muted: #98989F;
+
+      --accent: #2997FF;
+      --accent-soft: rgba(41, 151, 255, 0.14);
+
+      --copper: #FB923C;
+      --copper-solid: #F97316;
+      --copper-soft: rgba(249, 115, 22, 0.15);
+      --copper-border: rgba(251, 146, 60, 0.34);
+
+      --success: #4ADE80;
+      --success-solid: #22C55E;
+      --success-soft: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(74, 222, 128, 0.32);
+
+      --danger: #F87171;
+      --danger-solid: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(248, 113, 113, 0.32);
+
+      --warn: #FBBF24;
+      --warn-soft: rgba(245, 158, 11, 0.13);
+      --warn-border: rgba(251, 191, 36, 0.34);
+
+      --indigo: #A5B4FC;
+      --indigo-soft: rgba(129, 140, 248, 0.13);
+      --indigo-border: rgba(165, 180, 252, 0.30);
+
+      --formula-bg: #0A0D12;
+      --formula-border: rgba(255, 255, 255, 0.12);
+      --thead-bg: #232730;
+      --thead-text: #F8FAFC;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      font-size: 16px; line-height: 1.5; color: var(--text); background-color: var(--bg);
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0; min-height: 100dvh; background-color: var(--bg); color: var(--text);
+      overflow-x: clip; transition: background-color 200ms ease, color 200ms ease;
+    }
+    button, a, input { font-family: inherit; font-size: inherit; color: inherit; }
+    button, a { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; }
+
+    /* ==================== HEADER ==================== */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px; margin: 0 auto; height: var(--header-h); padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
+    .brand-icon {
+      width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
+      background: var(--copper-soft); color: var(--copper); display: grid; place-items: center;
+    }
+    .brand-text { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-title { font-size: 14px; font-weight: 650; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-btn {
+      min-width: 40px; min-height: 40px; padding: 0 10px; border-radius: 12px;
+      border: 1px solid transparent; background: transparent; color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 13px; font-weight: 550; transition: background-color 150ms ease, color 150ms ease;
+    }
+    .icon-btn:hover { background: var(--bg-subtle); color: var(--text); }
+    .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+    .icon-btn .btn-label { display: none; }
+
+    .progress-rail { position: relative; height: 3px; width: 100%; background: var(--border); overflow: hidden; }
+    .progress-seg { height: 100%; background: var(--copper-solid); transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* ==================== MAIN ==================== */
+    .container {
+      max-width: 900px; margin: 0 auto;
+      padding: 16px 16px calc(env(safe-area-inset-bottom) + 64px);
+    }
+
+    /* 5-Tab Switcher */
+    .exam-switcher {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+      padding: 4px; margin-bottom: 16px; border-radius: 14px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+    }
+    .exam-tab {
+      min-width: 0; min-height: 42px; padding: 5px 2px; border-radius: 10px; text-decoration: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      font-size: 10.5px; font-weight: 600; line-height: 1.15; color: var(--text-muted); text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+    .exam-tab .tab-count { font-size: 9px; opacity: 0.78; font-weight: 550; }
+    .exam-tab:hover { color: var(--text); }
+    .exam-tab.active { background: var(--bg-elevated); color: var(--text); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+
+    /* Hero Banner */
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #111827 0%, #1E293B 62%, #2B241E 100%);
+      color: #F8FAFC;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 24px 20px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -48px; top: -48px; width: 200px; height: 200px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(249, 115, 22, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #FDBA74; margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 6px; font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 750;
+      letter-spacing: -0.025em; line-height: 1.22; position: relative; z-index: 1;
+    }
+    .hero p {
+      margin: 0 0 16px; font-size: 13.5px; color: #CBD5E1; line-height: 1.5; max-width: 640px;
+      position: relative; z-index: 1;
+    }
+    .hero-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12.5px; font-weight: 600; color: #F8FAFC;
+    }
+    .hero-cta {
+      padding: 7px 14px; border-radius: var(--radius-pill); border: 0;
+      background: #EA580C; color: #FFFFFF; font-size: 12.5px; font-weight: 650;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: filter 140ms ease, transform 120ms ease;
+    }
+    .hero-cta:hover { filter: brightness(1.08); }
+    .hero-cta:active { transform: scale(0.97); }
+    .hero-cta.ghost { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); }
+
+    /* Search & Chapter Pills */
+    .controls {
+      position: sticky; top: var(--header-h); z-index: 30;
+      margin: 0 -16px 16px; padding: 10px 16px;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .search-wrap { position: relative; margin-bottom: 10px; }
+    .search-icon {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); pointer-events: none; display: grid; place-items: center;
+    }
+    .search-input {
+      width: 100%; height: 42px; padding: 0 38px 0 38px; border-radius: 13px;
+      border: 1px solid var(--border-strong); background: var(--bg-elevated);
+      color: var(--text); font-size: 14px; box-shadow: var(--shadow-sm);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus { outline: none; border-color: var(--copper-solid); box-shadow: 0 0 0 3px var(--copper-soft); }
+    .search-clear {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      width: 30px; height: 30px; border-radius: 9px; border: 0; background: var(--bg-subtle);
+      color: var(--text-muted); display: grid; place-items: center;
+    }
+    .search-clear[hidden] { display: none; }
+
+    .chapter-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .chapter-strip::-webkit-scrollbar { display: none; }
+    .ch-chip {
+      flex-shrink: 0; min-height: 34px; padding: 0 12px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-secondary);
+      font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .ch-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .ch-chip.active { background: var(--text); color: var(--bg-elevated); border-color: var(--text); }
+    .ch-chip.is-done:not(.active) { border-color: var(--success-border); color: var(--success); }
+    .ch-chip.special:not(.active) { color: var(--copper); border-color: var(--copper-border); background: var(--copper-soft); }
+    .ch-dot { font-size: 11px; }
+
+    .search-meta {
+      font-size: 12.5px; font-weight: 550; color: var(--text-muted);
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .search-meta[hidden] { display: none; }
+
+    /* ==================== CHAPTER CARDS ==================== */
+    .chapters { display: flex; flex-direction: column; gap: 18px; }
+
+    .chapter {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      scroll-margin-top: 180px;
+      transition: border-color 180ms ease;
+    }
+    .chapter.is-read { border-color: var(--success-border); }
+    .chapter[hidden] { display: none; }
+
+    .ch-head {
+      padding: 18px 20px;
+      background: linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-elevated) 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .chapter.is-read .ch-head {
+      background: linear-gradient(135deg, var(--success-soft) 0%, var(--bg-elevated) 75%);
+    }
+    .ch-head.vault-head {
+      background: linear-gradient(135deg, var(--copper-soft) 0%, var(--bg-elevated) 75%);
+    }
+    .ch-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--copper); margin-bottom: 4px;
+    }
+    .ch-title { margin: 0 0 3px; font-size: clamp(1.08rem, 2.5vw, 1.32rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.28; }
+    .ch-sub { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+
+    .done-btn {
+      flex-shrink: 0; min-height: 36px; padding: 0 11px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-secondary);
+      font-size: 12px; font-weight: 650; display: inline-flex; align-items: center; gap: 5px;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .done-btn:hover { border-color: var(--success-solid); color: var(--success); }
+    .done-btn.checked { background: var(--success-solid); border-color: var(--success-solid); color: #FFFFFF; }
+
+    .ch-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 18px; }
+
+    /* Sub-sections */
+    .sec { display: flex; flex-direction: column; gap: 10px; }
+    .sec-title {
+      margin: 0; padding-left: 10px; border-left: 3.5px solid var(--copper-solid);
+      font-size: 15px; font-weight: 720; letter-spacing: -0.01em; color: var(--text); line-height: 1.3;
+    }
+    .sec p { margin: 0; font-size: 14px; color: var(--text-secondary); line-height: 1.58; }
+
+    .clean-list { margin: 0; padding-left: 18px; font-size: 13.75px; color: var(--text-secondary); line-height: 1.6; }
+    .clean-list li { margin-bottom: 5px; }
+    .clean-list li:last-child { margin-bottom: 0; }
+    .clean-list strong { color: var(--text); }
+    .clean-list code, .callout code, .td-code {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.87em;
+      background: var(--bg-subtle); border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px;
+      color: var(--text);
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 13px 15px; border-radius: var(--radius-inner);
+      border: 1px solid var(--border); border-left-width: 4px;
+      font-size: 13.5px; line-height: 1.56; color: var(--text-secondary);
+    }
+    .callout strong { color: var(--text); }
+    .callout-title { font-size: 13px; font-weight: 720; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+    .callout.trap { background: var(--danger-soft); border-color: var(--danger-border); border-left-color: var(--danger-solid); }
+    .callout.trap .callout-title { color: var(--danger); }
+    .callout.example { background: var(--success-soft); border-color: var(--success-border); border-left-color: var(--success-solid); }
+    .callout.example .callout-title { color: var(--success); }
+    .callout.tip { background: var(--warn-soft); border-color: var(--warn-border); border-left-color: var(--copper-solid); }
+    .callout.tip .callout-title { color: var(--warn); }
+    .callout.note { background: var(--indigo-soft); border-color: var(--indigo-border); border-left-color: var(--indigo); }
+    .callout.note .callout-title { color: var(--indigo); }
+
+    .formula-box {
+      padding: 14px 16px; border-radius: var(--radius-inner);
+      background: var(--formula-bg); border: 1px solid var(--formula-border);
+      color: var(--formula-text); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px; line-height: 1.7; overflow-x: auto;
+    }
+    .formula-box .hl { color: var(--formula-hl); font-weight: 700; }
+    .formula-box .cm { color: var(--formula-muted); }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%; overflow-x: auto; border-radius: var(--radius-inner);
+      border: 1px solid var(--border); background: var(--bg-elevated);
+      -webkit-overflow-scrolling: touch;
+    }
+    table.gtable { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+    table.gtable.compact { min-width: 340px; }
+    table.gtable th, table.gtable td {
+      padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.48;
+    }
+    table.gtable th {
+      background: var(--thead-bg); color: var(--thead-text); font-weight: 680; font-size: 12px;
+      letter-spacing: 0.015em; white-space: nowrap;
+    }
+    table.gtable tbody tr:last-child td { border-bottom: 0; }
+    table.gtable tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.035); }
+    table.gtable td strong { color: var(--text); }
+    .wrong-txt { color: var(--danger); font-weight: 550; }
+    .right-txt { color: var(--success); font-weight: 620; }
+
+    /* Confusion Matrix 2x2 */
+    .cm-grid { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
+    .cm-grid th, .cm-grid td { padding: 11px 10px; border: 1px solid var(--border); line-height: 1.38; }
+    .cm-grid th { background: var(--thead-bg); color: var(--thead-text); font-weight: 700; font-size: 12.5px; }
+    .cm-tp { background: var(--success-soft); color: var(--success); font-weight: 700; }
+    .cm-tn { background: rgba(22, 163, 74, 0.06); color: var(--success); font-weight: 650; }
+    .cm-err { background: var(--danger-soft); color: var(--danger); font-weight: 650; }
+
+    /* Mini SVG Visuals */
+    .visual-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .visual-card {
+      padding: 12px 14px; border-radius: var(--radius-inner);
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      text-align: center;
+    }
+    .visual-card svg { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto 6px; }
+    .visual-lbl { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .visual-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Mini 2-column comparison grids */
+    .mini-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .mini-card {
+      padding: 13px 14px; border-radius: var(--radius-inner);
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      font-size: 13.25px; color: var(--text-secondary); line-height: 1.52;
+    }
+    .mini-card h4 { margin: 0 0 6px; font-size: 13.5px; font-weight: 720; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .mini-card .badge-sm {
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-pill);
+      background: var(--copper-soft); color: var(--copper);
+    }
+
+    /* Formula Vault Filter + Cards */
+    .vault-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+    .vf-btn {
+      min-height: 30px; padding: 0 10px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-secondary);
+      font-size: 11.5px; font-weight: 650;
+    }
+    .vf-btn.active { background: var(--copper-solid); border-color: var(--copper-solid); color: #FFFFFF; }
+
+    .vault-list { display: flex; flex-direction: column; gap: 8px; }
+    .vault-group-lbl {
+      font-size: 11px; font-weight: 750; letter-spacing: 0.055em; text-transform: uppercase;
+      color: var(--copper); margin: 10px 0 2px; padding: 5px 10px;
+      border-radius: 8px; background: var(--copper-soft);
+    }
+    .vault-item {
+      padding: 11px 13px; border-radius: 12px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: start;
+    }
+    .vault-item[hidden] { display: none; }
+    .vi-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .vi-formula {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12.5px; color: var(--accent); font-weight: 650;
+      word-break: break-word; line-height: 1.45;
+    }
+    .vi-note { grid-column: 1 / -1; font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+    .copy-mini {
+      min-width: 34px; height: 30px; padding: 0 9px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--bg-elevated);
+      color: var(--text-secondary); font-size: 11.5px; font-weight: 650;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .copy-mini:hover { color: var(--text); border-color: var(--copper-solid); }
+
+    /* Interactive Final Checklist */
+    .checklist { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .check-row {
+      width: 100%; text-align: left; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-subtle);
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13px; color: var(--text-secondary); line-height: 1.45;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .check-row strong { color: var(--text); }
+    .check-box {
+      flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px; margin-top: 1px;
+      border: 1.8px solid var(--border-strong); background: var(--bg-elevated);
+      display: grid; place-items: center; color: #FFFFFF; font-size: 12px; font-weight: 800;
+    }
+    .check-row.checked { background: var(--success-soft); border-color: var(--success-border); }
+    .check-row.checked .check-box { background: var(--success-solid); border-color: var(--success-solid); }
+
+    /* Empty search */
+    .empty-state {
+      padding: 40px 20px; text-align: center; border-radius: var(--radius-card);
+      background: var(--bg-elevated); border: 1px solid var(--border); box-shadow: var(--shadow-card);
+    }
+    .empty-state[hidden] { display: none; }
+    .empty-state h3 { margin: 0 0 6px; font-size: 17px; }
+    .empty-state p { margin: 0 0 14px; font-size: 13.5px; color: var(--text-muted); }
+    .btn {
+      min-height: 40px; padding: 0 16px; border-radius: 11px; border: 1px solid var(--border-strong);
+      background: var(--bg-subtle); font-size: 13px; font-weight: 650;
+    }
+
+    /* Quick Calculator (Compact on Formula Vault) */
+    .calc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .calc-card {
+      padding: 13px 14px; border-radius: var(--radius-inner);
+      background: var(--bg-subtle); border: 1px solid var(--border);
+    }
+    .calc-card h4 { margin: 0 0 8px; font-size: 13px; font-weight: 720; }
+    .calc-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .calc-inputs.four { grid-template-columns: repeat(2, 1fr); }
+    .calc-field { display: flex; flex-direction: column; gap: 3px; }
+    .calc-field label { font-size: 10.5px; font-weight: 650; color: var(--text-muted); }
+    .calc-field input {
+      width: 100%; height: 34px; padding: 0 8px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--bg-elevated); font-size: 13px;
+    }
+    .calc-out {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12.5px; font-weight: 700; color: var(--copper);
+      padding: 6px 9px; border-radius: 8px; background: var(--bg-elevated); border: 1px solid var(--border);
+    }
+
+    /* Scroll to top FAB */
+    .fab-top {
+      position: fixed; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 18px); z-index: 35;
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong);
+      background: var(--bg-elevated); color: var(--text); box-shadow: var(--shadow-card);
+      display: grid; place-items: center; opacity: 0; pointer-events: none; transform: translateY(10px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .fab-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 22px);
+      transform: translate(-50%, 16px); z-index: 70; padding: 10px 16px;
+      border-radius: var(--radius-pill); background: var(--text); color: var(--bg-elevated);
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-modal);
+      opacity: 0; pointer-events: none; transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (min-width: 768px) {
+      .container { padding: 24px 24px 72px; }
+      .icon-btn .btn-label { display: inline; }
+      .exam-tab { flex-direction: row; gap: 5px; font-size: 12.5px; min-height: 38px; padding: 6px 8px; }
+      .exam-tab .tab-count { font-size: 11px; }
+      .hero { padding: 30px 30px; }
+      .controls { margin: 0 0 18px; padding: 12px 16px; border-radius: 18px; border: 1px solid var(--border); top: calc(var(--header-h) + 8px); }
+      .ch-head { padding: 22px 26px; }
+      .ch-body { padding: 22px 26px 26px; }
+      .visual-grid { grid-template-columns: repeat(3, 1fr); }
+      .mini-grid { grid-template-columns: 1fr 1fr; }
+      .checklist { grid-template-columns: 1fr 1fr; }
+      .calc-grid { grid-template-columns: 1fr 1fr; }
+      .calc-inputs.four { grid-template-columns: repeat(4, 1fr); }
+      .vault-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .vault-group-lbl { grid-column: 1 / -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="guide.html" aria-label="COM104 Complete Syllabus Revision Guide">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M8 7h8"/><path d="M8 11h6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">COM104 · Data Analysis</span>
+          <span class="brand-sub">Revision Guide &amp; Formula Vault (9p)</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+        <button type="button" class="icon-btn danger" id="reset-btn" aria-label="Reset read progress">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          <span class="btn-label">Reset</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-seg" id="prog-read" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="exam-switcher" aria-label="Switch page">
+      <a class="exam-tab" href="index.html"><span>Practice</span><span class="tab-count tabular">(30)</span></a>
+      <a class="exam-tab" href="mock-exam.html"><span>Mock</span><span class="tab-count tabular">(50m)</span></a>
+      <a class="exam-tab" href="fall-2024-final.html"><span>Fall 24</span><span class="tab-count tabular">(51)</span></a>
+      <a class="exam-tab active" href="guide.html" aria-current="page"><span>Guide</span><span class="tab-count tabular">(9p)</span></a>
+      <a class="exam-tab" href="duas.html" lang="ar"><span>أدعية</span><span class="tab-count tabular">(14)</span></a>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-eyebrow">COM104 · Complete Syllabus Revision Guide</div>
+      <h1>Every Lecture, Trap &amp; Formula — Clean on One Page.</h1>
+      <p>Spacious, exam-day revision covering Lectures 1–8, the Hidden Fall 2024 Gap, all 8 known professor slide typos, and the complete Formula Vault. Search anything or tick chapters as you go.</p>
+      <div class="hero-bar">
+        <span class="hero-pill tabular" id="read-pill">0 / 9 read</span>
+        <button type="button" class="hero-cta" data-jump-ch="p9">Formula Vault</button>
+        <button type="button" class="hero-cta ghost" data-jump-ch="p8">Slide Typos Shield</button>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="search" id="search-input" class="search-input" placeholder="Search Box-Cox, WoE, TF-IDF, typo…" aria-label="Search revision guide" />
+        <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="chapter-strip" id="chapter-strip" role="tablist" aria-label="Jump to chapter"></div>
+    </div>
+
+    <div class="search-meta" id="search-meta" hidden>
+      <span id="search-count"></span>
+      <button type="button" class="btn" id="clear-filter-btn" style="min-height:30px;padding:0 10px;font-size:12px;">Show all 9</button>
+    </div>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <h3>No matching chapters</h3>
+      <p>Try a broader keyword like <span class="mono">IQR</span>, <span class="mono">Bayes</span>, <span class="mono">PCA</span>, <span class="mono">Binning</span>, or <span class="mono">Typo</span>.</p>
+      <button type="button" class="btn" id="empty-reset-btn">Clear Search</button>
+    </div>
+
+    <div class="chapters" id="chapters">
+
+      <!-- ==================== PAGE 1 ==================== -->
+      <article class="chapter" id="p1" data-ch="p1" data-label="L1 · Stats" data-keywords="lecture 1 stats intro data types nominal ordinal interval ratio skewness empirical rule 68 95 99.7 tukey 5-number summary boxplot iqr outlier fences item 1122 slide 24">
+        <div class="ch-head">
+          <div>
+            <div class="ch-kicker">Page 1 of 9 · Lecture 1 + Stats Intro</div>
+            <h2 class="ch-title">Data Types, Summary Stats &amp; Tukey’s 5</h2>
+            <p class="ch-sub">Clean, spacious revision — read calmly on the way to the exam.</p>
+          </div>
+          <button type="button" class="done-btn" data-mark="p1" aria-pressed="false">Mark read</button>
+        </div>
+        <div class="ch-body">
+          <div class="sec">
+            <h3 class="sec-title">1. Data Types &amp; Which Summary Fits Each Type</h3>
+            <div class="table-wrap">
+              <table class="gtable">
+                <thead><tr><th>Data Type</th><th>Examples</th><th>Center (Best Measure)</th><th>Spread (Best Measure)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Nominal (Categorical)</strong></td><td>Blood type, Eye color, <strong>Item No. 1122 *</strong></td><td><strong>Mode only</strong> (most frequent)</td><td>N/A (no numeric spread)</td></tr>
+                  <tr><td><strong>Ordinal (Ordered)</strong></td><td>Poor / Fair / Good / Excellent</td><td><strong>Median</strong></td><td><strong>IQR / Range</strong></td></tr>
+                  <tr><td><strong>Interval / Ratio (Skewed)</strong></td><td>Salaries, House prices (with billionaires)</td><td><strong>Median</strong> (ignores outliers!)</td><td><strong>IQR</strong> (robust middle 50%)</td></tr>
+                  <tr><td><strong>Interval / Ratio (Symmetric)</strong></td><td>Heights, Normal test scores</td><td><strong>Mean</strong></td><td><strong>Standard Deviation (SD) / Variance</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout trap">
+              <div class="callout-title">Two Classic Lecture 1 Traps!</div>
+              <ol class="clean-list" style="padding-left:18px">
+                <li><strong>Item No. 1122</strong> looks like a number, but it’s just a product ID label (averaging product IDs is nonsense) → it is <strong>Categorical / Nominal</strong>!</li>
+                <li><strong>Slide 24 Inverted Arrows Bug:</strong> Crossing arrows on Slide 24 (and Statistics Intro last slide) point to the wrong boxes. Memorize the fixed rule: <strong>Skewed → Median + IQR</strong> · <strong>Symmetrical → Mean + SD</strong>!</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">2. Skewness &amp; The Empirical Rule (Normal Bell Curve)</h3>
+            <div class="visual-grid">
+              <div class="visual-card">
+                <svg viewBox="0 0 220 96" aria-label="Left skewed distribution curve">
+                  <path d="M10 82 Q70 80 120 55 Q155 12 175 18 Q195 26 210 82" fill="rgba(234,88,12,0.16)" stroke="#EA580C" stroke-width="2.5"/>
+                  <line x1="128" y1="82" x2="128" y2="48" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,2"/>
+                  <line x1="152" y1="82" x2="152" y2="26" stroke="#0071E3" stroke-width="2"/>
+                  <line x1="170" y1="82" x2="170" y2="16" stroke="#16A34A" stroke-width="2"/>
+                  <line x1="8" y1="82" x2="212" y2="82" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+                </svg>
+                <div class="visual-lbl">Left-Skewed (Neg. Tail)</div>
+                <div class="visual-sub">Mean &lt; Median &lt; Mode</div>
+              </div>
+              <div class="visual-card">
+                <svg viewBox="0 0 220 96" aria-label="Symmetric normal bell curve with 68 95 99.7 bands">
+                  <path d="M10 82 Q50 82 72 48 Q95 10 110 10 Q125 10 148 48 Q170 82 210 82" fill="rgba(0,113,227,0.16)" stroke="#0071E3" stroke-width="2.5"/>
+                  <rect x="82" y="18" width="56" height="64" fill="rgba(0,113,227,0.12)" rx="2"/>
+                  <line x1="110" y1="82" x2="110" y2="10" stroke="#0071E3" stroke-width="2" stroke-dasharray="3,2"/>
+                  <line x1="8" y1="82" x2="212" y2="82" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+                  <text x="110" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#0071E3">68% · 95% · 99.7%</text>
+                </svg>
+                <div class="visual-lbl">Symmetric (Normal)</div>
+                <div class="visual-sub">Mean = Median = Mode</div>
+              </div>
+              <div class="visual-card">
+                <svg viewBox="0 0 220 96" aria-label="Right skewed distribution curve">
+                  <path d="M10 82 Q25 26 45 18 Q65 12 100 55 Q150 80 210 82" fill="rgba(22,163,74,0.16)" stroke="#16A34A" stroke-width="2.5"/>
+                  <line x1="50" y1="82" x2="50" y2="16" stroke="#16A34A" stroke-width="2"/>
+                  <line x1="68" y1="82" x2="68" y2="26" stroke="#0071E3" stroke-width="2"/>
+                  <line x1="92" y1="82" x2="92" y2="48" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,2"/>
+                  <line x1="8" y1="82" x2="212" y2="82" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+                </svg>
+                <div class="visual-lbl">Right-Skewed (Pos. Tail)</div>
+                <div class="visual-sub">Mean &gt; Median &gt; Mode</div>
+              </div>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Empirical Rule (68 – 95 – 99.7)</strong> for Normal distributions: within <code>μ ± 1σ → 68%</code> · within <code>μ ± 2σ → 95%</code> · within <code>μ ± 3σ → 99.7%</code>.</li>
+              <li>Billionaires drag the <strong>Mean</strong> up right; very tiny values drag the Mean down left — while the <strong>Median</strong> stays anchored!</li>
+            </ul>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">3. Tukey’s 5-Number Summary &amp; Boxplot</h3>
+            <p>Summarizes any <strong>sorted</strong> dataset quickly: <code>Min · Q1 · Median (Q2) · Q3 · Max</code>.</p>
+            <div class="callout example">
+              <div class="callout-title">Worked Example — Lecture 1 Slide 23 (n = 15, already sorted)</div>
+              <p><code>[2, 3, 3, 3, 4, 5, 6, <u>8</u>, 8, 9, 9, 10, 11, 12, 14]</code></p>
+              <ol class="clean-list" style="margin-top:6px">
+                <li><strong>Min</strong> = <code>2</code> &nbsp;|&nbsp; <strong>Max</strong> = <code>14</code></li>
+                <li><strong>Median (Q2)</strong> = exact middle (#8 of 15; 7 left, 7 right) = <code>8</code></li>
+                <li><strong>Q1</strong> = middle of left 7 (excluding median): <code>[2, 3, 3, 3, 4, 5, 6]</code> → <code>3</code></li>
+                <li><strong>Q3</strong> = middle of right 7 (excluding median): <code>[8, 9, 9, 10, 11, 12, 14]</code> → <code>10</code></li>
+                <li><strong>IQR</strong> = <code>Q3 − Q1 = 10 − 3 = 7</code> (width of the middle 50% box)</li>
+              </ol>
+              <p style="margin-top:6px;font-size:12.5px"><em>Note: NumPy’s default quantile interpolation gives <code>3.5 / 9.5 / 6</code> — Slide 23 uses the classic median-excluded-halves method above!</em></p>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">4. Tukey Outlier Fences (“The Invisible Wall”)</h3>
+            <div class="formula-box">
+              <span class="hl">Lower Fence</span> = Q1 − 1.5 × IQR &nbsp; <span class="cm">(anything &lt; Lower Fence is a low outlier)</span><br>
+              <span class="hl">Upper Fence</span> = Q3 + 1.5 × IQR &nbsp; <span class="cm">(anything &gt; Upper Fence is a high outlier)</span>
+            </div>
+            <div class="callout example">
+              <div class="callout-title">Two Quick Checks</div>
+              <ul class="clean-list">
+                <li><strong>Slide 23 data:</strong> <code>Q1=3, Q3=10, IQR=7</code> → Upper Fence = <code>10 + 1.5(7) = 20.5</code>. Since <code>Max = 14 &lt; 20.5</code> → <strong>no upper outlier</strong>.</li>
+                <li><strong>Recall Quiz Q6:</strong> <code>[2, 4, 6, 8, 10, 12, 14, 16, 35]</code> gives <code>Q1=5, Q3=15, IQR=10</code> → Upper Fence = <code>15 + 1.5(10) = 30</code>. Since <code>35 &gt; 30</code> → <strong>35 is an outlier!</strong> (Lower = <code>−10</code>, no low outlier.)</li>
+              </ul>
+            </div>
+            <div class="callout tip">
+              <div class="callout-title">Lec 1 Quick Recall</div>
+              Qualitative = Nominal / Ordinal · Quantitative = Discrete / Continuous (<strong>Interval</strong> = no true 0 like °C; <strong>Ratio</strong> = true 0 like weight/money). <strong>Skewed → Median + IQR!</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 2 ==================== -->
+      <article class="chapter" id="p2" data-ch="p2" data-label="L2 · Wrangling" data-keywords="lecture 2 wrangling cleaning missing values imputation mean median mode outliers min-max z-score normalization standardization 0.7093 0.7039 binning equal-depth equal-width boundaries data fusion data vision entity resolution schema alignment">
+        <div class="ch-head">
+          <div>
+            <div class="ch-kicker">Page 2 of 9 · Lecture 2</div>
+            <h2 class="ch-title">Data Wrangling, Cleaning, Scaling &amp; Binning</h2>
+            <p class="ch-sub">Turning messy raw data into trustworthy tables (~80% of real data-science work).</p>
+          </div>
+          <button type="button" class="done-btn" data-mark="p2" aria-pressed="false">Mark read</button>
+        </div>
+        <div class="ch-body">
+          <div class="sec">
+            <h3 class="sec-title">1. Handling Missing Values &amp; Outliers</h3>
+            <ul class="clean-list">
+              <li><strong>Drop rows/columns:</strong> safe only when a tiny fraction of rows are missing, or a whole column is mostly empty.</li>
+              <li><strong>Impute (fill in):</strong> <strong>Mean</strong> for symmetric numeric · <strong>Median</strong> for skewed/outlier numeric · <strong>Mode</strong> for categorical.</li>
+              <li><strong>Outliers:</strong> distort Mean, Variance/SD, and especially Min-Max. Detect with <strong>Tukey fences</strong> (<code>Q1 − 1.5·IQR</code>, <code>Q3 + 1.5·IQR</code>) or <strong>Z-Score</strong> (<code>|Z| &gt; 3</code>).</li>
+            </ul>
+            <div class="callout trap">
+              <div class="callout-title">Slide 19 Nuance Trap</div>
+              Lecture 2 Slide 19 claims mean imputation “doesn’t bias statistics.” <strong>Reality:</strong> piling missing values at the exact average <strong>shrinks variance</strong> and distorts correlations between columns!
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">2. Feature Scaling — Two Formulas You Must Memorize!</h3>
+            <div class="table-wrap">
+              <table class="gtable">
+                <thead><tr><th>Scaler</th><th>Formula</th><th>Output Range</th><th>Behavior With Outliers</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Min-Max Normalization</strong></td><td><code>(x − min) / (max − min)</code></td><td><code>[0, 1]</code></td><td><strong>Weak!</strong> One extreme outlier crushes all normal values near 0.</td></tr>
+                  <tr><td><strong>Z-Score Standardization</strong></td><td><code>(x − μ) / σ</code></td><td>Mean 0, SD 1 (unbounded)</td><td><strong>Much better!</strong> Normal values keep comfortable spacing around 0.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout example">
+              <div class="callout-title">Quick Examples + Slide 26 Typo Alert</div>
+              <ul class="clean-list">
+                <li><strong>Min-Max:</strong> <code>x=30, min=10, max=50</code> → <code>(30 − 10) / (50 − 10) = 20 / 40 = 0.50</code>.</li>
+                <li><strong>Z-Score:</strong> <code>x=70, μ=50, σ=10</code> → <code>(70 − 50) / 10 = +2.0</code> (2 SDs above average).</li>
+                <li><strong>Slide 26 / Bank Q40 Typo:</strong> <code>(73,000 − 12,000) / (98,000 − 12,000) = 61 / 86 = <strong>0.7093</strong></code> <span class="wrong-txt">(printed wrongly as 0.7039 / 0.703930!)</span>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">3. Data Smoothing by Binning (Guaranteed Essay Q1 Option!)</h3>
+            <ol class="clean-list">
+              <li><strong>Step 1 — ALWAYS SORT FIRST</strong> (smallest → largest)! Forgetting to sort ruins the entire problem.</li>
+              <li><strong>Step 2 — Partition:</strong> <strong>Equal-Depth</strong> = same count per bin (<code>n ÷ k</code>) · <strong>Equal-Width</strong> = same range width (<code>(max − min) ÷ k</code>; uneven w/ skew).</li>
+              <li><strong>Step 3 — Smooth Every Bin:</strong> <strong>Bin Means</strong> (average) · <strong>Bin Medians</strong> (middle; even → avg of middle two) · <strong>Bin Boundaries</strong> (keep min/max edges; replace interior with closer edge; tie → pick lower edge &amp; state convention!).</li>
+            </ol>
+            <div class="callout example">
+              <div class="callout-title">Lecture Worked Example (n = 12, 3 Equal-Depth Bins)</div>
+              <p>Sorted bins: <code>[4, 8, 9, 15]</code> | <code>[21, 21, 24, 25]</code> | <code>[26, 28, 29, 34]</code></p>
+              <ul class="clean-list" style="margin-top:5px">
+                <li><strong>Mini Boundary Check:</strong> in <code>[21, 21, 24, 25]</code>, edges are 21 and 25. For 24: <code>|24−21|=3</code> vs <code>|25−24|=1</code> → closer to <strong>25</strong>! → <code>21, 21, 25, 25</code>.</li>
+                <li><strong>Means (rounded):</strong> <code>9 · 22.75 (≈23) · 29.25 (≈29)</code> &nbsp;|&nbsp; <strong>Medians:</strong> <code>8.5 (≈9) · 22.5 (≈23) · 28.5 (≈29)</code></li>
+                <li><strong>Boundaries:</strong> <code>4, 4, 4, 15</code> | <code>21, 21, 25, 25</code> | <code>26, 26, 26, 34</code></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">4. Data Integration Terminology (Don’t Mix Them Up!)</h3>
+            <ul class="clean-list">
+              <li><strong>Data Fusion:</strong> merging multiple data sources (tables, sensors, streams) into one unified view. <span class="wrong-txt">(Slide 32 typo: “Data Vision”!)</span></li>
+              <li><strong>Entity Resolution (Deduplication):</strong> realizing <code>"M. Ali"</code> and <code>"Mohamed Ali"</code> are the same real person. <span class="wrong-txt">(HUN_Review Q13 swaps this with Schema Alignment!)</span></li>
+              <li><strong>Schema Alignment:</strong> mapping differently named columns with the same meaning (e.g., <code>"dob" = "birth_date"</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 3 ==================== -->
+      <article class="chapter" id="p3" data-ch="p3" data-label="L3 · Encoding" data-keywords="lecture 3 feature encoding one-hot dummy variable trap ordinal label binary feature hashing collisions frequency count target mean leakage cyclic sin cos woe weight of evidence resampling smote imbalance">
+        <div class="ch-head">
+          <div>
+            <div class="ch-kicker">Page 3 of 9 · Lecture 3</div>
+            <h2 class="ch-title">Feature Encoding (All 9 Methods &amp; Imbalance)</h2>
+            <p class="ch-sub">Pick the right encoding based on order, cardinality, and target leakage risk.</p>
+          </div>
+          <button type="button" class="done-btn" data-mark="p3" aria-pressed="false">Mark read</button>
+        </div>
+        <div class="ch-body">
+          <div class="sec">
+            <h3 class="sec-title">1. All 9 Encodings at a Glance</h3>
+            <div class="table-wrap">
+              <table class="gtable">
+                <thead><tr><th>Encoding</th><th>When to Use It</th><th>How It Works</th><th>Main Trap / Exam Note</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. One-Hot</strong></td><td>Nominal, low cardinality (Red, Blue, Green)</td><td><code>k</code> binary (<code>0/1</code>) columns</td><td><strong>Dummy Variable Trap:</strong> drop 1 col (keep <code>k−1</code>) in Linear Reg!</td></tr>
+                  <tr><td><strong>2. Ordinal / Label</strong></td><td>Ordered text (Low &lt; Med &lt; High)</td><td>Integers (<code>1, 2, 3</code>) in 1 col</td><td>Never on Nominal! Invents fake order (<code>Green &gt; Red</code>).</td></tr>
+                  <tr><td><strong>3. Binary</strong></td><td>Nominal, high cardinality (dozens–hundreds)</td><td>ID → binary bits</td><td>Only <code>ceil(log₂(k))</code> cols (<code>8→3, 16→4</code>). <em>Slide 16 typo: repeats Green 0,0 &amp; 1,1!</em></td></tr>
+                  <tr><td><strong>4. Feature Hashing</strong></td><td>Huge cardinality (1M URLs/words)</td><td><code>hash(s) mod B</code></td><td><strong>Collisions!</strong> <em>Slide 21 says “integer division” for mod (really remainder <code>%</code>).</em></td></tr>
+                  <tr><td><strong>5. Frequency / Count</strong></td><td>Popularity matters</td><td>Row count of category</td><td><strong>Ties:</strong> unrelated categories with same count collapse together.</td></tr>
+                  <tr><td><strong>6. Target / Mean</strong></td><td>High cardinality supervised</td><td>Average target <code>Y</code> per level</td><td><strong>#1 Danger: Leakage &amp; overfitting!</strong> Needs CV / smoothing.</td></tr>
+                  <tr><td><strong>7. Cyclic (sin/cos)</strong></td><td>Periodic/clock (hrs 0–23, mo 1–12)</td><td><code>sin(2πx/T), cos(2πx/T)</code></td><td>Keeps <code>23:00</code> next to <code>00:00</code> (Dec next to Jan)!</td></tr>
+                  <tr><td><strong>8. WoE</strong></td><td>Binary classification (credit/risk)</td><td><code>ln(P(1) / P(0))</code></td><td><strong>Slide 25 Sign Bug!</strong> Trust formula: <code>P(1) &gt; P(0) ⇒ WoE &gt; 0</code>! (p.26 prints 0.662 from 0.66/0.34; exact ln(2)=0.693.)</td></tr>
+                  <tr><td><strong>9. Resampling</strong></td><td>Severe imbalance (98% vs 2% Fraud)</td><td>Oversample / SMOTE or Undersample</td><td>Oversampling can overfit copies; Undersampling drops real majority info!</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">2. Three Quick Numerical Checks</h3>
+            <div class="callout example">
+              <div class="callout-title">Check A — One-Hot vs. Binary Size (16 Unique Cities)</div>
+              One-Hot = <strong>16 columns</strong> (or <strong>15</strong> after dropping 1 to avoid the Dummy Variable Trap).<br>
+              Binary = <code>log₂(16) = <strong>4 columns</strong></code>! (8 cities → 3 bits; 9 cities → <code>ceil(log₂(9)) = 4 bits</code>.)
+            </div>
+            <div class="callout example">
+              <div class="callout-title">Check B — Weight of Evidence (WoE) Sign Rule: <code>ln(P(1) / P(0))</code></div>
+              <ul class="clean-list">
+                <li><code>P(1)=0.80, P(0)=0.20</code> → ratio <code>4 &gt; 1</code> → <strong>POSITIVE WoE</strong></li>
+                <li><code>P(1)=0.50, P(0)=0.50</code> → ratio <code>1</code> → <strong>ZERO WoE</strong></li>
+                <li><code>P(1)=0.20, P(0)=0.80</code> → ratio <code>0.25 &lt; 1</code> → <strong>NEGATIVE WoE</strong></li>
+              </ul>
+            </div>
+            <div class="callout tip">
+              <div class="callout-title">Quick Decision Cheat-Rule</div>
+              Ordered words → <strong>Ordinal</strong> · Few unordered → <strong>One-Hot (drop 1!)</strong> · Dozens–hundreds → <strong>Binary</strong> · Millions of strings → <strong>Hashing</strong> · Clock/calendar → <strong>Cyclic sin/cos</strong> · Imbalanced target → <strong>SMOTE / Resampling</strong>!
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 4 ==================== -->
+      <article class="chapter" id="p4" data-ch="p4" data-label="L4 · TF-IDF & DR" data-keywords="lecture 4 transformations projections box-cox lambda logit basis smoothing distance depth pca ica autoencoder lda pls unsupervised supervised tf-idf bow embeddings sun trap slide 22 uncorrelated independent">
+        <div class="ch-head">
+          <div>
+            <div class="ch-kicker">Page 4 of 9 · Lecture 4</div>
+            <h2 class="ch-title">Transformations, Projections &amp; TF-IDF</h2>
+            <p class="ch-sub">Reshaping distributions, reducing dimensions (Essay Q2!), and text vectorization (Essay Q1!).</p>
+          </div>
+          <button type="button" class="done-btn" data-mark="p4" aria-pressed="false">Mark read</button>
+        </div>
+        <div class="ch-body">
+          <div class="sec">
+            <h3 class="sec-title">1. Model Sensitivity &amp; Key Numeric Transformations</h3>
+            <ul class="clean-list">
+              <li><strong>Scale-INSENSITIVE:</strong> Tree-based models (DT, RF, Boosted Trees) split on order thresholds (<code>salary &gt; X</code>).</li>
+              <li><strong>Scale-SENSITIVE:</strong> Linear/Logistic Reg, KNN, SVM, Neural Networks, PCA, K-Means — scaling is mandatory!</li>
+              <li><strong>Box-Cox Transform</strong> (fixes skewness; requires <code>x &gt; 0</code>; tests <code>λ ∈ [−5, +5]</code> — λ can be neg/0/pos, only <code>x</code> must be &gt; 0!): <code>λ=2→x²</code> | <code>λ=1→no change</code> | <code>λ=0.5→√x</code> | <code>λ=0→ln(x)</code> | <code>λ=−1→1/x</code>.</li>
+              <li><strong>Logit Transform:</strong> <code>ln(p / (1 − p))</code> stretches probabilities <code>(0, 1)</code> onto <code>(−∞, +∞)</code>.</li>
+              <li><strong>Basis &amp; Smoothing:</strong> Polynomials/splines add curved features <em>(Slide 7 typo: “Basic”)</em>. Moving smoothing removes bumps <em>(Slide 11 text: 5-pt mean vs figure: 3-pt median!)</em>. <em>Slide 34 copy-pastes “PCA vs Autoencoders” atop Distance vs Depth!</em></li>
+            </ul>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">2. The 5 Projection Methods (Full Essay Q2 Table!)</h3>
+            <p><strong>Unsupervised</strong> (ignores Y): <code>PCA · ICA · AutoEncoder</code> &nbsp;|&nbsp; <strong>Supervised</strong> (uses Y): <code>LDA</code> (<code>K − 1</code> dims; 1D only if <code>K=2</code>!) &amp; <code>PLS</code> (max covariance with Y).</p>
+            <div class="table-wrap">
+              <table class="gtable">
+                <thead><tr><th>Aspect</th><th>PCA</th><th>ICA</th><th>AutoEncoder (NN)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Story Anchor</strong></td><td>Rotate camera for widest shadow (spread)</td><td>Un-mix 2 speakers on 1 café mic!</td><td>Compress to bottleneck &amp; redraw</td></tr>
+                  <tr><td><strong>Transform</strong></td><td>Linear matrix projection</td><td>Linear projection</td><td><strong>Non-linear</strong> (Enc → Latent → Dec)</td></tr>
+                  <tr><td><strong>Objective</strong></td><td>Max variance; orthogonal / uncorrelated</td><td>Max statistical independence (Blind Source Sep.)</td><td>Min reconstruction loss <code>‖X − X̂‖²</code></td></tr>
+                  <tr><td><strong>Ordering</strong></td><td>Uniquely ordered (<code>PC1 ≥ PC2 ≥ …</code>)</td><td>NOT uniquely ordered</td><td>No variance ordering</td></tr>
+                  <tr><td><strong>Preprocessing</strong></td><td>Must center &amp; scale</td><td>Must normalize &amp; whiten</td><td>Usually scale / normalize</td></tr>
+                  <tr><td><strong>Cost / Interp.</strong></td><td><strong>Fast</strong> · High interpretability</td><td>Moderate · Moderate (EEG, audio)</td><td><strong>Expensive</strong> · Low (black box)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout trap">
+              <div class="callout-title">Slide 22 Must-Know Nuance</div>
+              <strong>Independent ⇒ Uncorrelated</strong> is ALWAYS true — but <strong>Uncorrelated ≠ Independent!</strong> Two variables can have 0 linear correlation yet form a curved U-shape (dependent!). Trust Slide 22 (Slide 21 blurs them).
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">3. Text Features: BoW, TF-IDF (Essay Q1!) &amp; Embeddings</h3>
+            <ul class="clean-list">
+              <li><strong>BoW:</strong> word counts per document (ignores word order). <strong>Embeddings:</strong> dense semantic vectors (<code>king − man + woman ≈ queen</code>).</li>
+              <li><strong>TF-IDF 4-Step Recipe:</strong> (1) Drop stopwords (<code>the, is, in, on, we, and</code>). (2) <code>TF(t,d) = count(t in d) / total_terms(d)</code> (counts repeats in d!). (3) <code>IDF(t,D) = log₁₀(N / df(t))</code> where <code>df</code> = # docs with t! <em>(Slide 40 prints ln; worked ex uses log₁₀!)</em> (4) <code>TF-IDF = TF × IDF</code> (if <code>df = N</code>, IDF = 0).</li>
+            </ul>
+            <div class="callout example">
+              <div class="callout-title">The Famous “sun” Repeated-Word Trap (Slides 41–43, N = 4)</div>
+              <code>d1: "sky blue"</code> (2, sun=0) · <code>d2: "sun bright today"</code> (3, sun=1) · <code>d3: "sun sky bright"</code> (3, sun=1) · <code>d4: "can see shining sun bright sun"</code> (6, sun=2).<br>
+              • <strong>df(sun)</strong> = docs containing sun (d2, d3, d4) = <strong>3</strong> (NOT 4! d4 counts once!) → <code>IDF = log₁₀(4/3) = 0.125</code>.<br>
+              • <strong>TF(sun, d4)</strong> = <code>2 / 6 = 1/3</code> (count repeats inside d4!). → <strong>TF-IDF = (1/3) × 0.125 = 0.0417</strong>.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 5 ==================== -->
+      <article class="chapter" id="p5" data-ch="p5" data-label="L5 · Selection" data-keywords="lecture 5 feature selection intrinsic embedded filter wrapper hybrid football coach random forest over-selection mars cfs variance threshold greedy non-greedy rfe genetic algorithm simulated annealing lasso l1 lambda box-cox noise sensitivity svm neural network p >> n">
+        <div class="ch-head">
+          <div>
+            <div class="ch-kicker">Page 5 of 9 · Lecture 5</div>
+            <h2 class="ch-title">Feature Selection (The Football Coach Lecture)</h2>
+            <p class="ch-sub">Picking the best starting 11 from 50 candidates — faster models, less overfitting, clearer insight.</p>
+          </div>
+          <button type="button" class="done-btn" data-mark="p5" aria-pressed="false">Mark read</button>
+        </div>
+        <div class="ch-body">
+          <div class="sec">
+            <h3 class="sec-title">1. The 3 Families (+ Hybrid Strategy) — Essay Q2!</h3>
+            <div class="table-wrap">
+              <table class="gtable">
+                <thead><tr><th>Family</th><th>How It Selects</th><th>Speed / Trade-Off</th><th>Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Intrinsic / Embedded</strong></td><td>Built inside training algorithm (drops unused automatically)</td><td>Fast · single fit · model-specific</td><td>Decision Trees, Random Forest*, MARS, <strong>Lasso (L1)</strong></td></tr>
+                  <tr><td><strong>Filter Methods</strong></td><td>Pure statistics — <strong>NO predictive model</strong></td><td>Very fast &amp; scalable · misses interactions</td><td>CFS, Chi-Square (χ²), Mutual Info, Variance Threshold, ANOVA F, Relief, Info Gain</td></tr>
+                  <tr><td><strong>Wrapper Methods</strong></td><td>Trains model iteratively on many subsets (Acc/AUC/RMSE)</td><td>Slow / expensive · prone to overfitting</td><td><strong>Greedy:</strong> RFE, Forward, Backward · <strong>Non-Greedy:</strong> GA, SA</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout tip">
+              <div class="callout-title">Hybrid Strategy (Slide 16)</div>
+              Combine both worlds: run a fast <strong>Filter</strong> first to prune obvious junk, then a <strong>Wrapper</strong> to fine-tune survivors for your specific model!
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">2. Deep-Dive on Every Tricky Lec 5 Mechanism</h3>
+            <ul class="clean-list">
+              <li><strong>Random Forest over-selection trap:</strong> each split checks only a random subset of features — when strong predictors miss the draw, trees split on junk!</li>
+              <li><strong>MARS:</strong> splits input into regions with regression basis functions; unused features are dropped.</li>
+              <li><strong>CFS:</strong> picks subsets with <strong>HIGH</strong> correlation with Y and <strong>LOW</strong> correlation with each other (relevant, NOT redundant!).</li>
+              <li><strong>Variance Thresholding:</strong> drops near-constant columns (e.g., <code>Country = ["Egypt","Egypt","Egypt"]</code>, var=0). <em>Unsupervised &amp; scale-sensitive — Slide 13 wrongly labels it “supervised”!</em></li>
+              <li><strong>Greedy (RFE/Forward/Backward) vs. Non-Greedy (GA/SA):</strong> Greedy can get stuck in a <strong>local optimum</strong>; non-greedy accepts temporary worse subsets to chase the global optimum.</li>
+            </ul>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">3. Don’t Confuse the Two λ (lambda)s! (Lasso vs. Box-Cox)</h3>
+            <div class="table-wrap">
+              <table class="gtable">
+                <thead><tr><th>Value of λ</th><th>Lasso (L1) λ — Lec 5 (λ ≥ 0, “Sandwich Rent!”)</th><th>Box-Cox λ — Lec 4 (λ ∈ [−5, +5], Power!)</th></tr></thead>
+                <tbody>
+                  <tr><td><code>λ = 0</code></td><td>No penalty → Standard <strong>OLS</strong> (keeps ALL features → overfit risk!)</td><td><code>ln(x)</code> (requires <code>x &gt; 0</code>)</td></tr>
+                  <tr><td>Small / Optimal</td><td>Shrunk useless features → exact <strong>0</strong> (sparse sweet spot!)</td><td><code>λ = 0.5 → √x</code> · <code>λ = 1 → no change</code></td></tr>
+                  <tr><td>Very Large / Other</td><td>Insane rent! Almost all <code>βⱼ → 0</code> → <strong>Underfitting</strong></td><td><code>λ = 2 → x²</code> · <code>λ = −1 → 1/x</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">4. Slide 17 Roadmap, Noise Sensitivity &amp; p &gt;&gt; n</h3>
+            <ul class="clean-list">
+              <li><strong>Roadmap (Slide 17):</strong> Start Intrinsic → same-type Wrapper (linear→linear, nonlinear→nonlinear) → if still huge, PCA. <em>(Quirk: loosely calls NNs “nonlinear intrinsic”.)</em></li>
+              <li><strong>Noise Ranking (Slide 19 — +50 random noise cols):</strong> <span class="wrong-txt">Severely HURT: Neural Nets &amp; SVMs</span> · Degraded: Linear Reg · Moderate: Boosted Trees · Slight: Lasso, MARS, Cubist, KNN · <span class="right-txt">Virtually IMMUNE: Random Forest &amp; Bagging!</span></li>
+              <li><strong><code>p &gt;&gt; n</code></strong> (10,000 predictors, 50 samples) → huge overfitting / selection bias &amp; local optima! Contrast with <code>n &gt;&gt; p</code> → stable estimates.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 6 ==================== -->
+      <article class="chapter" id="p6" data-ch="p6" data-label="L6 · Sig & Effect" data-keywords="lecture 6 statistical significance effect size simpson paradox spurious correlation medical stats welch t-test k-s kolmogorov smirnov chi-square pearson bonferroni fishing expedition cohen d slide 13 typo dummy variable trap occam razor">
+        <div class="ch-head">
+          <div>
+            <div class="ch-kicker">Page 6 of 9 · Lecture 6</div>
+            <h2 class="ch-title">Statistical Significance &amp; Effect Size</h2>
+            <p class="ch-sub">15-mark second half + Essay Q2! Proving a discovered pattern didn’t happen by pure luck.</p>
+          </div>
+          <button type="button" class="done-btn" data-mark="p6" aria-pressed="false">Mark read</button>
+        </div>
+        <div class="ch-body">
+          <div class="sec">
+            <h3 class="sec-title">1. The Two Big Illusions (Slides 2–6)</h3>
+            <ul class="clean-list">
+              <li><strong>Simpson’s Paradox:</strong> an association emerges, disappears, or reverses when split into subgroups! (Study hours vs grades: combined <code>r = −0.798</code> negative, yet inside every individual class studying raises grades! Also UC Berkeley admissions.)</li>
+              <li><strong>Spurious Correlation:</strong> US arcade revenue tracks CS PhDs (2000–2009). Finding patterns is easy; proving they aren’t luck is hard.</li>
+              <li><strong>Medical Stats (Slide 6):</strong> Drug A cured <code>19/34 (55.9%)</code> vs Drug B <code>14/21 (66.7%)</code> — truly better or small-sample luck?</li>
+            </ul>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">2. The 4 Statistical Tests (Essay Q2!)</h3>
+            <div class="table-wrap">
+              <table class="gtable">
+                <thead><tr><th>Test</th><th>Data Type</th><th>Goal</th><th>Mechanism / Formula</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Welch’s T-test</strong></td><td><strong>Continuous outcome across 2 groups*</strong></td><td>Compare population means</td><td>Signal ÷ Noise: <code>(x̄₁−x̄₂)/√(s₁²/n₁+s₂²/n₂)</code></td><td>Avg IQ: 20 men vs 20 women</td></tr>
+                  <tr><td><strong>K-S Test</strong><br><small>(Kolmogorov–Smirnov)</small></td><td>Continuous empirical CDFs</td><td>Compare overall shapes / Normality</td><td><code>D = sup |F₁(x) − F₂(x)|</code></td><td>Sample vs Normal (or Uniform)</td></tr>
+                  <tr><td><strong>Chi-Square (χ²)</strong></td><td>Categorical vs Categorical</td><td>Test independence of groupings</td><td>Observed vs Expected counts</td><td>Eye color vs Gender</td></tr>
+                  <tr><td><strong>Pearson (r)</strong></td><td>Continuous vs Continuous</td><td>Strength &amp; direction of linear link (−1..+1)</td><td><code>Cov / (SD₁·SD₂)</code> · <code>r² = % var</code></td><td>Study hours vs Exam score</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout trap">
+              <div class="callout-title">*Slide 13 Typo Shield</div>
+              Lecture 6 Slide 13 accidentally prints “Continuous vs Continuous” in the T-test row! True stats: <strong>T-test = continuous outcome across 2 groups</strong>; <strong>Pearson = Continuous vs Continuous</strong>.
+            </div>
+            <ul class="clean-list">
+              <li><strong>Welch’s T-test</strong> detects a gap more easily when: mean gap ↑, variance (<code>s²</code>) ↓, sample sizes (<code>n₁, n₂</code>) ↑.</li>
+              <li><strong>K-S rejection rule:</strong> reject at α when <code>D &gt; c(α)·√((n+n')/(n·n'))</code>. Normal vs Normal → tiny D; Normal vs Uniform → large D.</li>
+              <li><strong>p-value (Slide 12):</strong> probability of seeing a result at least this extreme purely by chance (if no real effect exists).</li>
+            </ul>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">3. Bonferroni Correction &amp; Effect Size</h3>
+            <div class="mini-grid">
+              <div class="mini-card">
+                <h4>Bonferroni <span class="badge-sm">Fishing Fix</span></h4>
+                <code>α = 0.05</code> means 1-in-20 false alarms. Running <strong>1,000 random tests</strong> yields <code>1,000 × 0.05 = 50</code> fake “significant” illusions!<br><br>
+                <strong>Fix:</strong> <code>new cutoff = α / n</code><br>
+                (<code>n = 20 → 0.0025</code> · <code>n = 50 → 0.001</code>)
+              </div>
+              <div class="mini-card">
+                <h4>Cohen’s d <span class="badge-sm">Sig ≠ Importance</span></h4>
+                With 10M rows, a 0.0001 kg pill is “highly significant” yet useless!<br><br>
+                <code>d = |μ − μ'| / σ</code> · Small &gt; <strong>0.2</strong> · Med &gt; <strong>0.5</strong> · Large &gt; <strong>0.8</strong>.<br>
+                Ex: <code>|88−70|/20 = 0.90 → Large!</code><br>
+                <small><em>Slide 16/18 quirks: r = 0.2/0.5/0.8 (textbook 0.1/0.3/0.5); overlap 53%/67%/85% inverted wording.</em></small>
+              </div>
+            </div>
+            <div class="callout tip">
+              <div class="callout-title">4 Classic Distractor Terms</div>
+              <strong>Dummy Variable Trap</strong> (L3: drop 1 OHE col) · <strong>Occam’s Razor</strong> (L7&amp;8: pick simpler on tie) · <strong>Simpson’s Paradox</strong> (L6: trend flips when split) · <strong>Bonferroni</strong> (L6: <code>α / n</code>).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 7 ==================== -->
+      <article class="chapter" id="p7" data-ch="p7" data-label="L7&8 · Eval" data-keywords="lecture 7 8 building evaluating models bias variance underfitting overfitting occam razor general ad hoc skiena bayes theorem confusion matrix tp fp fn tn accuracy precision recall tpr fpr f1 dummy baseline roc auc mse rmse k-fold loocv sigmoid logit kl divergence boosting binning monte carlo">
+        <div class="ch-head">
+          <div>
+            <div class="ch-kicker">Page 7 of 9 · Lectures 7 &amp; 8</div>
+            <h2 class="ch-title">Building &amp; Evaluating Models</h2>
+            <p class="ch-sub">Core of the second half + Essay Q1 (Classifiers) + Essay Q2 (General vs Ad Hoc).</p>
+          </div>
+          <button type="button" class="done-btn" data-mark="p7" aria-pressed="false">Mark read</button>
+        </div>
+        <div class="ch-body">
+          <div class="sec">
+            <h3 class="sec-title">1. Bias-Variance, Occam’s Razor &amp; General vs. Ad Hoc</h3>
+            <ul class="clean-list">
+              <li><strong>High Bias = Underfitting:</strong> too simple, misses pattern (poor Train &amp; Test). <strong>High Variance = Overfitting:</strong> memorizes noise (e.g., 99% Train, 55% Test!).</li>
+              <li><strong>Occam’s Razor:</strong> when two models tie in performance, pick the simpler one (generalizes better).</li>
+              <li><strong>General (“ready-made suit”):</strong> off-the-shelf (LinReg, SVM, DT, RF, NN); high reusability. <strong>Ad Hoc (“tailor-made suit”):</strong> custom domain model (physics, Skiena’s jai-alai Monte Carlo); lower reusability, often more transparent &amp; can beat general models!</li>
+            </ul>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">2. Bayes’ Theorem — Keep the Two Forms Straight!</h3>
+            <div class="formula-box">
+              <span class="hl">Form 1 (P(A∩B) given):</span> &nbsp; P(A | B) = P(A ∩ B) / P(B) &nbsp; <span class="cm">← DO NOT multiply by P(A)!</span><br>
+              <span class="hl">Form 2 (flipped cond.):</span> &nbsp; P(A | B) = [ P(B | A) · P(A) ] / P(B)
+            </div>
+            <div class="callout example">
+              <div class="callout-title">Your Old Q11 Trap Fixed!</div>
+              <ul class="clean-list">
+                <li><strong>Form 1:</strong> <code>P(A)=0.50, P(B)=0.40, P(A∩B)=0.20</code> → just divide: <code>0.20 / 0.40 = <strong>0.50</strong></code> (never do <code>0.50×0.20/0.40</code>!).</li>
+                <li><strong>Form 2:</strong> <code>P(Spam)=0.20, P('Free'|Spam)=0.60, P('Free')=0.30</code> → <code>(0.60 × 0.20) / 0.30 = <strong>0.40</strong></code>.</li>
+                <li><strong>LEFT/RIGHT Hack:</strong> in <code>P(LEFT | RIGHT)</code>, flip them on top: <code>P(RIGHT | LEFT) × P(LEFT) ÷ P(RIGHT)</code>!</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">3. Classification Evaluation (Essay Q1 — Guaranteed Core!)</h3>
+            <div class="table-wrap">
+              <table class="cm-grid">
+                <thead><tr><th>Actual \ Predicted</th><th>Predicted: Positive (+)</th><th>Predicted: Negative (−)</th></tr></thead>
+                <tbody>
+                  <tr><th>Actual: Positive (+)</th><td class="cm-tp">TP — True Positive (caught!)</td><td class="cm-err">FN — False Negative (missed!)</td></tr>
+                  <tr><th>Actual: Negative (−)</th><td class="cm-err">FP — False Positive (false scare)</td><td class="cm-tn">TN — True Negative (cleared)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="clean-list">
+              <li><code>Accuracy = (TP+TN)/N</code> · <code>Precision = TP/(TP+FP)</code> · <code>Recall (TPR) = TP/(TP+FN)</code> · <code>FPR = FP/(FP+TN)</code> · <code>F1 = 2·P·R/(P+R)</code>.</li>
+              <li><strong>Dummy Baseline:</strong> <code>(majority count) / N</code> — screaming “No Fraud” scores 80–95% with <strong>Recall = 0</strong>! That’s why Accuracy alone misleads.</li>
+              <li><strong>Cancer / Fraud Rule:</strong> when missing a real positive (FN) is deadly/costly, prioritize <strong>Recall!</strong></li>
+              <li><strong>ROC / AUC (Slide 33 Typo Shield!):</strong> ROC actually plots <strong>TPR (Recall) vs. FPR</strong>; AUC measures ranking/discrimination (NOT “recall/precision” or “AUC=accuracy”!).</li>
+            </ul>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">4. Regression Errors, Cross-Validation &amp; Final Terms</h3>
+            <ul class="clean-list">
+              <li><strong>Regression:</strong> Abs Error = <code>|f − o|</code> <em>(Slide 37 omits | |)</em> · Rel Error = <code>|f − o| / o</code> · <code>MSE = Σ(ŷ−y)²/n</code> · <code>RMSE = √MSE</code> (original units).</li>
+              <li><strong>k-Fold CV (ALWAYS × n for rows!):</strong> Train = <code>((k−1)/k)×n</code> · Val = <code>(1/k)×n</code> · <code>k</code> runs. Ex: <code>n=120, k=4 → Train=90, Val=30, 4 runs</code>.</li>
+              <li><strong>LOOCV (Watch Old Q26!):</strong> sets <code>k = n</code> → Train = <code>n − 1</code> rows, Val = <code>1</code> row, <code>n</code> runs!</li>
+              <li><strong>Sigmoid:</strong> <code>1 / (1 + e⁻ˣ)</code> maps <code>(−∞, +∞) → (0, 1)</code> probability <em>(Slide 10 calls it “logit”)</em>.</li>
+              <li><strong>KL Divergence:</strong> <code>≥ 0</code>, equals 0 if identical, <strong>NOT symmetric</strong> (<code>KL(P‖Q) ≠ KL(Q‖P)</code>).</li>
+              <li><strong>Boosting ≠ Binning:</strong> Boosting trains weak learners sequentially (L7&amp;8); Binning sorts &amp; smooths numbers (L2). <strong>Monte Carlo:</strong> random simulations for uncertain outcomes.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 8 ==================== -->
+      <article class="chapter" id="p8" data-ch="p8" data-label="★ Gap & Typos" data-keywords="hidden exam gap fall 2024 midterm binomial poisson power law independence confounding lurking granger causality acf fft periodicity symmetric log ratio r2 r-squared top 8 professor slide typos shield hun_review q13 essay strategy 20 marks">
+        <div class="ch-head vault-head">
+          <div>
+            <div class="ch-kicker">Page 8 of 9 · Extra &amp; Safety Shield</div>
+            <h2 class="ch-title">Hidden Fall 2024 Gap &amp; Top 8 Professor Slide Typos</h2>
+            <p class="ch-sub">Topics tested outside the 7 lecture PDFs + every known slide quirk so you never get tricked.</p>
+          </div>
+          <button type="button" class="done-btn" data-mark="p8" aria-pressed="false">Mark read</button>
+        </div>
+        <div class="ch-body">
+          <div class="sec">
+            <h3 class="sec-title">1. Hidden Exam Gap — Outside the 7 Lecture PDFs!</h3>
+            <p>Fall 2024 <code>FinalNU_ModelA</code> (17.6%) and <code>MidtermHNU_ModelB</code> (45.8%) tested these probability &amp; time-series concepts:</p>
+            <div class="table-wrap">
+              <table class="gtable">
+                <thead><tr><th>Topic</th><th>Core Idea &amp; Rule</th><th>Quick Exam Trigger / Example</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Binomial Dist.</strong></td><td>Counts successes in fixed <code>n</code> independent trials (prob <code>p</code>)</td><td>Coin flips, pass/fail in 20 bulbs/students</td></tr>
+                  <tr><td><strong>Poisson Dist.</strong></td><td>Rare events in a fixed time or space interval (rate <code>λ</code>)</td><td>Emails/hr, visitors/min, calls/min</td></tr>
+                  <tr><td><strong>Power Law</strong></td><td>Heavy-tailed: few giants + huge tail of tiny (<code>Mean &gt;&gt; Median</code>)</td><td>Viral videos, city sizes → straight line on log-log plot</td></tr>
+                  <tr><td><strong>Independence Rule</strong></td><td>Independent iff <code>P(A ∩ B) = P(A) · P(B)</code></td><td><code>0.5 × 0.4 = 0.20</code></td></tr>
+                  <tr><td><strong>Confounding Var.</strong></td><td>Hidden 3rd factor drives two unrelated variables together</td><td>Ice cream sales &amp; drownings (summer heat!)</td></tr>
+                  <tr><td><strong>Granger Causality</strong></td><td>Do past values of X improve forecasting future Y?</td><td>Lagged ad spend / stock prediction</td></tr>
+                  <tr><td><strong>ACF / FFT</strong></td><td>Detect repeating cycles in time series</td><td>ACF spike at lag-7 (freq 1/7) = weekly cycle!</td></tr>
+                  <tr><td><strong>Symmetric Log Ratio</strong></td><td><code>log(new / old)</code> treats doubling &amp; halving symmetrically</td><td><code>log(2) = +0.693</code> vs <code>log(1/2) = −0.693</code></td></tr>
+                  <tr><td><strong>r² (R-Squared)</strong></td><td>Square of Pearson <code>r</code> = % variance explained</td><td><code>r = 0.80 ⇒ r² = 0.64 (64%)</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">2. Top 8 Professor Slide Typos Shield (Don’t Memorize Errors!)</h3>
+            <div class="table-wrap">
+              <table class="gtable">
+                <thead><tr><th>Lecture / Slide</th><th>What Slide Wrongly Prints</th><th>True Answer / Safe Exam Note</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Lec 1 · p.24</strong><br><small>(Stats intro p.8)</small></td><td class="wrong-txt">Arrows swap Skewed↔Mean+SD &amp; Symmetrical↔Median+IQR</td><td class="right-txt">Skewed→Median+IQR · Symmetrical→Mean+SD · Nominal→Mode</td></tr>
+                  <tr><td><strong>Lec 2 · p.19, 26, 32</strong></td><td class="wrong-txt">“Doesn’t bias stats” · 0.7039 · “Data Vision”</td><td class="right-txt">Shrinks variance · 0.7093 · Data Fusion</td></tr>
+                  <tr><td><strong>Lec 3 · p.16, 21, 25</strong></td><td class="wrong-txt">Green 0,0 &amp; 1,1 · mod “integer div” · flipped WoE bullet</td><td class="right-txt">mod = remainder (%) · P(1)&gt;P(0) ⇒ WoE&gt;0!</td></tr>
+                  <tr><td><strong>Lec 4 · p.7, 10, 34, 40</strong></td><td class="wrong-txt">“Basic” · all Z in [−3,+3] · p.34 title · p.40 ln</td><td class="right-txt">Basis · ~99.7% if Normal · Distance vs Depth · state log₁₀</td></tr>
+                  <tr><td><strong>Lec 5 · p.8, 13, 17</strong></td><td class="wrong-txt">Filter under modeling · “supervised” VarThresh/PCA · NNs “intrinsic”</td><td class="right-txt">Filter is model-free; VarThresh &amp; PCA are unsupervised!</td></tr>
+                  <tr><td><strong>Lec 6 · p.13, 16/18</strong></td><td class="wrong-txt">T-test “Cont vs Cont” · r=0.2/0.5/0.8 &amp; overlap inverted</td><td class="right-txt">T-test = cont across 2 groups · Pearson = Cont vs Cont</td></tr>
+                  <tr><td><strong>Lec 7&amp;8 · p.10, 33, 37</strong></td><td class="wrong-txt">Sigmoid “logit” · ROC “rec/prec” · omits | | on Error</td><td class="right-txt">1/(1+e⁻ˣ)=Sigmoid · ROC=TPR vs FPR · AbsErr=|f−o|</td></tr>
+                  <tr><td><strong>HUN_Review Q13</strong></td><td class="wrong-txt">Swaps Schema Alignment &amp; Entity Resolution</td><td class="right-txt">Schema = col names · Entity Res = deduplicating entities!</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">3. Morning-of-Exam Essay Strategy (20 Marks = 40% of Final!)</h3>
+            <div class="callout note">
+              <div class="callout-title">How to Lock Full Marks</div>
+              <ul class="clean-list">
+                <li><strong>Essay Q1 (10 marks — Rules/Problem):</strong> Expect <strong>TF-IDF, Binning, or Evaluating Classifiers</strong>. Write the formula first, verify <code>N = TP+TN+FP+FN</code>, sort before Binning, drop stopwords &amp; state <code>log₁₀</code>, leave exact fractions if no calculator!</li>
+                <li><strong>Essay Q2 (10 marks — Compare 2):</strong> Memorize comparison rows for: <strong>Filter vs Wrapper (L5)</strong> · <strong>PCA vs ICA vs AutoEncoder (L4)</strong> · <strong>General vs Ad Hoc (L7&amp;8)</strong> · <strong>T-test vs K-S vs Chi-Square vs Pearson (L6)</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 9: FORMULA VAULT ==================== -->
+      <article class="chapter" id="p9" data-ch="p9" data-label="⚡ Formulas" data-keywords="page 9 formula vault master sheet rules metrics all lectures min-max z-score iqr tukey one-hot binary cyclic woe box-cox logit autoencoder lda tf-idf lasso cfs welch ks bonferroni cohen d r2 bayes accuracy precision recall fpr f1 mse rmse k-fold loocv sigmoid kl divergence independence log ratio 6 final checks">
+        <div class="ch-head vault-head">
+          <div>
+            <div class="ch-kicker">Page 9 of 9 · One-Page Formula Vault</div>
+            <h2 class="ch-title">ALL Syllabus Rules &amp; Formulas — Master Sheet</h2>
+            <p class="ch-sub">Tap copy on any formula — review 5 minutes before walking into the exam hall!</p>
+          </div>
+          <button type="button" class="done-btn" data-mark="p9" aria-pressed="false">Mark read</button>
+        </div>
+        <div class="ch-body">
+          <div class="vault-filter" id="vault-filter" role="tablist" aria-label="Filter formulas by lecture"></div>
+          <div class="vault-list" id="vault-list"></div>
+
+          <div class="sec">
+            <h3 class="sec-title">Quick Live Sanity-Check Calculator (Optional)</h3>
+            <div class="calc-grid">
+              <div class="calc-card">
+                <h4>Min-Max &amp; Z-Score</h4>
+                <div class="calc-inputs">
+                  <div class="calc-field"><label for="c-x">x</label><input id="c-x" type="number" value="73000" step="any"></div>
+                  <div class="calc-field"><label for="c-min">min</label><input id="c-min" type="number" value="12000" step="any"></div>
+                  <div class="calc-field"><label for="c-max">max</label><input id="c-max" type="number" value="98000" step="any"></div>
+                </div>
+                <div class="calc-out tabular" id="out-mm">Min-Max = 0.7093</div>
+              </div>
+              <div class="calc-card">
+                <h4>Confusion Matrix Metrics</h4>
+                <div class="calc-inputs four">
+                  <div class="calc-field"><label for="c-tp">TP</label><input id="c-tp" type="number" value="12" min="0"></div>
+                  <div class="calc-field"><label for="c-fn">FN</label><input id="c-fn" type="number" value="3" min="0"></div>
+                  <div class="calc-field"><label for="c-fp">FP</label><input id="c-fp" type="number" value="8" min="0"></div>
+                  <div class="calc-field"><label for="c-tn">TN</label><input id="c-tn" type="number" value="77" min="0"></div>
+                </div>
+                <div class="calc-out tabular" id="out-cm">Acc 89% · Prec 60% · Rec 80% · F1 68.6%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <h3 class="sec-title">6 Final Checks Before Handing In Your Exam Paper</h3>
+            <div class="checklist" id="checklist"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <button type="button" class="fab-top" id="fab-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "com104_guide_v1";
+      const THEME_KEY = "com104_theme_v1";
+
+      const CHAPTERS = [
+        { id: "p1", short: "L1 · Stats" },
+        { id: "p2", short: "L2 · Wrangling" },
+        { id: "p3", short: "L3 · Encoding" },
+        { id: "p4", short: "L4 · TF-IDF & DR" },
+        { id: "p5", short: "L5 · Selection" },
+        { id: "p6", short: "L6 · Sig & Effect" },
+        { id: "p7", short: "L7&8 · Eval" },
+        { id: "p8", short: "★ Gap & Typos", special: true },
+        { id: "p9", short: "⚡ Formulas", special: true }
+      ];
+
+      const FORMULAS = [
+        { g: "L1", grp: "Lecture 1 + Stats Intro", name: "Mean / Variance / SD", f: "x̄ = Σx / n  |  s² = Σ(x−x̄)² / (n−1)  |  s = √s²", n: "Sensitive to outliers! Use on symmetric data." },
+        { g: "L1", grp: "Lecture 1 + Stats Intro", name: "Empirical Rule (Normal)", f: "μ±1σ: 68%  |  μ±2σ: 95%  |  μ±3σ: 99.7%", n: "Bell-shaped / Normal distribution only." },
+        { g: "L1", grp: "Lecture 1 + Stats Intro", name: "Skewness Ordering", f: "Right: Mean > Med > Mode  |  Left: Mean < Med < Mode", n: "Skewed → report Median + IQR!" },
+        { g: "L1", grp: "Lecture 1 + Stats Intro", name: "IQR & Tukey Fences", f: "IQR = Q3 − Q1  |  [Q1 − 1.5·IQR , Q3 + 1.5·IQR]", n: "Slide 23 uses median-excluded halves." },
+
+        { g: "L2", grp: "Lecture 2 · Scaling & Binning", name: "Min-Max Normalization", f: "x' = (x − min) / (max − min)", n: "Output in [0, 1]; badly squashed by outliers." },
+        { g: "L2", grp: "Lecture 2 · Scaling & Binning", name: "Z-Score Standardization", f: "z = (x − μ) / σ", n: "Mean 0, SD 1; handles outliers better." },
+        { g: "L2", grp: "Lecture 2 · Scaling & Binning", name: "Equal-Depth Binning", f: "items per bin = n / k  (after sorting!)", n: "Same count per bin; Mean / Median / Boundaries." },
+        { g: "L2", grp: "Lecture 2 · Scaling & Binning", name: "Equal-Width Binning", f: "width w = (max − min) / k  (after sorting!)", n: "Same range width; uneven counts w/ skew." },
+        { g: "L2", grp: "Lecture 2 · Scaling & Binning", name: "Boundary Smoothing", f: "Keep min & max; interior → closer edge", n: "Exact tie → lower edge (state convention!)." },
+
+        { g: "L3", grp: "Lecture 3 · Encoding", name: "One-Hot Columns", f: "k cols  (use k − 1 in Linear Regression!)", n: "Drop 1 col to avoid Dummy Variable Trap." },
+        { g: "L3", grp: "Lecture 3 · Encoding", name: "Binary Encoding Cols", f: "cols = ceil(log₂(k))", n: "8 → 3 bits, 16 → 4 bits." },
+        { g: "L3", grp: "Lecture 3 · Encoding", name: "Cyclic Encoding", f: "sin(2πx / T) , cos(2πx / T)", n: "T = 24 (hrs) or 12 (months)." },
+        { g: "L3", grp: "Lecture 3 · Encoding", name: "Weight of Evidence (WoE)", f: "WoE = ln( P(1) / P(0) )", n: "P(1) > P(0) ⇒ WoE > 0 (ignore p.25 typo!)." },
+
+        { g: "L4", grp: "Lecture 4 · Transforms, Projections & TF-IDF", name: "Box-Cox (x > 0!)", f: "λ=0→ln(x) | 0.5→√x | 1→x | −1→1/x | 2→x²", n: "λ ∈ [−5, +5]; input x must be strictly > 0." },
+        { g: "L4", grp: "Lecture 4 · Transforms, Projections & TF-IDF", name: "Logit Transform", f: "logit(p) = ln( p / (1 − p) )", n: "Maps (0, 1) → (−∞, +∞)." },
+        { g: "L4", grp: "Lecture 4 · Transforms, Projections & TF-IDF", name: "AutoEncoder Loss", f: "min ‖ X − X̂ ‖²", n: "Non-linear unsupervised neural net." },
+        { g: "L4", grp: "Lecture 4 · Transforms, Projections & TF-IDF", name: "LDA Output Dimensions", f: "dims = K − 1  (K = # classes)", n: "Supervised; 1D only when K = 2!" },
+        { g: "L4", grp: "Lecture 4 · Transforms, Projections & TF-IDF", name: "TF (Term Frequency)", f: "TF(t, d) = count(t in d) / total_terms(d)", n: "Drop stopwords first! Counts repeats in d." },
+        { g: "L4", grp: "Lecture 4 · Transforms, Projections & TF-IDF", name: "IDF & TF-IDF", f: "IDF = log₁₀( N / df(t) )  |  TF-IDF = TF × IDF", n: "df = # docs (NOT total count!); df=N ⇒ 0." },
+
+        { g: "L5", grp: "Lecture 5 · Feature Selection", name: "Lasso (L1) Objective", f: "min Σ(y − ŷ)² + λ · Σ|βⱼ|  (λ ≥ 0)", n: "λ=0 → OLS; huge λ → more βⱼ = 0." },
+        { g: "L5", grp: "Lecture 5 · Feature Selection", name: "CFS Intuition", f: "Max corr(feature, Y) & Min corr(fᵢ, fⱼ)", n: "High relevance + low redundancy." },
+
+        { g: "L6", grp: "Lecture 6 · Significance & Effect Size", name: "Welch’s T-Statistic", f: "t = (x̄₁ − x̄₂) / √( s₁²/n₁ + s₂²/n₂ )", n: "Signal ÷ Noise; s² = sample variance." },
+        { g: "L6", grp: "Lecture 6 · Significance & Effect Size", name: "K-S Statistic & Cutoff", f: "D = sup |F₁(x)−F₂(x)|  |  D > c(α)√((n+n')/nn')", n: "Max vertical CDF gap; shapes / Normality." },
+        { g: "L6", grp: "Lecture 6 · Significance & Effect Size", name: "Bonferroni Correction", f: "new cutoff = α / n  |  fake illusions ≈ n · α", n: "1,000 × 0.05 = 50 illusions!" },
+        { g: "L6", grp: "Lecture 6 · Significance & Effect Size", name: "Cohen’s d Effect Size", f: "d = |μ − μ'| / σ", n: "Small > 0.2 · Med > 0.5 · Large > 0.8." },
+        { g: "L6", grp: "Lecture 6 · Significance & Effect Size", name: "Pearson r²", f: "r² = (correlation r)²", n: "% of variance explained (0%–100%)." },
+
+        { g: "L78", grp: "Lectures 7 & 8 · Probability, Eval & CV", name: "Bayes — Form 1", f: "P(A | B) = P(A ∩ B) / P(B)", n: "DO NOT multiply by P(A) if P(A∩B) given!" },
+        { g: "L78", grp: "Lectures 7 & 8 · Probability, Eval & CV", name: "Bayes — Form 2", f: "P(A | B) = [ P(B | A) · P(A) ] / P(B)", n: "Flip hack: P(RIGHT|LEFT)·P(LEFT)/P(RIGHT)." },
+        { g: "L78", grp: "Lectures 7 & 8 · Probability, Eval & CV", name: "Accuracy & Dummy Base", f: "Acc = (TP + TN) / N  |  Dummy = majority / N", n: "Always verify N = TP + TN + FP + FN!" },
+        { g: "L78", grp: "Lectures 7 & 8 · Probability, Eval & CV", name: "Precision & Recall", f: "Prec = TP/(TP+FP)  |  Rec(TPR) = TP/(TP+FN)", n: "Cancer / Fraud (FN costly) → max Recall." },
+        { g: "L78", grp: "Lectures 7 & 8 · Probability, Eval & CV", name: "FPR & F1-Score", f: "FPR = FP/(FP+TN)  |  F1 = 2·P·R / (P + R)", n: "ROC = TPR vs FPR; if P=R ⇒ F1=P!" },
+        { g: "L78", grp: "Lectures 7 & 8 · Probability, Eval & CV", name: "Absolute & Relative Err", f: "Abs = |f − o|  |  Rel = |f − o| / o", n: "Slide 37 drops | | bars." },
+        { g: "L78", grp: "Lectures 7 & 8 · Probability, Eval & CV", name: "MSE & RMSE", f: "MSE = Σ(ŷ − y)² / n  |  RMSE = √MSE", n: "RMSE restores original target units." },
+        { g: "L78", grp: "Lectures 7 & 8 · Probability, Eval & CV", name: "k-Fold CV (Row Counts!)", f: "Train: ((k−1)/k)·n  |  Val: (1/k)·n  |  k runs", n: "Always × n when asked for # rows!" },
+        { g: "L78", grp: "Lectures 7 & 8 · Probability, Eval & CV", name: "LOOCV", f: "k = n → Train: n − 1  |  Val: 1  |  n runs", n: "Special case of k-Fold with k = n!" },
+        { g: "L78", grp: "Lectures 7 & 8 · Probability, Eval & CV", name: "Sigmoid Function", f: "σ(x) = 1 / (1 + e⁻ˣ)", n: "Outputs (0, 1) prob (Slide 10: 'logit')." },
+        { g: "L78", grp: "Lectures 7 & 8 · Probability, Eval & CV", name: "KL Divergence", f: "KL(P ‖ Q) = Σ P(x) · ln( P(x) / Q(x) )", n: "≥ 0; 0 if identical; NOT symmetric!" },
+
+        { g: "GAP", grp: "Hidden Fall 2024 Gap · Quick Rules", name: "Independence & Log Ratio", f: "P(A ∩ B) = P(A) · P(B)  |  log(new / old)", n: "Symmetric ratio: log(2) = −log(1/2)." }
+      ];
+
+      const FINAL_CHECKS = [
+        "<strong>① Bayes Form 1 vs 2</strong> — do NOT double-multiply when P(A∩B) is given!",
+        "<strong>② k-Fold × n</strong> — always multiply fraction by n when asked for row counts.",
+        "<strong>③ LOOCV sets k = n</strong> — Train = n−1, Val = 1, n total runs.",
+        "<strong>④ TF-IDF df</strong> — count # of documents, NOT total word occurrences!",
+        "<strong>⑤ Binning</strong> — ALWAYS sort smallest → largest before splitting!",
+        "<strong>⑥ Classifier Eval</strong> — verify sum = N &amp; compare against Dummy Baseline!"
+      ];
+
+      const VAULT_TABS = [
+        { id: "ALL", label: "All" },
+        { id: "L1", label: "L1" },
+        { id: "L2", label: "L2" },
+        { id: "L3", label: "L3" },
+        { id: "L4", label: "L4" },
+        { id: "L5", label: "L5" },
+        { id: "L6", label: "L6" },
+        { id: "L78", label: "L7&8" },
+        { id: "GAP", label: "Gap" }
+      ];
+
+      const ICONS = {
+        sun: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`,
+        moon: `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`
+      };
+
+      function getSharedTheme() {
+        try { const s = localStorage.getItem(THEME_KEY); if (s === "dark" || s === "light") return s; } catch {}
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function saveSharedTheme(t) { try { localStorage.setItem(THEME_KEY, t); } catch {} }
+
+      function loadState() {
+        const fb = { read: {}, checks: {}, theme: getSharedTheme() };
+        try {
+          const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (!p || typeof p !== "object") return fb;
+          return {
+            read: p.read && typeof p.read === "object" ? p.read : {},
+            checks: p.checks && typeof p.checks === "object" ? p.checks : {},
+            theme: getSharedTheme()
+          };
+        } catch { return fb; }
+      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+
+      let state = loadState(), activeCh = "ALL", vaultGrp = "ALL", searchQ = "", toastTimer = null;
+
+      const els = {
+        themeMeta: document.getElementById("theme-color-meta"),
+        themeBtn: document.getElementById("theme-btn"),
+        themeIcon: document.getElementById("theme-icon"),
+        resetBtn: document.getElementById("reset-btn"),
+        progRead: document.getElementById("prog-read"),
+        readPill: document.getElementById("read-pill"),
+        searchInput: document.getElementById("search-input"),
+        searchClear: document.getElementById("search-clear"),
+        chapterStrip: document.getElementById("chapter-strip"),
+        searchMeta: document.getElementById("search-meta"),
+        searchCount: document.getElementById("search-count"),
+        clearFilterBtn: document.getElementById("clear-filter-btn"),
+        emptyState: document.getElementById("empty-state"),
+        emptyResetBtn: document.getElementById("empty-reset-btn"),
+        vaultFilter: document.getElementById("vault-filter"),
+        vaultList: document.getElementById("vault-list"),
+        checklist: document.getElementById("checklist"),
+        fabTop: document.getElementById("fab-top"),
+        toast: document.getElementById("toast")
+      };
+
+      const chEls = Array.from(document.querySelectorAll(".chapter"));
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        const dark = state.theme === "dark";
+        els.themeIcon.innerHTML = dark ? ICONS.sun : ICONS.moon;
+        els.themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        els.themeMeta.setAttribute("content", dark ? "#0E0F12" : "#F5F5F7");
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg; els.toast.classList.add("show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => els.toast.classList.remove("show"), 1900);
+      }
+
+      async function copyText(text) {
+        try { await navigator.clipboard.writeText(text); showToast("Formula copied"); }
+        catch {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); showToast("Formula copied"); }
+          catch { showToast("Could not copy"); }
+          document.body.removeChild(ta);
+        }
+      }
+
+      function renderProgressAndStrip() {
+        const doneCount = CHAPTERS.filter(c => !!state.read[c.id]).length;
+        els.progRead.style.width = `${(doneCount / CHAPTERS.length) * 100}%`;
+        els.readPill.textContent = `${doneCount} / ${CHAPTERS.length} read`;
+
+        els.chapterStrip.innerHTML = [
+          `<button type="button" role="tab" aria-selected="${activeCh === "ALL"}" class="ch-chip${activeCh === "ALL" ? " active" : ""}" data-ch="ALL">All (9)</button>`,
+          ...CHAPTERS.map(c => {
+            const done = !!state.read[c.id];
+            const cls = ["ch-chip"];
+            if (activeCh === c.id) cls.push("active");
+            if (done) cls.push("is-done");
+            if (c.special) cls.push("special");
+            return `<button type="button" role="tab" aria-selected="${activeCh === c.id}" class="${cls.join(" ")}" data-ch="${c.id}">${done ? `<span class="ch-dot">✓</span>` : ""}${c.short}</button>`;
+          })
+        ].join("");
+
+        chEls.forEach(el => {
+          const id = el.dataset.ch, done = !!state.read[id];
+          el.classList.toggle("is-read", done);
+          const btn = el.querySelector("[data-mark]");
+          if (btn) {
+            btn.classList.toggle("checked", done);
+            btn.setAttribute("aria-pressed", String(done));
+            btn.textContent = done ? "✓ Read" : "Mark read";
+          }
+        });
+      }
+
+      function applyFilter() {
+        const q = searchQ.trim().toLowerCase();
+        els.searchClear.hidden = !q;
+        let visible = 0;
+
+        chEls.forEach(el => {
+          const chMatch = activeCh === "ALL" || el.dataset.ch === activeCh;
+          const text = (el.dataset.keywords + " " + el.innerText).toLowerCase();
+          const qMatch = !q || text.includes(q);
+          const show = chMatch && qMatch;
+          el.hidden = !show;
+          if (show) visible++;
+        });
+
+        const filtering = !!q || activeCh !== "ALL";
+        els.searchMeta.hidden = !filtering || visible === 0;
+        if (filtering) {
+          els.searchCount.textContent = q
+            ? `Showing ${visible} chapter${visible === 1 ? "" : "s"} matching "${searchQ.trim()}"`
+            : `Focused on ${CHAPTERS.find(c => c.id === activeCh)?.short || activeCh}`;
+        }
+        els.emptyState.hidden = visible > 0;
+      }
+
+      function renderVault() {
+        els.vaultFilter.innerHTML = VAULT_TABS.map(t =>
+          `<button type="button" role="tab" aria-selected="${vaultGrp === t.id}" class="vf-btn${vaultGrp === t.id ? " active" : ""}" data-vf="${t.id}">${t.label}</button>`
+        ).join("");
+
+        const groups = {};
+        FORMULAS.forEach((item, idx) => {
+          if (vaultGrp !== "ALL" && item.g !== vaultGrp) return;
+          if (!groups[item.grp]) groups[item.grp] = [];
+          groups[item.grp].push({ item, idx });
+        });
+
+        els.vaultList.innerHTML = Object.entries(groups).map(([grp, list]) => `
+          <div class="vault-group-lbl">${grp}</div>
+          ${list.map(({ item, idx }) => `
+            <div class="vault-item">
+              <div>
+                <div class="vi-name">${item.name}</div>
+                <div class="vi-formula">${item.f}</div>
+              </div>
+              <button type="button" class="copy-mini" data-copy-f="${idx}" aria-label="Copy ${item.name} formula">Copy</button>
+              <div class="vi-note">${item.n}</div>
+            </div>
+          `).join("")}
+        `).join("");
+      }
+
+      function renderChecklist() {
+        els.checklist.innerHTML = FINAL_CHECKS.map((txt, i) => {
+          const ok = !!state.checks[i];
+          return `<button type="button" class="check-row${ok ? " checked" : ""}" data-chk="${i}" aria-pressed="${ok}">
+            <span class="check-box">${ok ? "✓" : ""}</span>
+            <span>${txt}</span>
+          </button>`;
+        }).join("");
+      }
+
+      function updateCalculators() {
+        const x = Number(document.getElementById("c-x").value);
+        const mn = Number(document.getElementById("c-min").value);
+        const mx = Number(document.getElementById("c-max").value);
+        const mmOut = document.getElementById("out-mm");
+        if (mx === mn || !Number.isFinite(x + mn + mx)) mmOut.textContent = "Enter max ≠ min";
+        else mmOut.textContent = `Min-Max = ${((x - mn) / (mx - mn)).toFixed(4)} (${x - mn}/${mx - mn})`;
+
+        const tp = Math.max(0, Number(document.getElementById("c-tp").value) || 0);
+        const fn = Math.max(0, Number(document.getElementById("c-fn").value) || 0);
+        const fp = Math.max(0, Number(document.getElementById("c-fp").value) || 0);
+        const tn = Math.max(0, Number(document.getElementById("c-tn").value) || 0);
+        const n = tp + fn + fp + tn;
+        const cmOut = document.getElementById("out-cm");
+        if (!n) { cmOut.textContent = "N = 0"; return; }
+        const acc = (tp + tn) / n;
+        const p = tp + fp ? tp / (tp + fp) : 0;
+        const r = tp + fn ? tp / (tp + fn) : 0;
+        const f1 = p + r ? (2 * p * r) / (p + r) : 0;
+        cmOut.textContent = `N=${n} · Acc ${(acc*100).toFixed(1)}% · P ${(p*100).toFixed(1)}% · R ${(r*100).toFixed(1)}% · F1 ${(f1*100).toFixed(1)}%`;
+      }
+
+      function jumpToChapter(id) {
+        activeCh = "ALL";
+        searchQ = "";
+        els.searchInput.value = "";
+        renderProgressAndStrip();
+        applyFilter();
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      // Events
+      els.themeBtn.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        saveSharedTheme(state.theme); saveState(); applyTheme();
+      });
+
+      els.resetBtn.addEventListener("click", () => {
+        state.read = {}; state.checks = {}; saveState();
+        renderProgressAndStrip(); renderChecklist();
+        showToast("Guide progress cleared");
+      });
+
+      els.searchInput.addEventListener("input", () => {
+        searchQ = els.searchInput.value;
+        applyFilter();
+      });
+
+      function clearSearchAll() {
+        searchQ = ""; activeCh = "ALL"; els.searchInput.value = "";
+        renderProgressAndStrip(); applyFilter();
+      }
+      els.searchClear.addEventListener("click", () => { searchQ = ""; els.searchInput.value = ""; applyFilter(); els.searchInput.focus(); });
+      els.clearFilterBtn.addEventListener("click", clearSearchAll);
+      els.emptyResetBtn.addEventListener("click", clearSearchAll);
+
+      els.chapterStrip.addEventListener("click", e => {
+        const b = e.target.closest("[data-ch]");
+        if (!b) return;
+        activeCh = b.dataset.ch;
+        renderProgressAndStrip();
+        applyFilter();
+        if (activeCh !== "ALL") {
+          const el = document.getElementById(activeCh);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      document.querySelectorAll("[data-jump-ch]").forEach(btn => {
+        btn.addEventListener("click", () => jumpToChapter(btn.dataset.jumpCh));
+      });
+
+      document.getElementById("chapters").addEventListener("click", e => {
+        const mark = e.target.closest("[data-mark]");
+        if (mark) {
+          const id = mark.dataset.mark;
+          state.read[id] = !state.read[id];
+          saveState(); renderProgressAndStrip();
+          return;
+        }
+        const cp = e.target.closest("[data-copy-f]");
+        if (cp) {
+          const item = FORMULAS[Number(cp.dataset.copyF)];
+          if (item) copyText(`${item.name}: ${item.f}`);
+          return;
+        }
+        const chk = e.target.closest("[data-chk]");
+        if (chk) {
+          const i = chk.dataset.chk;
+          state.checks[i] = !state.checks[i];
+          saveState(); renderChecklist();
+        }
+      });
+
+      els.vaultFilter.addEventListener("click", e => {
+        const b = e.target.closest("[data-vf]");
+        if (!b) return;
+        vaultGrp = b.dataset.vf;
+        renderVault();
+      });
+
+      ["c-x","c-min","c-max","c-tp","c-fn","c-fp","c-tn"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updateCalculators);
+      });
+
+      els.fabTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      window.addEventListener("scroll", () => {
+        els.fabTop.classList.toggle("show", window.scrollY > 420);
+      }, { passive: true });
+
+      applyTheme();
+      renderProgressAndStrip();
+      renderVault();
+      renderChecklist();
+      updateCalculators();
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>
