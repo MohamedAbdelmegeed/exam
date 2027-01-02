@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F5F7" id="theme-color-meta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>COM104 Data Analysis — Full Mock Final Exam (50 Marks)</title>
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #EFEFF4;
+      --bg-glass: rgba(245, 245, 247, 0.80);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --text: #1D1D1F;
+      --text-secondary: #515154;
+      --text-muted: #6E6E73;
+
+      --accent: #0071E3;
+      --accent-hover: #0066CC;
+      --accent-soft: rgba(0, 113, 227, 0.10);
+
+      --teal: #0F766E;
+      --teal-soft: rgba(13, 148, 136, 0.10);
+      --teal-border: rgba(13, 148, 136, 0.28);
+
+      --essay-bg: rgba(99, 102, 241, 0.10);
+      --essay-border: rgba(99, 102, 241, 0.28);
+      --essay-text: #4338CA;
+
+      --success: #15803D;
+      --success-solid: #16A34A;
+      --success-soft: rgba(22, 163, 74, 0.11);
+      --success-border: rgba(22, 163, 74, 0.42);
+
+      --danger: #B91C1C;
+      --danger-solid: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --danger-border: rgba(220, 38, 38, 0.40);
+
+      --warn: #B45309;
+      --warn-solid: #D97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --warn-border: rgba(217, 119, 6, 0.38);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+
+      --radius-card: 24px;
+      --radius-inner: 14px;
+      --radius-pill: 999px;
+      --header-h: 64px;
+      --bottom-bar-h: 68px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0E0F12;
+      --bg-elevated: #16181D;
+      --bg-subtle: #1F2229;
+      --bg-glass: rgba(14, 15, 18, 0.80);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F5F5F7;
+      --text-secondary: #D1D1D6;
+      --text-muted: #98989F;
+
+      --accent: #2997FF;
+      --accent-hover: #40A3FF;
+      --accent-soft: rgba(41, 151, 255, 0.14);
+
+      --teal: #5EEAD4;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --teal-border: rgba(94, 234, 212, 0.30);
+
+      --essay-bg: rgba(129, 140, 248, 0.16);
+      --essay-border: rgba(165, 180, 252, 0.30);
+      --essay-text: #C7D2FE;
+
+      --success: #4ADE80;
+      --success-solid: #22C55E;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --success-border: rgba(74, 222, 128, 0.42);
+
+      --danger: #F87171;
+      --danger-solid: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.42);
+
+      --warn: #FBBF24;
+      --warn-solid: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.38);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; color: var(--text); background-color: var(--bg); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; min-height: 100dvh; background-color: var(--bg); color: var(--text); overflow-x: clip; transition: background-color 200ms ease, color 200ms ease; }
+    button, a { font-family: inherit; font-size: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .topbar { position: sticky; top: 0; z-index: 40; background: var(--bg-glass); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 920px; margin: 0 auto; height: var(--header-h); padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; background: none; border: 0; padding: 4px 0; text-align: left; }
+    .brand-icon { width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; background: var(--teal-soft); color: var(--teal); display: grid; place-items: center; }
+    .brand-text { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-title { font-size: 14px; font-weight: 650; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-btn { min-width: 40px; min-height: 40px; padding: 0 10px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 550; }
+    .icon-btn:hover { background: var(--bg-subtle); color: var(--text); }
+    .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+    .icon-btn .btn-label { display: none; }
+    .progress-rail { position: relative; height: 3px; width: 100%; background: var(--border); overflow: hidden; display: flex; }
+    .progress-seg { height: 100%; transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .progress-seg.correct { background: var(--success-solid); }
+    .progress-seg.wrong { background: var(--danger-solid); }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 16px 16px calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 28px); }
+
+    .exam-switcher { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-bottom: 16px; border-radius: 14px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .exam-tab { min-height: 42px; padding: 5px 6px; border-radius: 10px; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; font-weight: 600; line-height: 1.15; color: var(--text-muted); text-align: center; transition: background-color 160ms ease, color 160ms ease; }
+    .exam-tab .tab-count { font-size: 10.5px; opacity: 0.78; font-weight: 550; }
+    .exam-tab:hover { color: var(--text); }
+    .exam-tab.active { background: var(--bg-elevated); color: var(--text); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+
+    .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .stats-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .score-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stat-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--bg-elevated); border: 1px solid var(--border); font-size: 12.5px; font-weight: 550; color: var(--text-secondary); box-shadow: var(--shadow-sm); }
+    .stat-pill .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .stat-pill.correct { color: var(--success); }
+    .stat-pill.correct .dot { background: var(--success-solid); }
+    .stat-pill.wrong { color: var(--danger); }
+    .stat-pill.wrong .dot { background: var(--danger-solid); }
+
+    .row-links { display: flex; align-items: center; gap: 4px; }
+    .results-link { border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 600; padding: 6px 9px; border-radius: 10px; display: inline-flex; align-items: center; gap: 4px; }
+    .results-link:hover { background: var(--accent-soft); }
+    .results-link.rubric-link { color: var(--essay-text); background: var(--essay-bg); border: 1px solid var(--essay-border); }
+
+    .filter-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .filter-strip::-webkit-scrollbar { display: none; }
+    .chip { flex-shrink: 0; min-height: 36px; padding: 0 13px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-secondary); font-size: 13px; font-weight: 550; display: inline-flex; align-items: center; gap: 6px; }
+    .chip.active { background: var(--text); color: var(--bg-elevated); border-color: var(--text); }
+    .chip.active.essay-chip { background: #4338CA; border-color: #4338CA; color: #FFFFFF; }
+    html[data-theme="dark"] .chip.active.essay-chip { background: #6366F1; border-color: #6366F1; }
+    .chip-count { font-size: 11.5px; font-weight: 600; opacity: 0.72; }
+
+    .card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 20px; touch-action: pan-y; }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInLeft  { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeUp       { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .anim-next { animation: slideInRight 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-prev { animation: slideInLeft 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-fade { animation: fadeUp 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .q-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .q-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 36px; }
+    .q-num { font-size: 14px; font-weight: 700; color: var(--teal); background: var(--teal-soft); padding: 4px 11px; border-radius: var(--radius-pill); }
+    .q-pos { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: var(--radius-pill); }
+    .badge-part { background: var(--bg-subtle); color: var(--text-secondary); }
+    .badge-essay { background: var(--essay-bg); color: var(--essay-text); border: 1px solid var(--essay-border); }
+    .badge-marks { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+
+    .flag-btn { flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-muted); display: grid; place-items: center; }
+    .flag-btn[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+
+    .context-box { margin-bottom: 18px; padding: 13px 15px; border-radius: var(--radius-inner); background: var(--bg-subtle); border: 1px solid var(--border); font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+    .context-box strong { color: var(--text); }
+    .context-box code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; background: var(--bg-elevated); padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border); }
+    .cm-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; text-align: center; background: var(--bg-elevated); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .cm-table th, .cm-table td { padding: 8px; border: 1px solid var(--border); }
+    .cm-table th { background: var(--bg-subtle); font-weight: 700; color: var(--text-secondary); }
+    .cm-tp { background: var(--success-soft); color: var(--success); font-weight: 700; }
+    .cm-fn, .cm-fp { background: var(--danger-soft); color: var(--danger); font-weight: 600; }
+
+    .q-text { margin: 0 0 20px; font-size: clamp(1.04rem, 2.4vw, 1.22rem); font-weight: 600; line-height: 1.48; letter-spacing: -0.015em; color: var(--text); }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn { width: 100%; min-height: 54px; padding: 13px 15px; border-radius: var(--radius-inner); border: 1.5px solid var(--border); background: var(--bg-elevated); color: var(--text); display: flex; align-items: center; gap: 12px; text-align: left; transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease; }
+    .opt-btn:not(:disabled):hover { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn:not(:disabled):active { transform: scale(0.988); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter { flex-shrink: 0; width: 32px; height: 32px; border-radius: 9px; background: var(--bg-subtle); color: var(--text-secondary); display: grid; place-items: center; font-size: 13px; font-weight: 700; border: 1px solid var(--border); }
+    .opt-content { flex: 1; min-width: 0; }
+    .opt-text { font-size: 14.5px; font-weight: 500; line-height: 1.44; word-break: break-word; }
+    .opt-status-icon { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
+
+    .opt-btn.is-correct { border-color: var(--success-border); background: var(--success-soft); }
+    .opt-btn.is-correct .opt-letter { background: var(--success-solid); border-color: var(--success-solid); color: #FFFFFF; }
+    .opt-btn.is-correct .opt-status-icon { color: var(--success); }
+    .opt-btn.is-wrong { border-color: var(--danger-border); background: var(--danger-soft); }
+    .opt-btn.is-wrong .opt-letter { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
+    .opt-btn.is-wrong .opt-status-icon { color: var(--danger); }
+    .opt-btn.is-dimmed { opacity: 0.56; }
+
+    .feedback { margin-top: 18px; padding: 15px 16px; border-radius: var(--radius-inner); border: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-start; animation: fadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .feedback.correct { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback.wrong { background: var(--danger-soft); border-color: var(--danger-border); }
+    .feedback-icon { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; }
+    .feedback.correct .feedback-icon { background: var(--success-solid); color: #FFFFFF; }
+    .feedback.wrong .feedback-icon { background: var(--danger-solid); color: #FFFFFF; }
+    .feedback-body { flex: 1; min-width: 0; }
+    .feedback-title { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
+    .feedback.correct .feedback-title { color: var(--success); }
+    .feedback.wrong .feedback-title { color: var(--danger); }
+    .feedback-reason { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
+    .change-answer-btn { margin-top: 8px; background: none; border: 0; padding: 0; font-size: 12px; font-weight: 600; color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
+
+    .card-nav { display: none; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .btn { min-height: 44px; padding: 0 18px; border-radius: 13px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn-danger { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--text-secondary); }
+
+    .kbd-hint { display: none; margin-top: 14px; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-muted); }
+    .kbd-hint kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; padding: 2px 6px; border-radius: 5px; background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-secondary); margin-right: 3px; }
+
+    .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: var(--bg-glass); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-top: 1px solid var(--border); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+    .bottom-bar-inner { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+    .bb-btn { min-height: 46px; min-width: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow-sm); }
+    .bb-btn:disabled { opacity: 0.35; }
+    .bb-btn.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .bb-grid-btn { min-height: 46px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: var(--shadow-sm); }
+
+    .empty-card, .summary-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 32px 22px; text-align: center; margin-bottom: 16px; }
+    .empty-icon { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 16px; background: var(--bg-subtle); color: var(--text-muted); display: grid; place-items: center; }
+    .empty-title { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+    .empty-desc { margin: 0 0 20px; font-size: 14px; color: var(--text-muted); }
+
+    .ring-wrap { position: relative; width: 152px; height: 152px; margin: 0 auto 16px; }
+    .ring-svg { width: 152px; height: 152px; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--bg-subtle); stroke-width: 11; }
+    .ring-fill { fill: none; stroke: var(--teal); stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-pct { font-size: 30px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; }
+    .ring-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+    .summary-title { margin: 0 0 4px; font-size: 22px; font-weight: 750; }
+    .summary-sub { margin: 0 0 22px; font-size: 14px; color: var(--text-muted); }
+    .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; text-align: left; }
+    .sum-stat { padding: 13px 14px; border-radius: var(--radius-inner); background: var(--bg-subtle); border: 1px solid var(--border); }
+    .sum-stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-bottom: 3px; }
+    .sum-stat-val { font-size: 20px; font-weight: 700; }
+    .sum-stat-val.correct { color: var(--success); }
+    .sum-stat-val.wrong { color: var(--danger); }
+    .scope-compare { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 22px; text-align: left; }
+    .scope-row { padding: 12px 14px; border-radius: var(--radius-inner); border: 1px solid var(--border); background: var(--bg-elevated); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .scope-row-title { font-size: 13.5px; font-weight: 600; }
+    .scope-row-sub { font-size: 12px; color: var(--text-muted); }
+    .scope-row-score { font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    .review-list-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; }
+    .review-list-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .review-list-header h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .review-item { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--border); padding: 13px 18px; display: flex; align-items: flex-start; gap: 12px; text-align: left; }
+    .review-item:last-child { border-bottom: 0; }
+    .review-item:hover { background: var(--bg-subtle); }
+    .rev-badge { flex-shrink: 0; width: 42px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--bg-subtle); color: var(--text-muted); }
+    .rev-badge.correct { background: var(--success-soft); color: var(--success); }
+    .rev-badge.wrong { background: var(--danger-soft); color: var(--danger); }
+    .rev-body { flex: 1; min-width: 0; }
+    .rev-q { font-size: 13.5px; font-weight: 550; color: var(--text); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rev-meta { margin-top: 3px; font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Sheets & Rubric */
+    .overlay { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.48); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 200ms ease; }
+    .overlay[hidden] { display: none; }
+    html[data-theme="dark"] .overlay { background: rgba(0, 0, 0, 0.66); }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .sheet { width: 100%; max-width: 680px; max-height: 88dvh; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 26px 26px 0 0; box-shadow: var(--shadow-modal); display: flex; flex-direction: column; transform: translateY(28px); transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1); padding-bottom: env(safe-area-inset-bottom); }
+    .overlay.open .sheet { transform: translateY(0); }
+    .sheet.dialog { max-width: 420px; }
+    .sheet-grabber { width: 38px; height: 4px; border-radius: 2px; background: var(--border-strong); margin: 10px auto 2px; flex-shrink: 0; }
+    .sheet-header { padding: 12px 18px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .sheet-title { margin: 0; font-size: 16.5px; font-weight: 700; }
+    .sheet-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .sheet-body { padding: 16px 18px 20px; overflow-y: auto; flex: 1; min-height: 0; }
+    .sheet-footer { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--bg-elevated); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; border-radius: 0 0 26px 26px; }
+    .sheet-footer-meta { font-size: 13px; font-weight: 550; color: var(--text-muted); }
+    .btn-reset-sm { min-height: 40px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--danger-border); background: var(--danger-soft); color: var(--danger); font-size: 13px; font-weight: 650; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-reset-sm:hover { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
+
+    .rubric-card { padding: 14px 15px; border-radius: var(--radius-inner); background: var(--bg-subtle); border: 1px solid var(--border); margin-bottom: 12px; }
+    .rubric-card h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+    .rubric-card ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-secondary); line-height: 1.58; }
+    .rubric-card li { margin-bottom: 5px; }
+
+    .map-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .map-stat { padding: 10px 8px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg-subtle); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .map-stat-num { font-size: 20px; font-weight: 750; line-height: 1.1; display: inline-flex; align-items: center; gap: 4px; }
+    .map-stat-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .map-stat.correct .map-stat-num { color: var(--success); }
+    .map-stat.wrong .map-stat-num { color: var(--danger); }
+    .map-stat.left .map-stat-num { color: var(--text-secondary); }
+    .map-stat.active.correct { background: var(--success-soft); border-color: var(--success-solid); }
+    .map-stat.active.wrong { background: var(--danger-soft); border-color: var(--danger-solid); }
+    .map-stat.active.left { background: var(--bg-elevated); border-color: var(--text); }
+
+    .map-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+    .map-filters::-webkit-scrollbar { display: none; }
+    .map-chip { flex-shrink: 0; min-height: 32px; padding: 0 11px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+    .map-chip.active { background: var(--text); color: var(--bg-elevated); border-color: var(--text); }
+    .map-empty { padding: 26px 16px; text-align: center; color: var(--text-muted); font-size: 13.5px; border-radius: 14px; background: var(--bg-subtle); border: 1px dashed var(--border-strong); }
+    .map-empty button { margin-top: 8px; background: none; border: 0; color: var(--accent); font-weight: 650; text-decoration: underline; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px; font-size: 11.5px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--border-strong); background: var(--bg-subtle); }
+    .legend-swatch.correct { background: var(--success-solid); border-color: var(--success-solid); }
+    .legend-swatch.wrong { background: var(--danger-solid); border-color: var(--danger-solid); }
+    .legend-swatch.current { background: transparent; border: 2px solid var(--accent); }
+    .legend-swatch.essay { background: var(--essay-bg); border: 1.5px solid var(--essay-border); }
+    .legend-swatch.flag { background: var(--warn-solid); border-color: var(--warn-solid); border-radius: 50%; }
+
+    .nav-group-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin: 14px 0 8px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-group-label:first-child { margin-top: 0; }
+    .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .q-tile { position: relative; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-secondary); font-size: 13.5px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1; }
+    .q-tile .tile-status { font-size: 10px; font-weight: 800; line-height: 1; }
+    .q-tile.is-essay:not(.is-correct):not(.is-wrong) { background: var(--essay-bg); border-color: var(--essay-border); color: var(--essay-text); }
+    .q-tile.is-correct { background: rgba(22, 163, 74, 0.16); border-color: var(--success-solid); color: var(--success); }
+    .q-tile.is-wrong { background: rgba(220, 38, 38, 0.16); border-color: var(--danger-solid); color: var(--danger); }
+    html[data-theme="dark"] .q-tile.is-correct { background: rgba(34, 197, 94, 0.22); }
+    html[data-theme="dark"] .q-tile.is-wrong { background: rgba(239, 68, 68, 0.22); }
+    .q-tile.is-current { box-shadow: 0 0 0 2.5px var(--accent); border-color: var(--accent); }
+    .q-tile.is-current:not(.is-correct):not(.is-wrong) { color: var(--accent); }
+    .q-tile .tile-flag { position: absolute; top: 4px; right: 4px; width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--warn-solid); }
+
+    .dialog-text { margin: 0 0 18px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.55; }
+    .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .toast { position: fixed; left: 50%; bottom: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 14px); transform: translate(-50%, 16px); z-index: 70; padding: 10px 16px; border-radius: var(--radius-pill); background: var(--text); color: var(--bg-elevated); font-size: 13px; font-weight: 600; box-shadow: var(--shadow-modal); opacity: 0; pointer-events: none; transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1); white-space: nowrap; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (min-width: 768px) {
+      .container { padding: 24px 24px 56px; }
+      .icon-btn .btn-label { display: inline; }
+      .exam-tab { flex-direction: row; gap: 6px; font-size: 13px; min-height: 38px; padding: 6px 10px; }
+      .exam-tab .tab-count { font-size: 12px; }
+      .card { padding: 32px; }
+      .card-nav { display: flex; }
+      .kbd-hint { display: flex; }
+      .bottom-bar { display: none; }
+      .toast { bottom: 28px; }
+      .summary-grid { grid-template-columns: repeat(4, 1fr); }
+      .scope-compare { grid-template-columns: repeat(3, 1fr); }
+      .overlay { align-items: center; padding: 24px; }
+      .sheet { border-radius: 26px; transform: scale(0.96) translateY(10px); }
+      .overlay.open .sheet { transform: scale(1) translateY(0); }
+      .sheet-grabber { display: none; }
+      .q-grid { grid-template-columns: repeat(10, 1fr); }
+      .q-tile { min-height: 46px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="home-btn" aria-label="Go to current question">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">COM104 · Data Analysis</span>
+          <span class="brand-sub">Full Mock Final (50 Marks)</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="open-map-btn" aria-label="Open question navigator">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span class="btn-label tabular" id="map-btn-count">Questions</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+        <button type="button" class="icon-btn danger" id="reset-btn" aria-label="Reset mock exam">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          <span class="btn-label">Reset</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-seg correct" id="prog-correct" style="width: 0%"></div>
+      <div class="progress-seg wrong" id="prog-wrong" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="exam-switcher" aria-label="Switch page">
+      <a class="exam-tab" href="index.html"><span>Practice 30</span><span class="tab-count tabular">(Lecs 1–3 + Gap)</span></a>
+      <a class="exam-tab active" href="mock-exam.html" aria-current="page"><span>Full Mock</span><span class="tab-count tabular">(50 Marks)</span></a>
+      <a class="exam-tab" href="duas.html" lang="ar"><span>أدعية</span><span class="tab-count tabular">(14)</span></a>
+    </nav>
+
+    <section class="toolbar" aria-label="Progress and filters">
+      <div class="stats-row">
+        <div class="score-chips tabular" id="stats-chips"></div>
+        <div class="row-links">
+          <button type="button" class="results-link rubric-link" id="open-rubric-btn">Essay Rubric</button>
+          <button type="button" class="results-link" id="toggle-summary-btn"></button>
+        </div>
+      </div>
+      <div class="filter-strip" id="filter-strip" role="tablist" aria-label="Filter questions"></div>
+    </section>
+
+    <div id="view-mount"></div>
+
+    <div class="kbd-hint" id="kbd-hint" aria-hidden="true">
+      <span><kbd>A–D</kbd> / <kbd>1–4</kbd> Answer</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+      <span><kbd>F</kbd> Flag</span>
+      <span><kbd>G</kbd> Map</span>
+      <span><kbd>R</kbd> Rubric</span>
+    </div>
+  </main>
+
+  <nav class="bottom-bar" id="bottom-bar" aria-label="Question navigation">
+    <div class="bottom-bar-inner">
+      <button type="button" class="bb-btn" id="bb-prev" aria-label="Previous question">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Prev</span>
+      </button>
+      <button type="button" class="bb-grid-btn tabular" id="bb-map" aria-label="Jump to any question">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span id="bb-map-label">1 / 40</span>
+      </button>
+      <button type="button" class="bb-btn primary" id="bb-next" aria-label="Next question">
+        <span id="bb-next-label">Next</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Essay Model Answers & Rubric Sheet -->
+  <div class="overlay" id="rubric-overlay" role="dialog" aria-modal="true" aria-labelledby="rubric-title" hidden>
+    <div class="sheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 class="sheet-title" id="rubric-title">Sections C &amp; D — Full Model Answers</h2>
+          <div class="sheet-sub">20-Mark Essay Solutions &amp; 10/10 Comparison Rubric</div>
+        </div>
+        <button type="button" class="icon-btn" id="close-rubric-btn" aria-label="Close model answers">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="rubric-card">
+          <h3>Q1(a) TF-IDF Solution (5 Marks)</h3>
+          <ul>
+            <li><strong>df:</strong> cloud=2 (d1,d2), ai=2 (d1,d4), data=2 (d2,d3), security=3 (d2,d3,d4), model=1 (d4).</li>
+            <li><strong>TF(cloud, d1)</strong> = 1/2 = 0.5; IDF = log₁₀(4/2) = 0.301 → <strong>0.1505</strong>.</li>
+            <li><strong>TF(model, d4)</strong> = 1/4 = 0.25; IDF = log₁₀(4/1) = 0.602 → <strong>0.1505</strong>.</li>
+            <li><strong>TF(security, d4)</strong> = 2/4 = 0.5; IDF = log₁₀(4/3) = 0.125 → <strong>0.0625</strong>.</li>
+            <li><strong>Most important in d4:</strong> <strong>model</strong> (0.1505 vs ai = 0.25×0.301 = 0.0753, security = 0.0625)!</li>
+          </ul>
+        </div>
+        <div class="rubric-card">
+          <h3>Q1(b) Classifier Evaluation Solution (5 Marks)</h3>
+          <ul>
+            <li><strong>Matrix:</strong> Actual+/Pred+ = 12 (TP) | Actual+/Pred− = 3 (FN) | Actual−/Pred+ = 8 (FP) | Actual−/Pred− = 77 (TN).</li>
+            <li><strong>Accuracy</strong> = (12+77)/100 = <strong>0.89 (89%)</strong></li>
+            <li><strong>Precision</strong> = 12/(12+8) = 12/20 = <strong>0.60 (60%)</strong></li>
+            <li><strong>Recall</strong> = 12/(12+3) = 12/15 = <strong>0.80 (80%)</strong></li>
+            <li><strong>F-Score</strong> = 2×(0.60×0.80)/(0.60+0.80) = 0.96/1.40 ≈ <strong>0.686 (68.6%)</strong></li>
+            <li><strong>Key metric when FN is dangerous:</strong> <strong>Recall!</strong></li>
+          </ul>
+        </div>
+        <div class="rubric-card">
+          <h3>Q2 Comparison Checklist (Full 10/10 Rubric)</h3>
+          <ul>
+            <li><strong>Filter vs. Wrapper (5m):</strong> (1) Approach (model-independent stats vs iterative model training), (2) Cost (low vs high), (3) Criterion (corr/χ²/MI vs Accuracy/AUC), (4) Pro (fast/scalable vs tailored best subset), (5) Con (misses interactions vs expensive &amp; overfits), (6) Examples (CFS/χ²/MI/Variance vs RFE/Forward/Backward/GA/SA).</li>
+            <li><strong>PCA vs. ICA vs. Autoencoders (5m):</strong> (1) Linear/Nonlinear (Linear, Linear, Non-linear NN), (2) Goal (max variance + orthogonal, max independence / Blind Source Separation, min ‖X−X̂‖²), (3) Ordering (ordered PC1≥PC2, NOT ordered, no var order), (4) Preprocessing (scale/center, scale+whiten, scale), (5) Compute &amp; Interpretability (fast/high, moderate/mod, expensive/low).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Navigator Sheet -->
+  <div class="overlay" id="map-overlay" role="dialog" aria-modal="true" aria-labelledby="map-title" hidden>
+    <div class="sheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 class="sheet-title" id="map-title">Question Navigator</h2>
+          <div class="sheet-sub tabular" id="map-sub">0 of 40 answered · 0 / 50 marks</div>
+        </div>
+        <button type="button" class="icon-btn" id="close-map-btn" aria-label="Close question navigator">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="map-stats tabular" id="map-stats"></div>
+        <div class="map-filters" id="map-filters" role="tablist"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-swatch current"></span>Current</span>
+          <span class="legend-item"><span class="legend-swatch correct"></span>Correct (✓)</span>
+          <span class="legend-item"><span class="legend-swatch wrong"></span>Wrong (✗)</span>
+          <span class="legend-item"><span class="legend-swatch"></span>Left</span>
+          <span class="legend-item"><span class="legend-swatch essay"></span>Essay MCQ (2m)</span>
+          <span class="legend-item"><span class="legend-swatch flag"></span>Flagged</span>
+        </div>
+        <div id="map-groups"></div>
+      </div>
+      <div class="sheet-footer">
+        <span class="sheet-footer-meta tabular" id="map-footer-meta">0 answered · 40 left</span>
+        <button type="button" class="btn-reset-sm" id="map-reset-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Dialog -->
+  <div class="overlay" id="reset-overlay" role="dialog" aria-modal="true" aria-labelledby="reset-title" hidden>
+    <div class="sheet dialog">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="reset-title">Reset Full Mock Exam?</h2>
+        <button type="button" class="icon-btn" id="close-reset-btn" aria-label="Cancel reset">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <p class="dialog-text">This clears all saved answers and flags across all 40 questions (50 marks) and takes you back to <strong>Sec A · Q1</strong>.</p>
+        <div class="dialog-actions">
+          <button type="button" class="btn" id="cancel-reset-btn">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirm-reset-btn">Reset All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "com104_mock50_v1";
+      const THEME_KEY = "com104_theme_v1";
+
+      const CONTEXTS = {
+        tfidf: `<div class="context-box"><strong>Essay Q1(a) — Corpus (N = 4):</strong><br>
+          <code>d1: "cloud ai"</code> &nbsp;|&nbsp; <code>d2: "cloud data security"</code> &nbsp;|&nbsp; <code>d3: "data security"</code> &nbsp;|&nbsp; <code>d4: "ai security model security"</code><br>
+          <strong>Given:</strong> <code>log₁₀(4/1) = 0.602</code>, <code>log₁₀(4/2) = 0.301</code>, <code>log₁₀(4/3) = 0.125</code>.</div>`,
+        cm: `<div class="context-box"><strong>Essay Q1(b) — Medical Model Evaluation (100 patients):</strong>
+          <table class="cm-table tabular">
+            <thead><tr><th></th><th>Pred +</th><th>Pred −</th></tr></thead>
+            <tbody>
+              <tr><th>Actual +</th><td class="cm-tp">TP = 12</td><td class="cm-fn">FN = 3</td></tr>
+              <tr><th>Actual −</th><td class="cm-fp">FP = 8</td><td>TN = 77</td></tr>
+            </tbody>
+          </table></div>`
+      };
+
+      // COM104 · 06 — Full Mock Final Exam (Exact 50-Mark Blueprint!)
+      // Sec A: Q1–Q15 (1m each = 15m) | Sec B: Q16–Q30 (1m each = 15m) | Sec C & D Essay-as-MCQ: Q31–Q40 (2m each = 20m)
+      const QUESTIONS = [
+        // Section A · Lecs 1–5 (15 Marks)
+        { id: 1, sec: "A", disp: "A1", marks: 1, tag: "Lec 1", text: "A manager runs correlations to discover WHY revenue dropped 20% last month. This is:", options: [{id:"a",label:"A",text:"Diagnostic Analytics"},{id:"b",label:"B",text:"Prescriptive Analytics"},{id:"c",label:"C",text:"Descriptive Analytics"},{id:"d",label:"D",text:"Predictive Analytics"}], answer: "a", reason: "Asking WHY = Diagnostic." },
+        { id: 2, sec: "A", disp: "A2", marks: 1, tag: "Lec 1", text: "A survey of incomes has 9 values in $30k–$70k and one value of $5M. Best typical income measure?", options: [{id:"a",label:"A",text:"Median"},{id:"b",label:"B",text:"Range"},{id:"c",label:"C",text:"Mean"},{id:"d",label:"D",text:"Variance"}], answer: "a", reason: "Robust to extreme skew/outliers." },
+        { id: 3, sec: "A", disp: "A3", marks: 1, tag: "Lec 2", text: "Patients with severe anxiety systematically refuse to report anxiety scores even after controlling for other columns. Missingness:", options: [{id:"a",label:"A",text:"MCAR"},{id:"b",label:"B",text:"Duplicate artifact"},{id:"c",label:"C",text:"MAR"},{id:"d",label:"D",text:"MNAR"}], answer: "d", reason: "Depends on unobserved missing value itself." },
+        { id: 4, sec: "A", disp: "A4", marks: 1, tag: "Lec 2", text: "What risk comes with using Equal-Depth Binning on customer age (18–24, 25–60, 61+)?", options: [{id:"a",label:"A",text:"Zero-variance explosion"},{id:"b",label:"B",text:"Dummy variable trap"},{id:"c",label:"C",text:"Hash collision"},{id:"d",label:"D",text:"Loss of detail inside each bin"}], answer: "d", reason: "Binning collapses individual variation within bins." },
+        { id: 5, sec: "A", disp: "A5", marks: 1, tag: "Lec 2", text: "Using Z-score scaling, a feature with mean 50 and SD 10 transforms value 70 to:", options: [{id:"a",label:"A",text:"+2.0"},{id:"b",label:"B",text:"+0.2"},{id:"c",label:"C",text:"+20"},{id:"d",label:"D",text:"0.7"}], answer: "a", reason: "(70 - 50) / 10 = +2.0." },
+        { id: 6, sec: "A", disp: "A6", marks: 1, tag: "Lec 3", text: "A 'Customer_Region' column has 4 categories. To avoid multicollinearity in Linear Regression, keep:", options: [{id:"a",label:"A",text:"5 dummy columns"},{id:"b",label:"B",text:"3 dummy columns"},{id:"c",label:"C",text:"4 dummy columns"},{id:"d",label:"D",text:"2 binary columns only"}], answer: "b", reason: "k - 1 = 3 dummies." },
+        { id: 7, sec: "A", disp: "A7", marks: 1, tag: "Lec 3", text: "Encoding 'City_Name' (nominal, 50 cities) with Label Encoding 1..50 for Linear Regression causes:", options: [{id:"a",label:"A",text:"High memory crash"},{id:"b",label:"B",text:"Fake ordinal ranking (e.g., City 50 > City 25)"},{id:"c",label:"C",text:"Missing value bias"},{id:"d",label:"D",text:"Loss of variance"}], answer: "b", reason: "Nominal labels have no numerical order." },
+        { id: 8, sec: "A", disp: "A8", marks: 1, tag: "Lec 3", text: "In WoE encoding ln(P(1)/P(0)), a key limitation when a category has only 1s or only 0s is:", options: [{id:"a",label:"A",text:"Always equals 1"},{id:"b",label:"B",text:"Requires whitening"},{id:"c",label:"C",text:"Forces orthogonal axes"},{id:"d",label:"D",text:"Undefined (division by 0 or ln(0))"}], answer: "d", reason: "P(0)=0 or P(1)=0 breaks WoE." },
+        { id: 9, sec: "A", disp: "A9", marks: 1, tag: "Lec 4", text: "A feature is strictly positive and heavily right-skewed. Which transform finds lambda in [-5, 5] to normalize it?", options: [{id:"a",label:"A",text:"Logit"},{id:"b",label:"B",text:"Bag of Words"},{id:"c",label:"C",text:"Box-Cox"},{id:"d",label:"D",text:"Chi-Square"}], answer: "c", reason: "Box-Cox requires X>0 and optimizes power lambda." },
+        { id: 10, sec: "A", disp: "A10", marks: 1, tag: "Lec 4", text: "Predicting a probability constrained to (0, 1) using unbounded Linear Regression requires:", options: [{id:"a",label:"A",text:"Decimal Scaling"},{id:"b",label:"B",text:"Binning"},{id:"c",label:"C",text:"Logit Transformation"},{id:"d",label:"D",text:"Running Mean"}], answer: "c", reason: "Logit stretches (0,1) to (-inf, +inf)." },
+        { id: 11, sec: "A", disp: "A11", marks: 1, tag: "Lec 4", text: "Which dimensionality reduction is SUPERVISED and maximizes class separation between labeled classes?", options: [{id:"a",label:"A",text:"PCA"},{id:"b",label:"B",text:"LDA (Linear Discriminant Analysis)"},{id:"c",label:"C",text:"Autoencoder"},{id:"d",label:"D",text:"ICA"}], answer: "b", reason: "LDA uses labels Y to maximize between/within variance." },
+        { id: 12, sec: "A", disp: "A12", marks: 1, tag: "Lec 4", text: "Why is PLS (Partial Least Squares) called a supervised version of PCA?", options: [{id:"a",label:"A",text:"It uses deep autoencoders"},{id:"b",label:"B",text:"It maximizes covariance with the target variable Y"},{id:"c",label:"C",text:"It ignores Y completely"},{id:"d",label:"D",text:"It separates audio waveforms"}], answer: "b", reason: "PLS guides latent variables using target Y." },
+        { id: 13, sec: "A", disp: "A13", marks: 1, tag: "Lec 4", text: "In TF-IDF, the main role of IDF is to:", options: [{id:"a",label:"A",text:"Downweight common words and boost rare informative terms"},{id:"b",label:"B",text:"Remove negative numbers"},{id:"c",label:"C",text:"Sort documents alphabetically"},{id:"d",label:"D",text:"Count total document length"}], answer: "a", reason: "Rare terms get higher log(N/df) weights." },
+        { id: 14, sec: "A", disp: "A14", marks: 1, tag: "Lec 5", text: "Which model suffers the SEVEREST degradation when 50 random noise features are added?", options: [{id:"a",label:"A",text:"Bagging"},{id:"b",label:"B",text:"Random Forest"},{id:"c",label:"C",text:"Neural Networks (and SVMs)"},{id:"d",label:"D",text:"MARS"}], answer: "c", reason: "NNs & SVMs are highly sensitive to irrelevant predictors." },
+        { id: 15, sec: "A", disp: "A15", marks: 1, tag: "Lec 5", text: "Which feature selection method shrinks some regression weights to EXACT zero via an L1 penalty?", options: [{id:"a",label:"A",text:"Variance Thresholding"},{id:"b",label:"B",text:"RFE (Wrapper)"},{id:"c",label:"C",text:"Lasso (Intrinsic method)"},{id:"d",label:"D",text:"Chi-Square (Filter)"}], answer: "c", reason: "L1 penalty lambda*sum(|beta|) drives weights to 0." },
+
+        // Section B · Lecs 6, 7 & 8 (15 Marks)
+        { id: 16, sec: "B", disp: "B1", marks: 1, tag: "Lec 6", text: "Overall admission rate favors Men, yet inside every individual department Women >= Men. This is:", options: [{id:"a",label:"A",text:"Simpson's Paradox"},{id:"b",label:"B",text:"Bonferroni Correction"},{id:"c",label:"C",text:"Occam's Razor"},{id:"d",label:"D",text:"Overfitting"}], answer: "a", reason: "Reversal within subpopulations." },
+        { id: 17, sec: "B", disp: "B2", marks: 1, tag: "Lec 6", text: "Testing whether the AVERAGE recovery time of Drug A differs from Drug B calls for:", options: [{id:"a",label:"A",text:"Welch's T-test"},{id:"b",label:"B",text:"PCA"},{id:"c",label:"C",text:"Chi-Square Test"},{id:"d",label:"D",text:"K-S Test"}], answer: "a", reason: "Comparing means across 2 groups." },
+        { id: 18, sec: "B", disp: "B3", marks: 1, tag: "Lec 6", text: "Which test compares two empirical CDFs by their maximum vertical gap D?", options: [{id:"a",label:"A",text:"T-test"},{id:"b",label:"B",text:"Kolmogorov-Smirnov (K-S) Test"},{id:"c",label:"C",text:"Chi-Square Test"},{id:"d",label:"D",text:"Pearson r"}], answer: "b", reason: "D = sup |F1 - F2|." },
+        { id: 19, sec: "B", disp: "B4", marks: 1, tag: "Lec 6", text: "Checking if 'Subscription Tier' (Basic/Pro/VIP) is independent of 'Churned' (Yes/No) uses:", options: [{id:"a",label:"A",text:"Chi-Square Test"},{id:"b",label:"B",text:"T-test"},{id:"c",label:"C",text:"Logit Transform"},{id:"d",label:"D",text:"K-S Test"}], answer: "a", reason: "Categorical vs Categorical → Chi-Square." },
+        { id: 20, sec: "B", disp: "B5", marks: 1, tag: "Lec 6", text: "You run 50 hypothesis tests at overall alpha = 0.05. Under Bonferroni, each test must beat p <", options: [{id:"a",label:"A",text:"0.01"},{id:"b",label:"B",text:"2.50"},{id:"c",label:"C",text:"0.05"},{id:"d",label:"D",text:"0.001 (0.05 / 50)"}], answer: "d", reason: "alpha / n = 0.05 / 50 = 0.001." },
+        { id: 21, sec: "B", disp: "B6", marks: 1, tag: "Lec 6", text: "On 5 million rows, an effect of 0.0002 is 'p < 0.0001' but practically useless. Which metric exposes this?", options: [{id:"a",label:"A",text:"Top-k rate"},{id:"b",label:"B",text:"Effect Size (e.g., Cohen's d)"},{id:"c",label:"C",text:"Accuracy"},{id:"d",label:"D",text:"Binning"}], answer: "b", reason: "Significance ≠ practical importance." },
+        { id: 22, sec: "B", disp: "B7", marks: 1, tag: "Lec 7", text: "Choosing the simplest model with the fewest parameters follows:", options: [{id:"a",label:"A",text:"Central Dogma"},{id:"b",label:"B",text:"Veil of Ignorance"},{id:"c",label:"C",text:"Occam's Razor"},{id:"d",label:"D",text:"Simpson's Paradox"}], answer: "c", reason: "Simplest explanation is best." },
+        { id: 23, sec: "B", disp: "B8", marks: 1, tag: "Lec 7", text: "A model built strictly from domain rules and problem mechanics (not an off-the-shelf ML algorithm) is:", options: [{id:"a",label:"A",text:"A General model"},{id:"b",label:"B",text:"A Baseline dummy"},{id:"c",label:"C",text:"A Filter method"},{id:"d",label:"D",text:"An Ad Hoc model"}], answer: "d", reason: "Domain-crafted structure = Ad Hoc." },
+        { id: 24, sec: "B", disp: "B9", marks: 1, tag: "Lec 7", text: "Why did Google Flu Trends fail sharply in 2012–2013?", options: [{id:"a",label:"A",text:"It used LOOCV"},{id:"b",label:"B",text:"Flu data was negative"},{id:"c",label:"C",text:"Search autocomplete changed the underlying query behavior"},{id:"d",label:"D",text:"Sample size was too small"}], answer: "c", reason: "Data drift broke the data-driven correlations." },
+        { id: 25, sec: "B", disp: "B10", marks: 1, tag: "Lec 7", text: "Which violates valid probability properties (Slide 9)?", options: [{id:"a",label:"A",text:"All probabilities >= 0"},{id:"b",label:"B",text:"Giving rare possible events probability = 0"},{id:"c",label:"C",text:"Updating with Bayes' theorem"},{id:"d",label:"D",text:"Sum of probabilities = 1"}], answer: "b", reason: "Rare events should never get 0." },
+        { id: 26, sec: "B", disp: "B11", marks: 1, tag: "Lec 8", text: "In a rare-disease dataset (2% sick), why is Accuracy a bad metric?", options: [{id:"a",label:"A",text:"Accuracy ignores TN"},{id:"b",label:"B",text:"Accuracy can be negative"},{id:"c",label:"C",text:"Accuracy equals Recall"},{id:"d",label:"D",text:"Always predicting 'healthy' achieves 98% accuracy while catching 0 sick patients"}], answer: "d", reason: "Imbalanced classes make Accuracy misleading." },
+        { id: 27, sec: "B", disp: "B12", marks: 1, tag: "Lec 8", text: "When FN (missing a positive case) is very costly, prioritize:", options: [{id:"a",label:"A",text:"MAE"},{id:"b",label:"B",text:"Specificity only"},{id:"c",label:"C",text:"Recall = TP / (TP + FN)"},{id:"d",label:"D",text:"Silhouette score"}], answer: "c", reason: "High Recall minimizes False Negatives." },
+        { id: 28, sec: "B", disp: "B13", marks: 1, tag: "Lec 8", text: "In 10-Fold Cross-Validation on n = 200 samples, how many samples are in each validation fold?", options: [{id:"a",label:"A",text:"200 samples"},{id:"b",label:"B",text:"20 samples"},{id:"c",label:"C",text:"180 samples"},{id:"d",label:"D",text:"10 samples"}], answer: "b", reason: "200 / 10 = 20 per fold (180 train)." },
+        { id: 29, sec: "B", disp: "B14", marks: 1, tag: "Lec 8", text: "Which formula measures information lost when approximating distribution P with Q?", options: [{id:"a",label:"A",text:"MSE: (1/n) sum(y_hat - y)^2"},{id:"b",label:"B",text:"Box-Cox: (X^lambda - 1)/lambda"},{id:"c",label:"C",text:"KL-Divergence: sum P(i) ln(P(i)/Q(i))"},{id:"d",label:"D",text:"Cohen's d: |mu - mu'| / sigma"}], answer: "c", reason: "KL-divergence compares probability distributions." },
+        { id: 30, sec: "B", disp: "B15", marks: 1, tag: "Lec 8", text: "Why are deep learning vision models called 'blackbox' models (Slide 50–51)?", options: [{id:"a",label:"A",text:"They are opaque and can misclassify random noise with high confidence"},{id:"b",label:"B",text:"They always use Bayes' rule"},{id:"c",label:"C",text:"They output exact linear weights"},{id:"d",label:"D",text:"They require zero training data"}], answer: "a", reason: "Hard to interpret and fragile to fooling inputs." },
+
+        // Sections C & D · Essay Questions converted to MCQ (10 × 2 marks = 20 marks)
+        { id: 31, sec: "E", disp: "Q1a·1", marks: 2, tag: "Essay Q1(a) · TF-IDF", ctx: "tfidf", text: "Compute TF-IDF for 'cloud' in d1.", options: [{id:"a",label:"A",text:"0.3010 (1 × 0.301)"},{id:"b",label:"B",text:"0.1505 (0.5 × 0.301)"},{id:"c",label:"C",text:"0.0753 (0.25 × 0.301)"},{id:"d",label:"D",text:"0.6020 (1 × 0.602)"}], answer: "b", reason: "df(cloud) = 2 (d1, d2). TF(cloud, d1) = 1/2 = 0.5; IDF = log₁₀(4/2) = 0.301 → 0.1505." },
+        { id: 32, sec: "E", disp: "Q1a·2", marks: 2, tag: "Essay Q1(a) · TF-IDF", ctx: "tfidf", text: "Compute TF-IDF for 'model' in d4.", options: [{id:"a",label:"A",text:"0.6020 (1 × 0.602)"},{id:"b",label:"B",text:"0.3010 (0.5 × 0.602)"},{id:"c",label:"C",text:"0.0753 (0.25 × 0.301)"},{id:"d",label:"D",text:"0.1505 (0.25 × 0.602)"}], answer: "d", reason: "df(model) = 1 (d4 only). TF(model, d4) = 1/4 = 0.25; IDF = log₁₀(4/1) = 0.602 → 0.1505." },
+        { id: 33, sec: "E", disp: "Q1a·3", marks: 2, tag: "Essay Q1(a) · TF-IDF", ctx: "tfidf", text: "Compute TF-IDF for 'security' in d4.", options: [{id:"a",label:"A",text:"0.0625 (0.5 × 0.125)"},{id:"b",label:"B",text:"0.1250 (1 × 0.125)"},{id:"c",label:"C",text:"0.0313 (0.25 × 0.125)"},{id:"d",label:"D",text:"0.1505 (0.5 × 0.301)"}], answer: "a", reason: "df(security) = 3 (d2, d3, d4). TF(security, d4) = 2/4 = 0.5; IDF = log₁₀(4/3) = 0.125 → 0.0625." },
+        { id: 34, sec: "E", disp: "Q1a·4", marks: 2, tag: "Essay Q1(a) · TF-IDF", ctx: "tfidf", text: "Which term is MOST important in d4?", options: [{id:"a",label:"A",text:"security (appears twice: 0.0625)"},{id:"b",label:"B",text:"ai (TF-IDF = 0.0753)"},{id:"c",label:"C",text:"model (TF-IDF = 0.1505)"},{id:"d",label:"D",text:"cloud (TF-IDF = 0.1505)"}], answer: "c", reason: "model wins in d4 (0.1505 vs ai = 0.25×0.301 = 0.0753, security = 0.0625); 'cloud' isn't even in d4." },
+        { id: 35, sec: "E", disp: "Q1b·1", marks: 2, tag: "Essay Q1(b) · Metrics", ctx: "cm", text: "Compute Accuracy and Precision from the confusion matrix.", options: [{id:"a",label:"A",text:"Accuracy = 89% (0.89), Precision = 60% (0.60)"},{id:"b",label:"B",text:"Accuracy = 80% (0.80), Precision = 89% (0.89)"},{id:"c",label:"C",text:"Accuracy = 89% (0.89), Precision = 80% (0.80)"},{id:"d",label:"D",text:"Accuracy = 77% (0.77), Precision = 60% (0.60)"}], answer: "a", reason: "Accuracy = (12+77)/100 = 0.89 (89%); Precision = 12/(12+8) = 12/20 = 0.60 (60%)." },
+        { id: 36, sec: "E", disp: "Q1b·2", marks: 2, tag: "Essay Q1(b) · Metrics", ctx: "cm", text: "Compute Recall from the confusion matrix.", options: [{id:"a",label:"A",text:"60% (12 / 20 = 0.60)"},{id:"b",label:"B",text:"80% (12 / 15 = 0.80)"},{id:"c",label:"C",text:"89% (89 / 100 = 0.89)"},{id:"d",label:"D",text:"90.6% (77 / 85 = 0.906)"}], answer: "b", reason: "Recall = TP/(TP+FN) = 12/(12+3) = 12/15 = 0.80 (80%)." },
+        { id: 37, sec: "E", disp: "Q1b·3", marks: 2, tag: "Essay Q1(b) · Metrics", ctx: "cm", text: "Compute the F-Score (harmonic mean of Precision & Recall).", options: [{id:"a",label:"A",text:"≈ 0.700 (70.0%)"},{id:"b",label:"B",text:"≈ 0.600 (60.0%)"},{id:"c",label:"C",text:"≈ 0.686 (68.6%)"},{id:"d",label:"D",text:"≈ 0.800 (80.0%)"}], answer: "c", reason: "F-Score = 2×(0.60×0.80)/(0.60+0.80) = 0.96/1.40 ≈ 0.686 (68.6%)." },
+        { id: 38, sec: "E", disp: "Q1b·4", marks: 2, tag: "Essay Q1(b) · Metrics", ctx: "cm", text: "Which single metric matters most if missing a sick patient (FN) is dangerous?", options: [{id:"a",label:"A",text:"Accuracy"},{id:"b",label:"B",text:"Precision"},{id:"c",label:"C",text:"Specificity"},{id:"d",label:"D",text:"Recall"}], answer: "d", reason: "Recall directly penalizes False Negatives (missed sick patients)." },
+        { id: 39, sec: "E", disp: "Q2·1", marks: 2, tag: "Essay Q2(1) · Comparison", text: "Which comparison of Filter vs. Wrapper feature selection (Lec 5) is completely accurate?", options: [{id:"a",label:"A",text:"Filter: iterative model training, high cost, Accuracy/AUC | Wrapper: model-independent stats, fast, misses interactions"},{id:"b",label:"B",text:"Filter: model-independent stats (corr/χ²/MI), fast, misses interactions (CFS/Variance) | Wrapper: iterative training (Accuracy/AUC), expensive & overfits (RFE/Forward/GA)"},{id:"c",label:"C",text:"Filter: uses L1 penalty weights only | Wrapper: computes PCA eigenvectors only"},{id:"d",label:"D",text:"Both have identical runtime cost and never risk overfitting on small datasets"}], answer: "b", reason: "Filter = fast, model-independent stats (CFS/χ²/MI/Variance) but misses interactions. Wrapper = iterative training (Accuracy/AUC, RFE/Forward/Backward/GA/SA) tailored but expensive & prone to overfitting." },
+        { id: 40, sec: "E", disp: "Q2·2", marks: 2, tag: "Essay Q2(2) · Comparison", text: "Which summary accurately compares PCA vs. ICA vs. Autoencoders (Lec 4)?", options: [{id:"a",label:"A",text:"PCA: linear, max independence, unordered | ICA: non-linear NN, min ‖X−X̂‖² | Autoencoder: linear, ordered PC1≥PC2"},{id:"b",label:"B",text:"PCA: non-linear, scale+whiten | ICA: linear, max variance, ordered | Autoencoder: linear, fast & highly interpretable"},{id:"c",label:"C",text:"PCA: linear, max variance & orthogonal, ordered PC1≥PC2, scale/center, fast/high interp. | ICA: linear, max independence (BSS), unordered, scale+whiten | Autoencoder: non-linear NN, min ‖X−X̂‖², no order, expensive/low interp."},{id:"d",label:"D",text:"All three are linear supervised methods that require class labels Y and produce ordered components"}], answer: "c", reason: "Matches the full 10/10 rubric: linearity, goal, component ordering, preprocessing, and compute/interpretability." }
+      ];
+
+      const FILTERS = [
+        { id: "all", label: "All" },
+        { id: "A", label: "Sec A (15m)" },
+        { id: "B", label: "Sec B (15m)" },
+        { id: "E", label: "Essay (20m)" },
+        { id: "unanswered", label: "Unanswered" },
+        { id: "wrong", label: "Wrong" },
+        { id: "flagged", label: "Flagged" }
+      ];
+
+      const ICONS = {
+        sun: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`,
+        moon: `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`,
+        check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+        x: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+        flag: (f) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+        chevLeft: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
+        chevRight: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
+        chart: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
+        grid: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+        inbox: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`
+      };
+
+      function getSharedTheme() {
+        try { const s = localStorage.getItem(THEME_KEY); if (s === "dark" || s === "light") return s; } catch {}
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function saveSharedTheme(t) { try { localStorage.setItem(THEME_KEY, t); } catch {} }
+      function getDefaultState() { return { answers: {}, flagged: {}, filter: "all", currentId: 1, view: "quiz", theme: getSharedTheme() }; }
+      function loadState() {
+        const fb = getDefaultState();
+        try {
+          const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (!p || typeof p !== "object") return fb;
+          return {
+            answers: p.answers && typeof p.answers === "object" ? p.answers : {},
+            flagged: p.flagged && typeof p.flagged === "object" ? p.flagged : {},
+            filter: FILTERS.some(f => f.id === p.filter) ? p.filter : "all",
+            currentId: Number.isInteger(p.currentId) && p.currentId >= 1 && p.currentId <= QUESTIONS.length ? p.currentId : 1,
+            view: p.view === "summary" ? "summary" : "quiz",
+            theme: getSharedTheme()
+          };
+        } catch { return fb; }
+      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+
+      let state = loadState(), mapFilter = "all", resetFromMap = false, navDir = null, lastFocused = null, toastTimer = null;
+
+      const els = {
+        themeMeta: document.getElementById("theme-color-meta"),
+        themeBtn: document.getElementById("theme-btn"),
+        themeIcon: document.getElementById("theme-icon"),
+        homeBtn: document.getElementById("home-btn"),
+        openMapBtn: document.getElementById("open-map-btn"),
+        mapBtnCount: document.getElementById("map-btn-count"),
+        resetBtn: document.getElementById("reset-btn"),
+        openRubricBtn: document.getElementById("open-rubric-btn"),
+        rubricOverlay: document.getElementById("rubric-overlay"),
+        closeRubricBtn: document.getElementById("close-rubric-btn"),
+        progCorrect: document.getElementById("prog-correct"),
+        progWrong: document.getElementById("prog-wrong"),
+        statsChips: document.getElementById("stats-chips"),
+        toggleSummaryBtn: document.getElementById("toggle-summary-btn"),
+        filterStrip: document.getElementById("filter-strip"),
+        viewMount: document.getElementById("view-mount"),
+        kbdHint: document.getElementById("kbd-hint"),
+        bottomBar: document.getElementById("bottom-bar"),
+        bbPrev: document.getElementById("bb-prev"),
+        bbNext: document.getElementById("bb-next"),
+        bbNextLabel: document.getElementById("bb-next-label"),
+        bbMap: document.getElementById("bb-map"),
+        bbMapLabel: document.getElementById("bb-map-label"),
+        mapOverlay: document.getElementById("map-overlay"),
+        closeMapBtn: document.getElementById("close-map-btn"),
+        mapSub: document.getElementById("map-sub"),
+        mapStats: document.getElementById("map-stats"),
+        mapFilters: document.getElementById("map-filters"),
+        mapGroups: document.getElementById("map-groups"),
+        mapFooterMeta: document.getElementById("map-footer-meta"),
+        mapResetBtn: document.getElementById("map-reset-btn"),
+        resetOverlay: document.getElementById("reset-overlay"),
+        closeResetBtn: document.getElementById("close-reset-btn"),
+        cancelResetBtn: document.getElementById("cancel-reset-btn"),
+        confirmResetBtn: document.getElementById("confirm-reset-btn"),
+        toast: document.getElementById("toast")
+      };
+
+      const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      const getQ = id => QUESTIONS.find(q => q.id === id);
+      const isWrong = q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer;
+      const getFiltered = (fid = state.filter) => {
+        if (["A", "B", "E"].includes(fid)) return QUESTIONS.filter(q => q.sec === fid);
+        if (fid === "unanswered") return QUESTIONS.filter(q => state.answers[q.id] === undefined);
+        if (fid === "wrong") return QUESTIONS.filter(isWrong);
+        if (fid === "flagged") return QUESTIONS.filter(q => !!state.flagged[q.id]);
+        return QUESTIONS;
+      };
+      const computeStats = list => {
+        let correct = 0, wrong = 0, flagged = 0, marks = 0, maxMarks = 0;
+        for (const q of list) {
+          maxMarks += q.marks;
+          if (state.answers[q.id] !== undefined) {
+            if (state.answers[q.id] === q.answer) { correct++; marks += q.marks; }
+            else wrong++;
+          }
+          if (state.flagged[q.id]) flagged++;
+        }
+        const answered = correct + wrong;
+        return { total: list.length, answered, unanswered: list.length - answered, correct, wrong, flagged, marks, maxMarks, acc: answered ? Math.round((correct / answered) * 100) : 0 };
+      };
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        const dark = state.theme === "dark";
+        els.themeIcon.innerHTML = dark ? ICONS.sun : ICONS.moon;
+        els.themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        els.themeMeta.setAttribute("content", dark ? "#0E0F12" : "#F5F5F7");
+      }
+      function showToast(msg) { els.toast.textContent = msg; els.toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2200); }
+
+      function renderHeaderAndToolbar() {
+        const all = computeStats(QUESTIONS);
+        const rail = computeStats(["A", "B", "E"].includes(state.filter) ? getFiltered(state.filter) : QUESTIONS);
+        els.progCorrect.style.width = `${rail.total ? (rail.correct / rail.total) * 100 : 0}%`;
+        els.progWrong.style.width = `${rail.total ? (rail.wrong / rail.total) * 100 : 0}%`;
+        els.mapBtnCount.textContent = `${all.marks}/50m`;
+        els.statsChips.innerHTML = `
+          <span class="stat-pill">${all.marks}/50 marks</span>
+          <span class="stat-pill correct"><span class="dot"></span>${all.correct}</span>
+          <span class="stat-pill wrong"><span class="dot"></span>${all.wrong}</span>
+        `;
+        els.toggleSummaryBtn.innerHTML = state.view === "summary" ? `${ICONS.chevLeft} Back` : `${ICONS.chart} Results`;
+        els.filterStrip.innerHTML = FILTERS.map(f => `
+          <button type="button" role="tab" aria-selected="${state.filter === f.id}"
+            class="chip${state.filter === f.id ? " active" : ""}${f.id === "E" ? " essay-chip" : ""}" data-filter="${f.id}">
+            <span>${esc(f.label)}</span><span class="chip-count tabular">${getFiltered(f.id).length}</span>
+          </button>
+        `).join("");
+        els.filterStrip.style.display = state.view === "summary" ? "none" : "flex";
+      }
+
+      function renderQuizView() {
+        const list = getFiltered();
+        if (!list.length) {
+          const msgs = { wrong: ["No mistakes so far", "Every answered question is right!"], flagged: ["No flagged questions", "Bookmark any question to revisit it."], unanswered: ["Full Mock Complete!", "Check your 50-mark score breakdown in Results."] };
+          const [t, d] = msgs[state.filter] || ["Empty filter", "Switch back to All questions."];
+          els.viewMount.innerHTML = `<section class="empty-card anim-fade"><div class="empty-icon">${ICONS.inbox}</div><h2 class="empty-title">${esc(t)}</h2><p class="empty-desc">${esc(d)}</p><button type="button" class="btn btn-primary" id="${state.filter === "unanswered" ? "empty-summary-btn" : "empty-all-btn"}">${state.filter === "unanswered" ? "View Results" : "Show All"}</button></section>`;
+          els.kbdHint.style.visibility = "hidden"; els.bottomBar.style.display = "none"; return;
+        }
+        if (!list.some(q => q.id === state.currentId)) state.currentId = list[0].id;
+        const idx = list.findIndex(q => q.id === state.currentId), q = list[idx];
+        const picked = state.answers[q.id], answered = picked !== undefined, flagged = !!state.flagged[q.id];
+        const anim = navDir === "next" ? "anim-next" : navDir === "prev" ? "anim-prev" : navDir === "fade" ? "anim-fade" : "";
+        navDir = null;
+
+        const optsHtml = q.options.map(o => {
+          let cls = "", ic = "";
+          if (answered) {
+            if (o.id === q.answer) { cls = " is-correct"; ic = `<span class="opt-status-icon">${ICONS.check}</span>`; }
+            else if (picked === o.id) { cls = " is-wrong"; ic = `<span class="opt-status-icon">${ICONS.x}</span>`; }
+            else cls = " is-dimmed";
+          }
+          return `<button type="button" class="opt-btn${cls}" data-opt="${o.id}" ${answered ? "disabled" : ""} aria-pressed="${picked === o.id}"><span class="opt-letter">${o.label}</span><span class="opt-content"><span class="opt-text">${esc(o.text)}</span></span>${ic}</button>`;
+        }).join("");
+
+        let fb = "";
+        if (answered) {
+          const ok = picked === q.answer, co = q.options.find(o => o.id === q.answer);
+          fb = `<div class="feedback ${ok ? "correct" : "wrong"}" role="status" aria-live="polite"><div class="feedback-icon">${ok ? ICONS.check : ICONS.x}</div><div class="feedback-body"><div class="feedback-title">${ok ? `Correct! (+${q.marks} ${q.marks === 1 ? "mark" : "marks"})` : `Incorrect — Answer is (${co.label}) ${esc(co.text)}`}</div><div class="feedback-reason"><strong>Model Answer:</strong> ${esc(q.reason)}</div><button type="button" class="change-answer-btn" id="clear-one-btn">Clear this answer</button></div></div>`;
+        }
+
+        els.viewMount.innerHTML = `
+          <article class="card ${anim}" aria-label="${esc(q.disp)}">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-num tabular">${esc(q.disp)}</span>
+                <span class="q-pos tabular">${idx + 1} / ${list.length}</span>
+                <span class="badge ${q.sec === "E" ? "badge-essay" : "badge-part"}">${esc(q.tag)}</span>
+                <span class="badge badge-marks tabular">${q.marks} ${q.marks === 1 ? "mark" : "marks"}</span>
+              </div>
+              <button type="button" class="flag-btn" id="flag-btn" aria-pressed="${flagged}" aria-label="Flag question">${ICONS.flag(flagged)}</button>
+            </div>
+            ${q.ctx ? CONTEXTS[q.ctx] : ""}
+            <h1 class="q-text">${esc(q.text)}</h1>
+            <div class="options" role="group">${optsHtml}</div>
+            ${fb}
+            <div class="card-nav">
+              <button type="button" class="btn" id="desk-prev" ${idx === 0 ? "disabled" : ""}>${ICONS.chevLeft} Previous</button>
+              <button type="button" class="btn btn-ghost tabular" id="desk-map">${ICONS.grid} ${idx + 1} / ${list.length}</button>
+              <button type="button" class="btn btn-primary" id="desk-next">${idx === list.length - 1 ? "View Results" : "Next"} ${ICONS.chevRight}</button>
+            </div>
+          </article>
+        `;
+        els.kbdHint.style.visibility = "visible";
+        els.bottomBar.style.display = "";
+        els.bbPrev.disabled = idx === 0;
+        els.bbMapLabel.textContent = `${idx + 1} / ${list.length}`;
+        els.bbNextLabel.textContent = idx === list.length - 1 ? "Results" : "Next";
+      }
+
+      function renderSummaryView() {
+        const all = computeStats(QUESTIONS), sA = computeStats(getFiltered("A")), sB = computeStats(getFiltered("B")), sE = computeStats(getFiltered("E"));
+        const r = 64, circ = 2 * Math.PI * r, pct = Math.round((all.marks / 50) * 100);
+        const rc = pct >= 80 ? "var(--success-solid)" : pct >= 50 ? "var(--teal)" : all.answered ? "var(--danger-solid)" : "var(--border-strong)";
+        const rows = QUESTIONS.map(q => {
+          const p = state.answers[q.id], ok = p !== undefined && p === q.answer, bad = p !== undefined && p !== q.answer;
+          const po = q.options.find(o => o.id === p), co = q.options.find(o => o.id === q.answer);
+          const st = ok ? `Correct (+${q.marks}m)` : bad ? `You: (${po.label}) · Key: (${co.label})` : `Not answered (${q.marks}m)`;
+          return `<button type="button" class="review-item" data-jump="${q.id}"><span class="rev-badge tabular ${ok ? "correct" : bad ? "wrong" : ""}">${esc(q.disp)}</span><span class="rev-body"><div class="rev-q">${esc(q.text)}</div><div class="rev-meta"><span>${esc(st)}</span><span>· ${esc(q.tag)}</span></div></span></button>`;
+        }).join("");
+        els.viewMount.innerHTML = `
+          <section class="summary-card anim-fade">
+            <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 152 152"><circle class="ring-track" cx="76" cy="76" r="${r}"/><circle class="ring-fill" cx="76" cy="76" r="${r}" style="stroke:${rc};stroke-dasharray:${circ};stroke-dashoffset:${circ - (pct / 100) * circ}"/></svg><div class="ring-center tabular"><span class="ring-pct">${all.marks}/50</span><span class="ring-label">${pct}% Marks</span></div></div>
+            <h1 class="summary-title">${all.answered ? (pct >= 85 ? "Exam Ready!" : pct >= 60 ? "Strong Progress" : "Keep Practicing") : "50-Mark Mock Blueprint"}</h1>
+            <p class="summary-sub">Sec A (15m) + Sec B (15m) + Sections C &amp; D Essays (20m)</p>
+            <div class="summary-grid tabular">
+              <div class="sum-stat"><div class="sum-stat-label">Answered</div><div class="sum-stat-val">${all.answered}/${all.total}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Correct</div><div class="sum-stat-val correct">${all.correct}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Wrong</div><div class="sum-stat-val wrong">${all.wrong}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Flagged</div><div class="sum-stat-val">${all.flagged}</div></div>
+            </div>
+            <div class="scope-compare tabular">
+              <div class="scope-row"><div><div class="scope-row-title">Sec A · Lecs 1–5</div><div class="scope-row-sub">${sA.answered}/15 done</div></div><div class="scope-row-score" style="color:var(--accent)">${sA.marks}/15</div></div>
+              <div class="scope-row"><div><div class="scope-row-title">Sec B · Lecs 6–8</div><div class="scope-row-sub">${sB.answered}/15 done</div></div><div class="scope-row-score" style="color:var(--teal)">${sB.marks}/15</div></div>
+              <div class="scope-row"><div><div class="scope-row-title">Essays C &amp; D</div><div class="scope-row-sub">${sE.answered}/10 done</div></div><div class="scope-row-score" style="color:var(--essay-text)">${sE.marks}/20</div></div>
+            </div>
+            <div class="summary-actions">
+              ${all.wrong ? `<button type="button" class="btn btn-primary" id="sum-review-wrong">Review Wrong (${all.wrong})</button>` : ""}
+              ${all.flagged ? `<button type="button" class="btn" id="sum-review-flagged">Review Flagged (${all.flagged})</button>` : ""}
+              ${all.unanswered ? `<button type="button" class="btn ${all.wrong ? "" : "btn-primary"}" id="sum-continue">Continue (${all.unanswered})</button>` : ""}
+              <button type="button" class="btn" id="sum-reset">Reset &amp; Retake</button>
+            </div>
+          </section>
+          <section class="review-list-card"><div class="review-list-header"><h3>All 40 Items (50 Marks)</h3><span class="badge badge-part">Tap to jump</span></div><div>${rows}</div></section>
+        `;
+        els.kbdHint.style.visibility = "hidden"; els.bottomBar.style.display = "none";
+      }
+
+      function renderNavigatorGrid() {
+        const all = computeStats(QUESTIONS);
+        els.mapSub.textContent = `${all.answered} of ${all.total} answered · ${all.marks} / 50 marks`;
+        els.mapFooterMeta.textContent = `${all.answered} answered · ${all.unanswered} left`;
+        els.mapStats.innerHTML = `
+          <button type="button" class="map-stat correct${mapFilter === "correct" ? " active" : ""}" data-map-filter="${mapFilter === "correct" ? "all" : "correct"}"><span class="map-stat-num">✓${all.correct}</span><span class="map-stat-lbl">Correct</span></button>
+          <button type="button" class="map-stat wrong${mapFilter === "wrong" ? " active" : ""}" data-map-filter="${mapFilter === "wrong" ? "all" : "wrong"}"><span class="map-stat-num">✗${all.wrong}</span><span class="map-stat-lbl">Wrong</span></button>
+          <button type="button" class="map-stat left${mapFilter === "unanswered" ? " active" : ""}" data-map-filter="${mapFilter === "unanswered" ? "all" : "unanswered"}"><span class="map-stat-num">${all.unanswered}</span><span class="map-stat-lbl">Left</span></button>
+        `;
+        const mfDefs = [{ id: "all", label: `All (${all.total})` }, { id: "correct", label: `Correct (${all.correct})` }, { id: "wrong", label: `Wrong (${all.wrong})` }, { id: "unanswered", label: `Left (${all.unanswered})` }, { id: "flagged", label: `Flagged (${all.flagged})` }];
+        els.mapFilters.innerHTML = mfDefs.map(f => `<button type="button" class="map-chip tabular${mapFilter === f.id ? " active" : ""}" data-map-filter="${f.id}">${esc(f.label)}</button>`).join("");
+        const match = q => {
+          const p = state.answers[q.id];
+          if (mapFilter === "correct") return p !== undefined && p === q.answer;
+          if (mapFilter === "wrong") return p !== undefined && p !== q.answer;
+          if (mapFilter === "unanswered") return p === undefined;
+          if (mapFilter === "flagged") return !!state.flagged[q.id];
+          return true;
+        };
+        const tile = q => {
+          const p = state.answers[q.id], cls = ["q-tile", "tabular"];
+          if (q.sec === "E") cls.push("is-essay");
+          let sym = "·";
+          if (p !== undefined) { if (p === q.answer) { cls.push("is-correct"); sym = "✓"; } else { cls.push("is-wrong"); sym = "✗"; } }
+          if (q.id === state.currentId && state.view === "quiz") cls.push("is-current");
+          return `<button type="button" class="${cls.join(" ")}" data-jump="${q.id}"><span>${esc(q.disp)}</span><span class="tile-status">${sym}</span>${state.flagged[q.id] ? `<span class="tile-flag"></span>` : ""}</button>`;
+        };
+        const sections = [
+          ["Section A — Lecs 1–5 (15 Marks)", QUESTIONS.filter(q => q.sec === "A" && match(q))],
+          ["Section B — Lecs 6–8 (15 Marks)", QUESTIONS.filter(q => q.sec === "B" && match(q))],
+          ["Sections C & D — Essays as MCQ (20 Marks)", QUESTIONS.filter(q => q.sec === "E" && match(q))]
+        ].filter(([, arr]) => arr.length);
+        if (!sections.length) { els.mapGroups.innerHTML = `<div class="map-empty"><div>No matching questions.</div><button type="button" data-map-filter="all">Show all 40 items</button></div>`; return; }
+        els.mapGroups.innerHTML = sections.map(([lbl, arr]) => `<div class="nav-group-label"><span>${lbl}</span><span>${arr.length}</span></div><div class="q-grid">${arr.map(tile).join("")}</div>`).join("");
+      }
+
+      function render() { applyTheme(); renderHeaderAndToolbar(); if (state.view === "summary") renderSummaryView(); else renderQuizView(); if (els.mapOverlay.classList.contains("open")) renderNavigatorGrid(); }
+      function selectOpt(optId) { const q = getQ(state.currentId); if (!q || state.answers[q.id] !== undefined) return; state.answers[q.id] = optId; saveState(); render(); }
+      function step(d) {
+        const list = getFiltered(); if (!list.length) return;
+        const i = list.findIndex(q => q.id === state.currentId); if (i === -1) return;
+        if (d > 0 && i === list.length - 1) { state.view = "summary"; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+        const n = Math.max(0, Math.min(list.length - 1, i + d)); if (n === i) return;
+        state.currentId = list[n].id; navDir = d > 0 ? "next" : "prev"; saveState(); render(); if (window.scrollY > 90) window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function jump(id) { if (!getFiltered().some(q => q.id === id)) state.filter = "all"; state.currentId = id; state.view = "quiz"; navDir = "fade"; saveState(); closeOv(els.mapOverlay); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      function setFilter(fid) { state.filter = fid; state.view = "quiz"; const l = getFiltered(fid); if (l.length && !l.some(q => q.id === state.currentId)) state.currentId = l[0].id; navDir = "fade"; saveState(); render(); }
+      function openOv(el, sel) { lastFocused = document.activeElement; el.hidden = false; void el.offsetWidth; requestAnimationFrame(() => { el.classList.add("open"); const t = sel ? el.querySelector(sel) : null; if (t) t.focus(); }); }
+      function closeOv(el) { if (!el.classList.contains("open")) return; el.classList.remove("open"); setTimeout(() => { if (!el.classList.contains("open")) el.hidden = true; }, 220); if (lastFocused && lastFocused.focus) { lastFocused.focus(); lastFocused = null; } }
+      function resetAll() { const t = state.theme; state = getDefaultState(); state.theme = t; mapFilter = "all"; resetFromMap = false; navDir = "fade"; saveState(); closeOv(els.resetOverlay); closeOv(els.mapOverlay); render(); window.scrollTo({ top: 0, behavior: "smooth" }); showToast("Mock exam reset — starting from A1"); }
+      function cancelReset() { closeOv(els.resetOverlay); if (resetFromMap) { resetFromMap = false; renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); } }
+
+      els.themeBtn.addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveSharedTheme(state.theme); saveState(); applyTheme(); });
+      els.homeBtn.addEventListener("click", () => { state.view = "quiz"; navDir = "fade"; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      els.toggleSummaryBtn.addEventListener("click", () => { state.view = state.view === "summary" ? "quiz" : "summary"; navDir = "fade"; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      els.openRubricBtn.addEventListener("click", () => openOv(els.rubricOverlay, "#close-rubric-btn"));
+      els.closeRubricBtn.addEventListener("click", () => closeOv(els.rubricOverlay));
+      els.rubricOverlay.addEventListener("click", e => { if (e.target === els.rubricOverlay) closeOv(els.rubricOverlay); });
+      els.openMapBtn.addEventListener("click", () => { renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); });
+      els.bbMap.addEventListener("click", () => { renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); });
+      els.closeMapBtn.addEventListener("click", () => closeOv(els.mapOverlay));
+      els.mapOverlay.addEventListener("click", e => {
+        if (e.target === els.mapOverlay) { closeOv(els.mapOverlay); return; }
+        const mf = e.target.closest("[data-map-filter]"); if (mf) { mapFilter = mf.dataset.mapFilter; renderNavigatorGrid(); return; }
+        const tile = e.target.closest("[data-jump]"); if (tile) jump(Number(tile.dataset.jump));
+      });
+      els.resetBtn.addEventListener("click", () => { resetFromMap = false; openOv(els.resetOverlay, "#cancel-reset-btn"); });
+      els.mapResetBtn.addEventListener("click", () => { resetFromMap = true; closeOv(els.mapOverlay); openOv(els.resetOverlay, "#cancel-reset-btn"); });
+      els.closeResetBtn.addEventListener("click", cancelReset);
+      els.cancelResetBtn.addEventListener("click", cancelReset);
+      els.resetOverlay.addEventListener("click", e => { if (e.target === els.resetOverlay) cancelReset(); });
+      els.confirmResetBtn.addEventListener("click", resetAll);
+      els.bbPrev.addEventListener("click", () => step(-1));
+      els.bbNext.addEventListener("click", () => step(1));
+      els.filterStrip.addEventListener("click", e => { const c = e.target.closest("[data-filter]"); if (c) setFilter(c.dataset.filter); });
+      els.viewMount.addEventListener("click", e => {
+        const ob = e.target.closest("[data-opt]"); if (ob) { selectOpt(ob.dataset.opt); return; }
+        const jb = e.target.closest("[data-jump]"); if (jb) { jump(Number(jb.dataset.jump)); return; }
+        if (e.target.closest("#flag-btn")) { const q = getQ(state.currentId); if (q) { if (state.flagged[q.id]) { delete state.flagged[q.id]; showToast(`Removed flag from ${q.disp}`); } else { state.flagged[q.id] = true; showToast(`Flagged ${q.disp}`); } saveState(); render(); } return; }
+        if (e.target.closest("#clear-one-btn")) { const q = getQ(state.currentId); if (q) { delete state.answers[q.id]; saveState(); render(); showToast(`Cleared ${q.disp}`); } return; }
+        if (e.target.closest("#desk-prev")) { step(-1); return; }
+        if (e.target.closest("#desk-next")) { step(1); return; }
+        if (e.target.closest("#desk-map")) { renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); return; }
+        if (e.target.closest("#empty-all-btn")) { setFilter("all"); return; }
+        if (e.target.closest("#empty-summary-btn")) { state.view = "summary"; saveState(); render(); return; }
+        if (e.target.closest("#sum-review-wrong")) { setFilter("wrong"); return; }
+        if (e.target.closest("#sum-review-flagged")) { setFilter("flagged"); return; }
+        if (e.target.closest("#sum-continue")) { setFilter("unanswered"); return; }
+        if (e.target.closest("#sum-reset")) { resetFromMap = false; openOv(els.resetOverlay, "#cancel-reset-btn"); }
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (els.resetOverlay.classList.contains("open")) cancelReset();
+          else if (els.mapOverlay.classList.contains("open")) closeOv(els.mapOverlay);
+          else if (els.rubricOverlay.classList.contains("open")) closeOv(els.rubricOverlay);
+          return;
+        }
+        if (els.resetOverlay.classList.contains("open") || els.mapOverlay.classList.contains("open") || els.rubricOverlay.classList.contains("open")) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key.toLowerCase();
+        if (k === "g" || k === "m") { e.preventDefault(); renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); return; }
+        if (k === "r") { e.preventDefault(); openOv(els.rubricOverlay, "#close-rubric-btn"); return; }
+        if (state.view !== "quiz") return;
+        if (e.key === "ArrowRight") { e.preventDefault(); step(1); return; }
+        if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); return; }
+        if (k === "f") { e.preventDefault(); document.getElementById("flag-btn")?.click(); return; }
+        const q = getQ(state.currentId); if (!q) return;
+        if (e.key === "Enter" && state.answers[q.id] !== undefined && document.activeElement === document.body) { e.preventDefault(); step(1); return; }
+        if (state.answers[q.id] !== undefined) return;
+        const ni = ["1", "2", "3", "4"].indexOf(k);
+        if (ni !== -1 && q.options[ni]) { e.preventDefault(); selectOpt(q.options[ni].id); return; }
+        if (["a", "b", "c", "d"].includes(k)) { const m = q.options.find(o => o.id === k); if (m) { e.preventDefault(); selectOpt(m.id); } }
+      });
+
+      let ts = null;
+      els.viewMount.addEventListener("touchstart", e => { if (state.view === "quiz" && e.touches.length === 1) ts = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }; }, { passive: true });
+      els.viewMount.addEventListener("touchend", e => {
+        if (!ts || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - ts.x, dy = e.changedTouches[0].clientY - ts.y, dt = Date.now() - ts.t; ts = null;
+        if (dt > 550 || Math.abs(dx) < 64 || Math.abs(dy) > Math.abs(dx) * 0.65) return;
+        step(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

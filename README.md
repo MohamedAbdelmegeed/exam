@@ -1,21 +1,23 @@
-# Database Security — Interactive Practice Exams
+# COM104 · Data Analysis & Algorithms — Interactive Exam Prep
 
-Self-contained, mobile-friendly interactive exam web app for **Database Security (DSC 303 — Fall 2025, Dr. Mohamed Attia)**, ready to deploy as a static site on Vercel.
+Self-contained, mobile-friendly interactive exam prep web app for **COM104 · Data Analysis & Algorithms**, ready to deploy as a static site on Vercel.
 
-## Included Exams
+## Included Pages
 
-- **`index.html` — Fall 2025 Final Exam (Model B):** 50 questions (42 in-scope + 8 out-of-scope tagged in red), including `Figure 1` SQL context for Q15–Q20 and Part B True/False (`A` / `E`).
-- **`trial-exam-2.html` — Final Trial Exam 2 (Model B):** 66 questions — 50 MCQs + 16 Essay-as-MCQ questions covering Multilevel Integrity, Bell-LaPadula query analysis, `SafeETL_EmployeeReport` SQL blanks, and 3-step K-Safe (`k = 4`) SQL blanks.
-- **`mistakes-retest.html` — My 32 Mistakes Blank Re-Test:** 32 targeted questions (22 from Lectures 1–10 + 10 from Fall 2025 Final), complete with SQL context blocks, FD closure notes, tracker attack sets, and source badges.
-- **`duas.html` — أدعية المذاكرة والامتحان:** 14 Arabic study & exam supplications (RTL) with All / One-by-One reading modes, font size controls (`A-` / `A+`), copy & check-off progress tracking, and a closing reminder to read Surah Yaseen.
+- **`index.html` — Lecs 1–3 Refresh + Prob / Time-Series Gap (30 MCQs):** 30 scenario MCQs covering Lec 1 & Stats Intro (`Q1–Q5`), Lec 2 (`Q6–Q16`), Lec 3 (`Q17–Q23`), and the ★ Hidden Exam Gap Pack (`Q24–Q30`), plus a pop-up **Refresh Sheet** containing every slide typo fix and the 10-row Gap Pack table.
+- **`mock-exam.html` — Full Mock Final Exam (Exact 50-Mark Blueprint):** 40 interactive items totaling **50 marks**:
+  - **Section A** — 15 MCQs from Lectures 1–5 (15 marks)
+  - **Section B** — 15 MCQs from Lectures 6–8 (15 marks)
+  - **Sections C & D** — 20-mark Essay questions converted to 10 interactive MCQs (`Q1a` TF-IDF, `Q1b` Confusion Matrix & Metrics, `Q2` Filter vs. Wrapper & PCA vs. ICA vs. Autoencoders), plus a pop-up **Essay Rubric & Model Answers** sheet.
+- **`duas.html` — أدعية المذاكرة والامتحان:** 14 Arabic study & exam supplications (RTL) with All / One-by-One reading modes, font size controls (`A-` / `A+`), copy & check-off tracking, and a closing reminder to read Surah Yaseen.
 
 ## Features
 
-- Question-by-question instant grading with model answer explanations
+- Question-by-question instant grading with short reasons / model answers
 - No timer — self-paced practice
-- Upgraded **Question Navigator** with tappable **Correct (`✓`) / Wrong (`✗`) / Left** summary cards, status filters, and a built-in **Reset All** button
-- Persistent progress per exam (`localStorage`) + synced Dark/Light mode
-- Mobile-first thumb-zone navigation, swipe support, and desktop keyboard shortcuts (`A–E` / `1–4`, `←` / `→`, `F`, `G`)
+- Upgraded **Question Navigator** with tappable **Correct (`✓`) / Wrong (`✗`) / Left** cards, filters, and built-in **Reset All**
+- Independent `localStorage` auto-save per page + synced Dark/Light mode
+- Mobile-first thumb-zone navigation, swipe support, and desktop keyboard shortcuts (`A–D` / `1–4`, `←`/`→`, `F`, `G`, `R`)
 
 ## Deploy on Vercel
 

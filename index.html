@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#F5F5F7" id="theme-color-meta" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Database Security — Fall 2025 Final Exam (Model B)</title>
+  <title>COM104 Data Analysis — Lecs 1–3 Refresh + 30 MCQs</title>
   <style>
     :root {
       --bg: #F5F5F7;
       --bg-elevated: #FFFFFF;
       --bg-subtle: #EFEFF4;
-      --bg-glass: rgba(245, 245, 247, 0.78);
+      --bg-glass: rgba(245, 245, 247, 0.80);
       --border: rgba(0, 0, 0, 0.08);
       --border-strong: rgba(0, 0, 0, 0.14);
       --text: #1D1D1F;
@@ -22,11 +22,10 @@
       --accent: #0071E3;
       --accent-hover: #0066CC;
       --accent-soft: rgba(0, 113, 227, 0.10);
-      --accent-ring: rgba(0, 113, 227, 0.35);
 
       --success: #15803D;
       --success-solid: #16A34A;
-      --success-soft: rgba(22, 163, 74, 0.10);
+      --success-soft: rgba(22, 163, 74, 0.11);
       --success-border: rgba(22, 163, 74, 0.42);
 
       --danger: #B91C1C;
@@ -39,19 +38,9 @@
       --warn-soft: rgba(217, 119, 6, 0.12);
       --warn-border: rgba(217, 119, 6, 0.38);
 
-      --oos-bg: rgba(220, 38, 38, 0.07);
-      --oos-border: rgba(220, 38, 38, 0.24);
-      --oos-text: #991B1B;
-
-      --code-bg: #16181D;
-      --code-border: rgba(255, 255, 255, 0.08);
-      --code-header: #1E2128;
-      --code-text: #E5E7EB;
-      --code-muted: #8B92A0;
-      --code-kw: #7CC4FA;
-      --code-obj: #FDE68A;
-      --code-str: #86EFAC;
-      --code-fn: #C4B5FD;
+      --gap-bg: rgba(190, 18, 60, 0.08);
+      --gap-border: rgba(190, 18, 60, 0.25);
+      --gap-text: #9F1239;
 
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.02);
       --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -68,7 +57,7 @@
       --bg: #0E0F12;
       --bg-elevated: #16181D;
       --bg-subtle: #1F2229;
-      --bg-glass: rgba(14, 15, 18, 0.78);
+      --bg-glass: rgba(14, 15, 18, 0.80);
       --border: rgba(255, 255, 255, 0.09);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #F5F5F7;
@@ -78,16 +67,15 @@
       --accent: #2997FF;
       --accent-hover: #40A3FF;
       --accent-soft: rgba(41, 151, 255, 0.14);
-      --accent-ring: rgba(41, 151, 255, 0.45);
 
       --success: #4ADE80;
       --success-solid: #22C55E;
-      --success-soft: rgba(34, 197, 94, 0.13);
+      --success-soft: rgba(34, 197, 94, 0.14);
       --success-border: rgba(74, 222, 128, 0.42);
 
       --danger: #F87171;
       --danger-solid: #EF4444;
-      --danger-soft: rgba(239, 68, 68, 0.13);
+      --danger-soft: rgba(239, 68, 68, 0.14);
       --danger-border: rgba(248, 113, 113, 0.42);
 
       --warn: #FBBF24;
@@ -95,1780 +83,391 @@
       --warn-soft: rgba(245, 158, 11, 0.14);
       --warn-border: rgba(251, 191, 36, 0.38);
 
-      --oos-bg: rgba(239, 68, 68, 0.10);
-      --oos-border: rgba(248, 113, 113, 0.30);
-      --oos-text: #FCA5A5;
-
-      --code-bg: #0B0C0F;
-      --code-border: rgba(255, 255, 255, 0.10);
-      --code-header: #14161B;
+      --gap-bg: rgba(244, 63, 94, 0.14);
+      --gap-border: rgba(251, 113, 133, 0.32);
+      --gap-text: #FDA4AF;
 
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
       --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.04);
       --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Inter, system-ui, sans-serif;
-      font-size: 16px;
-      line-height: 1.5;
-      color: var(--text);
-      background-color: var(--bg);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      font-size: 16px; line-height: 1.5; color: var(--text); background-color: var(--bg);
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     }
 
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      background-color: var(--bg);
-      color: var(--text);
-      overflow-x: clip;
-      transition: background-color 200ms ease, color 200ms ease;
-    }
+    body { margin: 0; min-height: 100dvh; background-color: var(--bg); color: var(--text); overflow-x: clip; transition: background-color 200ms ease, color 200ms ease; }
+    button, a { font-family: inherit; font-size: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
 
-    button {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-      cursor: pointer;
-    }
-
-    button:focus-visible,
-    a:focus-visible,
-    [tabindex]:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* ==================== HEADER ==================== */
+    /* HEADER */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       background: var(--bg-glass);
       backdrop-filter: saturate(180%) blur(18px);
       -webkit-backdrop-filter: saturate(180%) blur(18px);
       border-bottom: 1px solid var(--border);
     }
-
-    .topbar-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      height: var(--header-h);
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      background: none;
-      border: 0;
-      padding: 4px 0;
-      text-align: left;
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-    }
-
-    .brand-text {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .brand-title {
-      font-size: 14px;
-      font-weight: 650;
-      letter-spacing: -0.015em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .topbar-inner { max-width: 920px; margin: 0 auto; height: var(--header-h); padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; background: none; border: 0; padding: 4px 0; text-align: left; }
+    .brand-icon { width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+    .brand-text { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-title { font-size: 14px; font-weight: 650; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .icon-btn {
-      min-width: 40px;
-      min-height: 40px;
-      padding: 0 10px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 550;
-      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      min-width: 40px; min-height: 40px; padding: 0 10px; border-radius: 12px;
+      border: 1px solid transparent; background: transparent; color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 13px; font-weight: 550; transition: background-color 150ms ease, color 150ms ease;
     }
+    .icon-btn:hover { background: var(--bg-subtle); color: var(--text); }
+    .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+    .icon-btn .btn-label { display: none; }
 
-    .icon-btn:hover {
-      background: var(--bg-subtle);
-      color: var(--text);
-    }
+    .progress-rail { position: relative; height: 3px; width: 100%; background: var(--border); overflow: hidden; display: flex; }
+    .progress-seg { height: 100%; transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .progress-seg.correct { background: var(--success-solid); }
+    .progress-seg.wrong { background: var(--danger-solid); }
 
-    .icon-btn.danger:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
+    /* MAIN */
+    .container { max-width: 780px; margin: 0 auto; padding: 16px 16px calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 28px); }
 
-    .icon-btn .btn-label {
-      display: none;
-    }
-
-    /* Progress rail along bottom of sticky header */
-    .progress-rail {
-      position: relative;
-      height: 3px;
-      width: 100%;
-      background: var(--border);
-      overflow: hidden;
-      display: flex;
-    }
-
-    .progress-seg {
-      height: 100%;
-      transform-origin: left center;
-      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .progress-seg.correct {
-      background: var(--success-solid);
-    }
-
-    .progress-seg.wrong {
-      background: var(--danger-solid);
-    }
-
-    /* ==================== MAIN ==================== */
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 16px 16px calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 28px);
-    }
-
-    /* Exam Switcher (links all 4 pages) */
-    .exam-switcher {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 4px;
-      margin-bottom: 16px;
-      border-radius: 14px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-    }
-
+    /* 3-Tab Switcher */
+    .exam-switcher { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-bottom: 16px; border-radius: 14px; background: var(--bg-subtle); border: 1px solid var(--border); }
     .exam-tab {
-      min-height: 42px;
-      padding: 5px 4px;
-      border-radius: 10px;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1px;
-      font-size: 11.5px;
-      font-weight: 600;
-      line-height: 1.15;
-      color: var(--text-muted);
+      min-height: 42px; padding: 5px 6px; border-radius: 10px; text-decoration: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      font-size: 12px; font-weight: 600; line-height: 1.15; color: var(--text-muted); text-align: center;
       transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
-      text-align: center;
     }
-
-    .exam-tab .tab-count { font-size: 10px; opacity: 0.78; font-weight: 550; }
+    .exam-tab .tab-count { font-size: 10.5px; opacity: 0.78; font-weight: 550; }
     .exam-tab:hover { color: var(--text); }
+    .exam-tab.active { background: var(--bg-elevated); color: var(--text); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
 
-    .exam-tab.active {
-      background: var(--bg-elevated);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
-    }
-
-    /* Stats & Filter Strip */
-    .toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .stats-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .score-chips {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    /* Toolbar */
+    .toolbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .stats-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .score-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      font-weight: 550;
-      color: var(--text-secondary);
-      box-shadow: var(--shadow-sm);
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+      border-radius: var(--radius-pill); background: var(--bg-elevated); border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 550; color: var(--text-secondary); box-shadow: var(--shadow-sm);
     }
-
-    .stat-pill .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-    }
-
+    .stat-pill .dot { width: 7px; height: 7px; border-radius: 50%; }
     .stat-pill.correct { color: var(--success); }
     .stat-pill.correct .dot { background: var(--success-solid); }
     .stat-pill.wrong { color: var(--danger); }
     .stat-pill.wrong .dot { background: var(--danger-solid); }
 
+    .row-links { display: flex; align-items: center; gap: 4px; }
     .results-link {
-      border: 0;
-      background: none;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 8px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 600;
+      padding: 6px 9px; border-radius: 10px; display: inline-flex; align-items: center; gap: 4px;
       transition: background-color 150ms ease;
     }
+    .results-link:hover { background: var(--accent-soft); }
+    .results-link.notes-link { color: var(--gap-text); background: var(--gap-bg); border: 1px solid var(--gap-border); }
 
-    .results-link:hover {
-      background: var(--accent-soft);
-    }
-
-    .filter-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .filter-strip::-webkit-scrollbar {
-      display: none;
-    }
-
+    .filter-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .filter-strip::-webkit-scrollbar { display: none; }
     .chip {
-      flex-shrink: 0;
-      min-height: 36px;
-      padding: 0 13px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 550;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      flex-shrink: 0; min-height: 36px; padding: 0 13px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-secondary);
+      font-size: 13px; font-weight: 550; display: inline-flex; align-items: center; gap: 6px;
       transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
     }
+    .chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip:active { transform: scale(0.97); }
+    .chip.active { background: var(--text); color: var(--bg-elevated); border-color: var(--text); }
+    .chip.active.gap-chip { background: #BE123C; border-color: #BE123C; color: #FFFFFF; }
+    .chip-count { font-size: 11.5px; font-weight: 600; opacity: 0.72; }
 
-    .chip:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .chip:active {
-      transform: scale(0.97);
-    }
-
-    .chip.active {
-      background: var(--text);
-      color: var(--bg-elevated);
-      border-color: var(--text);
-    }
-
-    .chip.active.oos-chip {
-      background: var(--danger-solid);
-      border-color: var(--danger-solid);
-      color: #FFFFFF;
-    }
-
-    .chip-count {
-      font-size: 11.5px;
-      font-weight: 600;
-      opacity: 0.72;
-    }
-
-    /* ==================== QUESTION CARD ==================== */
+    /* CARD */
     .card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-card);
-      padding: 20px;
-      transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-      touch-action: pan-y;
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card); padding: 20px; touch-action: pan-y;
     }
-
-    @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(14px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes slideInLeft {
-      from { opacity: 0; transform: translateX(-14px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInLeft  { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeUp       { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .anim-next { animation: slideInRight 220ms cubic-bezier(0.22, 1, 0.36, 1); }
     .anim-prev { animation: slideInLeft 220ms cubic-bezier(0.22, 1, 0.36, 1); }
     .anim-fade { animation: fadeUp 200ms cubic-bezier(0.22, 1, 0.36, 1); }
 
-    .q-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
+    .q-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .q-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 36px; }
+    .q-num { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 11px; border-radius: var(--radius-pill); }
+    .q-pos { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
 
-    .q-meta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      min-height: 36px;
-    }
-
-    .q-num {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: -0.01em;
-      background: var(--accent-soft);
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-    }
-
-    .q-pos {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      letter-spacing: 0.01em;
-    }
-
-    .badge-part {
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-    }
-
-    .badge-oos {
-      background: var(--oos-bg);
-      color: var(--oos-text);
-      border: 1px solid var(--oos-border);
-    }
+    .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: var(--radius-pill); }
+    .badge-part { background: var(--bg-subtle); color: var(--text-secondary); }
+    .badge-gap { background: var(--gap-bg); color: var(--gap-text); border: 1px solid var(--gap-border); }
 
     .flag-btn {
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      display: grid;
-      place-items: center;
-      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-muted);
+      display: grid; place-items: center; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .flag-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .flag-btn:active { transform: scale(0.94); }
+    .flag-btn[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+
+    .q-text { margin: 0 0 20px; font-size: clamp(1.04rem, 2.4vw, 1.22rem); font-weight: 600; line-height: 1.48; letter-spacing: -0.015em; color: var(--text); }
+    .q-text code, .opt-text code {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em;
+      background: var(--bg-subtle); padding: 1px 6px; border-radius: 6px; border: 1px solid var(--border);
     }
 
-    .flag-btn:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .flag-btn:active {
-      transform: scale(0.94);
-    }
-
-    .flag-btn[aria-pressed="true"] {
-      background: var(--warn-soft);
-      border-color: var(--warn-border);
-      color: var(--warn);
-    }
-
-    /* Out-of-Scope notice banner */
-    .oos-banner {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 11px 14px;
-      margin-bottom: 16px;
-      border-radius: var(--radius-inner);
-      background: var(--oos-bg);
-      border: 1px solid var(--oos-border);
-      color: var(--oos-text);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .oos-banner svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* SQL Figure 1 Block */
-    .figure-box {
-      margin-bottom: 18px;
-      border-radius: var(--radius-inner);
-      overflow: hidden;
-      background: var(--code-bg);
-      border: 1px solid var(--code-border);
-    }
-
-    .figure-header {
-      width: 100%;
-      background: var(--code-header);
-      border: 0;
-      border-bottom: 1px solid var(--code-border);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      color: var(--code-text);
-      font-size: 12.5px;
-      font-weight: 600;
-      text-align: left;
-    }
-
-    .figure-header .fig-sub {
-      color: var(--code-muted);
-      font-weight: 500;
-      margin-left: 6px;
-    }
-
-    .figure-header .chev {
-      color: var(--code-muted);
-      transition: transform 200ms ease;
-      display: inline-flex;
-    }
-
-    .figure-box[data-open="false"] .figure-header {
-      border-bottom-color: transparent;
-    }
-
-    .figure-box[data-open="false"] .figure-header .chev {
-      transform: rotate(-90deg);
-    }
-
-    .figure-box[data-open="false"] .figure-body {
-      display: none;
-    }
-
-    .figure-body {
-      margin: 0;
-      padding: 12px 0;
-      overflow-x: auto;
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 11.5px;
-      line-height: 1.6;
-      color: var(--code-text);
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
-    }
-
-    .sql-line {
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-      padding: 1px 12px;
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
-
-    .sql-line:hover {
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .sql-ln {
-      user-select: none;
-      width: 18px;
-      flex-shrink: 0;
-      color: var(--code-muted);
-      font-variant-numeric: tabular-nums;
-      opacity: 0.7;
-    }
-
-    .sql-code {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .tok-kw { color: var(--code-kw); font-weight: 600; }
-    .tok-obj { color: var(--code-obj); }
-    .tok-str { color: var(--code-str); }
-    .tok-fn { color: var(--code-fn); }
-
-    /* Question Prompt */
-    .q-text {
-      margin: 0 0 20px;
-      font-size: clamp(1.06rem, 2.5vw, 1.25rem);
-      font-weight: 600;
-      line-height: 1.45;
-      letter-spacing: -0.015em;
-      color: var(--text);
-    }
-
-    .q-text code,
-    .opt-text code,
-    .feedback-reason code {
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.9em;
-      background: var(--bg-subtle);
-      padding: 1px 6px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-
-    /* Options */
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .options.tf-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
+    .options { display: flex; flex-direction: column; gap: 10px; }
     .opt-btn {
-      width: 100%;
-      min-height: 54px;
-      padding: 13px 15px;
-      border-radius: var(--radius-inner);
-      border: 1.5px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: left;
-      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+      width: 100%; min-height: 54px; padding: 13px 15px; border-radius: var(--radius-inner);
+      border: 1.5px solid var(--border); background: var(--bg-elevated); color: var(--text);
+      display: flex; align-items: center; gap: 12px; text-align: left;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
     }
-
-    .opt-btn:not(:disabled):hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .opt-btn:not(:disabled):active {
-      transform: scale(0.988);
-    }
-
-    .opt-btn:disabled {
-      cursor: default;
-    }
-
+    .opt-btn:not(:disabled):hover { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn:not(:disabled):active { transform: scale(0.988); }
+    .opt-btn:disabled { cursor: default; }
     .opt-letter {
-      flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 9px;
+      background: var(--bg-subtle); color: var(--text-secondary); display: grid; place-items: center;
+      font-size: 13px; font-weight: 700; border: 1px solid var(--border);
     }
+    .opt-content { flex: 1; min-width: 0; }
+    .opt-text { font-size: 14.5px; font-weight: 500; line-height: 1.42; word-break: break-word; }
+    .opt-status-icon { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
 
-    .opt-content {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .opt-btn.is-correct { border-color: var(--success-border); background: var(--success-soft); }
+    .opt-btn.is-correct .opt-letter { background: var(--success-solid); border-color: var(--success-solid); color: #FFFFFF; }
+    .opt-btn.is-correct .opt-status-icon { color: var(--success); }
+    .opt-btn.is-wrong { border-color: var(--danger-border); background: var(--danger-soft); }
+    .opt-btn.is-wrong .opt-letter { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
+    .opt-btn.is-wrong .opt-status-icon { color: var(--danger); }
+    .opt-btn.is-dimmed { opacity: 0.56; }
 
-    .opt-text {
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .opt-note {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    .opt-status-icon {
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-    }
-
-    /* Answered states */
-    .opt-btn.is-correct {
-      border-color: var(--success-border);
-      background: var(--success-soft);
-    }
-
-    .opt-btn.is-correct .opt-letter {
-      background: var(--success-solid);
-      border-color: var(--success-solid);
-      color: #FFFFFF;
-    }
-
-    .opt-btn.is-correct .opt-status-icon {
-      color: var(--success);
-    }
-
-    .opt-btn.is-wrong {
-      border-color: var(--danger-border);
-      background: var(--danger-soft);
-    }
-
-    .opt-btn.is-wrong .opt-letter {
-      background: var(--danger-solid);
-      border-color: var(--danger-solid);
-      color: #FFFFFF;
-    }
-
-    .opt-btn.is-wrong .opt-status-icon {
-      color: var(--danger);
-    }
-
-    .opt-btn.is-dimmed {
-      opacity: 0.56;
-    }
-
-    .opt-btn.is-cropped .opt-text {
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    /* Instant Feedback Panel */
     .feedback {
-      margin-top: 18px;
-      padding: 15px 16px;
-      border-radius: var(--radius-inner);
-      border: 1px solid var(--border);
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
+      margin-top: 18px; padding: 15px 16px; border-radius: var(--radius-inner);
+      border: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-start;
       animation: fadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .feedback.correct {
-      background: var(--success-soft);
-      border-color: var(--success-border);
-    }
-
-    .feedback.wrong {
-      background: var(--danger-soft);
-      border-color: var(--danger-border);
-    }
-
-    .feedback-icon {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      margin-top: 1px;
-    }
-
-    .feedback.correct .feedback-icon {
-      background: var(--success-solid);
-      color: #FFFFFF;
-    }
-
-    .feedback.wrong .feedback-icon {
-      background: var(--danger-solid);
-      color: #FFFFFF;
-    }
-
-    .feedback-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .feedback-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
+    .feedback.correct { background: var(--success-soft); border-color: var(--success-border); }
+    .feedback.wrong { background: var(--danger-soft); border-color: var(--danger-border); }
+    .feedback-icon { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; }
+    .feedback.correct .feedback-icon { background: var(--success-solid); color: #FFFFFF; }
+    .feedback.wrong .feedback-icon { background: var(--danger-solid); color: #FFFFFF; }
+    .feedback-body { flex: 1; min-width: 0; }
+    .feedback-title { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
     .feedback.correct .feedback-title { color: var(--success); }
     .feedback.wrong .feedback-title { color: var(--danger); }
+    .feedback-reason { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
+    .change-answer-btn { margin-top: 8px; background: none; border: 0; padding: 0; font-size: 12px; font-weight: 600; color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
+    .change-answer-btn:hover { color: var(--text); }
 
-    .feedback-reason {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .feedback-extra {
-      margin-top: 6px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .change-answer-btn {
-      margin-top: 8px;
-      background: none;
-      border: 0;
-      padding: 0;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .change-answer-btn:hover {
-      color: var(--text);
-    }
-
-    /* Desktop Card Footer Navigation */
-    .card-nav {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-    }
-
+    .card-nav { display: none; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
     .btn {
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease, opacity 140ms ease;
+      min-height: 44px; padding: 0 18px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--text); font-size: 14px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
     }
+    .btn:not(:disabled):hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .btn:not(:disabled):active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn-primary:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-danger { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--bg-subtle); color: var(--text); }
 
-    .btn:not(:disabled):hover {
-      border-color: var(--border-strong);
-      background: var(--bg-elevated);
-    }
+    .kbd-hint { display: none; margin-top: 14px; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-muted); }
+    .kbd-hint kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; padding: 2px 6px; border-radius: 5px; background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-secondary); margin-right: 3px; }
 
-    .btn:not(:disabled):active {
-      transform: scale(0.97);
-    }
-
-    .btn:disabled {
-      opacity: 0.38;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:not(:disabled):hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-danger {
-      background: var(--danger-solid);
-      border-color: var(--danger-solid);
-      color: #FFFFFF;
-    }
-
-    .btn-danger:not(:disabled):hover {
-      filter: brightness(0.93);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border-color: transparent;
-      color: var(--text-secondary);
-    }
-
-    .btn-ghost:hover {
-      background: var(--bg-subtle);
-      color: var(--text);
-    }
-
-    /* Keyboard shortcut legend (desktop only) */
-    .kbd-hint {
-      display: none;
-      margin-top: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .kbd-hint kbd {
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 11px;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-secondary);
-      margin-right: 3px;
-    }
-
-    /* ==================== MOBILE BOTTOM BAR ==================== */
+    /* Bottom Bar */
     .bottom-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 35;
-      background: var(--bg-glass);
-      backdrop-filter: saturate(180%) blur(18px);
-      -webkit-backdrop-filter: saturate(180%) blur(18px);
-      border-top: 1px solid var(--border);
-      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      background: var(--bg-glass); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-top: 1px solid var(--border); padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     }
-
-    .bottom-bar-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .bottom-bar-inner { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
     .bb-btn {
-      min-height: 46px;
-      min-width: 46px;
-      padding: 0 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 120ms ease, background-color 140ms ease;
+      min-height: 46px; min-width: 46px; padding: 0 14px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text);
+      font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow-sm);
     }
+    .bb-btn:disabled { opacity: 0.35; }
+    .bb-btn.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .bb-grid-btn { min-height: 46px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: var(--shadow-sm); }
 
-    .bb-btn:not(:disabled):active {
-      transform: scale(0.96);
-    }
+    /* Empty & Summary */
+    .empty-card, .summary-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 32px 22px; text-align: center; margin-bottom: 16px; }
+    .empty-icon { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 16px; background: var(--bg-subtle); color: var(--text-muted); display: grid; place-items: center; }
+    .empty-title { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+    .empty-desc { margin: 0 0 20px; font-size: 14px; color: var(--text-muted); }
 
-    .bb-btn:disabled {
-      opacity: 0.35;
-    }
-
-    .bb-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .bb-grid-btn {
-      min-height: 46px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* ==================== EMPTY STATE ==================== */
-    .empty-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-card);
-      padding: 40px 24px;
-      text-align: center;
-    }
-
-    .empty-icon {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 14px;
-      border-radius: 16px;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      display: grid;
-      place-items: center;
-    }
-
-    .empty-title {
-      margin: 0 0 6px;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-
-    .empty-desc {
-      margin: 0 0 20px;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    /* ==================== SUMMARY VIEW ==================== */
-    .summary-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-card);
-      padding: 28px 22px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 148px;
-      height: 148px;
-      margin: 0 auto 16px;
-    }
-
-    .ring-svg {
-      width: 148px;
-      height: 148px;
-      transform: rotate(-90deg);
-    }
-
-    .ring-track {
-      fill: none;
-      stroke: var(--bg-subtle);
-      stroke-width: 11;
-    }
-
-    .ring-fill {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 11;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1), stroke 250ms ease;
-    }
-
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ring-pct {
-      font-size: 32px;
-      font-weight: 750;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-    }
-
-    .ring-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
-    .summary-title {
-      margin: 0 0 4px;
-      font-size: 22px;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-    }
-
-    .summary-sub {
-      margin: 0 0 22px;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-      text-align: left;
-    }
-
-    .sum-stat {
-      padding: 13px 14px;
-      border-radius: var(--radius-inner);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-    }
-
-    .sum-stat-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-      margin-bottom: 3px;
-    }
-
-    .sum-stat-val {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
+    .ring-wrap { position: relative; width: 148px; height: 148px; margin: 0 auto 16px; }
+    .ring-svg { width: 148px; height: 148px; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--bg-subtle); stroke-width: 11; }
+    .ring-fill { fill: none; stroke: var(--accent); stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-pct { font-size: 32px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; }
+    .ring-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+    .summary-title { margin: 0 0 4px; font-size: 22px; font-weight: 750; }
+    .summary-sub { margin: 0 0 22px; font-size: 14px; color: var(--text-muted); }
+    .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; text-align: left; }
+    .sum-stat { padding: 13px 14px; border-radius: var(--radius-inner); background: var(--bg-subtle); border: 1px solid var(--border); }
+    .sum-stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-bottom: 3px; }
+    .sum-stat-val { font-size: 20px; font-weight: 700; }
     .sum-stat-val.correct { color: var(--success); }
     .sum-stat-val.wrong { color: var(--danger); }
+    .scope-compare { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 22px; text-align: left; }
+    .scope-row { padding: 12px 14px; border-radius: var(--radius-inner); border: 1px solid var(--border); background: var(--bg-elevated); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .scope-row-title { font-size: 13.5px; font-weight: 600; }
+    .scope-row-sub { font-size: 12px; color: var(--text-muted); }
+    .scope-row-score { font-size: 15px; font-weight: 700; white-space: nowrap; }
+    .summary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
-    .scope-compare {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 22px;
-      text-align: left;
-    }
-
-    .scope-row {
-      padding: 12px 14px;
-      border-radius: var(--radius-inner);
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .scope-row-title {
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-
-    .scope-row-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .scope-row-score {
-      font-size: 15px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .summary-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .review-list-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-    }
-
-    .review-list-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .review-list-header h3 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .review-item {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid var(--border);
-      padding: 13px 18px;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      text-align: left;
-      transition: background-color 140ms ease;
-    }
-
-    .review-item:last-child {
-      border-bottom: 0;
-    }
-
-    .review-item:hover {
-      background: var(--bg-subtle);
-    }
-
-    .rev-badge {
-      flex-shrink: 0;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-    }
-
+    .review-list-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; }
+    .review-list-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .review-list-header h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .review-item { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--border); padding: 13px 18px; display: flex; align-items: flex-start; gap: 12px; text-align: left; transition: background-color 140ms ease; }
+    .review-item:last-child { border-bottom: 0; }
+    .review-item:hover { background: var(--bg-subtle); }
+    .rev-badge { flex-shrink: 0; width: 38px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--bg-subtle); color: var(--text-muted); }
     .rev-badge.correct { background: var(--success-soft); color: var(--success); }
     .rev-badge.wrong { background: var(--danger-soft); color: var(--danger); }
+    .rev-body { flex: 1; min-width: 0; }
+    .rev-q { font-size: 13.5px; font-weight: 550; color: var(--text); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rev-meta { margin-top: 3px; font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .rev-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .rev-q {
-      font-size: 13.5px;
-      font-weight: 550;
-      color: var(--text);
-      line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .rev-meta {
-      margin-top: 3px;
-      font-size: 12px;
-      color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .rev-oos {
-      color: var(--oos-text);
-      font-weight: 600;
-    }
-
-    /* ==================== SHEETS / MODALS ==================== */
+    /* SHEETS / MODALS */
     .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.48);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 200ms ease;
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 200ms ease;
     }
-
-    .overlay[hidden] {
-      display: none;
-    }
-
-    html[data-theme="dark"] .overlay {
-      background: rgba(0, 0, 0, 0.66);
-    }
-
-    .overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .overlay[hidden] { display: none; }
+    html[data-theme="dark"] .overlay { background: rgba(0, 0, 0, 0.66); }
+    .overlay.open { opacity: 1; pointer-events: auto; }
 
     .sheet {
-      width: 100%;
-      max-width: 620px;
-      max-height: 86dvh;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 26px 26px 0 0;
-      box-shadow: var(--shadow-modal);
-      display: flex;
-      flex-direction: column;
-      transform: translateY(28px);
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-      padding-bottom: env(safe-area-inset-bottom);
+      width: 100%; max-width: 680px; max-height: 88dvh; background: var(--bg-elevated);
+      border: 1px solid var(--border); border-radius: 26px 26px 0 0; box-shadow: var(--shadow-modal);
+      display: flex; flex-direction: column; transform: translateY(28px);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1); padding-bottom: env(safe-area-inset-bottom);
     }
+    .overlay.open .sheet { transform: translateY(0); }
+    .sheet.dialog { max-width: 420px; }
+    .sheet-grabber { width: 38px; height: 4px; border-radius: 2px; background: var(--border-strong); margin: 10px auto 2px; flex-shrink: 0; }
+    .sheet-header { padding: 12px 18px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+    .sheet-title { margin: 0; font-size: 16.5px; font-weight: 700; }
+    .sheet-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .sheet-body { padding: 16px 18px 20px; overflow-y: auto; flex: 1; min-height: 0; }
+    .sheet-footer { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--bg-elevated); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; border-radius: 0 0 26px 26px; }
+    .sheet-footer-meta { font-size: 13px; font-weight: 550; color: var(--text-muted); }
 
-    .overlay.open .sheet {
-      transform: translateY(0);
-    }
+    .btn-reset-sm { min-height: 40px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--danger-border); background: var(--danger-soft); color: var(--danger); font-size: 13px; font-weight: 650; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-reset-sm:hover { background: var(--danger-solid); border-color: var(--danger-solid); color: #FFFFFF; }
 
-    .sheet.dialog {
-      max-width: 420px;
-    }
+    /* Refresh Notes Sheet Content */
+    .ref-card { padding: 14px 15px; border-radius: var(--radius-inner); background: var(--bg-subtle); border: 1px solid var(--border); margin-bottom: 12px; }
+    .ref-card h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--text); }
+    .ref-card ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+    .ref-card li { margin-bottom: 5px; }
+    .ref-card li:last-child { margin-bottom: 0; }
+    .ref-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-elevated); }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .ref-table th, .ref-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .ref-table th { background: var(--gap-bg); color: var(--gap-text); font-weight: 700; white-space: nowrap; }
+    .ref-table tr:last-child td { border-bottom: 0; }
+    .warn-note { color: var(--warn); font-weight: 600; }
 
-    .sheet-grabber {
-      width: 38px;
-      height: 4px;
-      border-radius: 2px;
-      background: var(--border-strong);
-      margin: 10px auto 2px;
-      flex-shrink: 0;
-    }
-
-    .sheet-header {
-      padding: 12px 18px 14px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .sheet-title {
-      margin: 0;
-      font-size: 16.5px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-
-    .sheet-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .sheet-body {
-      padding: 16px 18px 20px;
-      overflow-y: auto;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .sheet-footer {
-      padding: 12px 18px;
-      border-top: 1px solid var(--border);
-      background: var(--bg-elevated);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
-      border-radius: 0 0 26px 26px;
-    }
-
-    .sheet-footer-meta {
-      font-size: 13px;
-      font-weight: 550;
-      color: var(--text-muted);
-    }
-
-    .btn-reset-sm {
-      min-height: 40px;
-      padding: 0 14px;
-      border-radius: 11px;
-      border: 1px solid var(--danger-border);
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-size: 13px;
-      font-weight: 650;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background-color 140ms ease, transform 120ms ease;
-    }
-
-    .btn-reset-sm:hover {
-      background: var(--danger-solid);
-      border-color: var(--danger-solid);
-      color: #FFFFFF;
-    }
-
-    .btn-reset-sm:active {
-      transform: scale(0.96);
-    }
-
-    .map-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .map-stat {
-      padding: 10px 8px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: var(--bg-subtle);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
-    }
-
-    .map-stat:active {
-      transform: scale(0.96);
-    }
-
-    .map-stat-num {
-      font-size: 20px;
-      font-weight: 750;
-      line-height: 1.1;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .map-stat-lbl {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
+    /* Navigator */
+    .map-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .map-stat { padding: 10px 8px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg-subtle); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: border-color 140ms ease, background-color 140ms ease; }
+    .map-stat-num { font-size: 20px; font-weight: 750; line-height: 1.1; display: inline-flex; align-items: center; gap: 4px; }
+    .map-stat-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
     .map-stat.correct .map-stat-num { color: var(--success); }
     .map-stat.wrong .map-stat-num { color: var(--danger); }
     .map-stat.left .map-stat-num { color: var(--text-secondary); }
+    .map-stat.active.correct { background: var(--success-soft); border-color: var(--success-solid); }
+    .map-stat.active.wrong { background: var(--danger-soft); border-color: var(--danger-solid); }
+    .map-stat.active.left { background: var(--bg-elevated); border-color: var(--text); }
 
-    .map-stat.active.correct { background: var(--success-soft); border-color: var(--success-solid); box-shadow: 0 0 0 2px var(--success-soft); }
-    .map-stat.active.wrong { background: var(--danger-soft); border-color: var(--danger-solid); box-shadow: 0 0 0 2px var(--danger-soft); }
-    .map-stat.active.left { background: var(--bg-elevated); border-color: var(--text); box-shadow: 0 0 0 2px var(--border); }
-
-    .map-filters {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-
-    .map-filters::-webkit-scrollbar {
-      display: none;
-    }
-
-    .map-chip {
-      flex-shrink: 0;
-      min-height: 32px;
-      padding: 0 11px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-    }
-
-    .map-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .map-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+    .map-filters::-webkit-scrollbar { display: none; }
+    .map-chip { flex-shrink: 0; min-height: 32px; padding: 0 11px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-secondary); font-size: 12px; font-weight: 600; }
     .map-chip.active { background: var(--text); color: var(--bg-elevated); border-color: var(--text); }
+    .map-empty { padding: 26px 16px; text-align: center; color: var(--text-muted); font-size: 13.5px; border-radius: 14px; background: var(--bg-subtle); border: 1px dashed var(--border-strong); }
+    .map-empty button { margin-top: 8px; background: none; border: 0; color: var(--accent); font-weight: 650; text-decoration: underline; }
 
-    .map-empty {
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13.5px;
-      border-radius: 14px;
-      background: var(--bg-subtle);
-      border: 1px dashed var(--border-strong);
-      margin-top: 4px;
-    }
-
-    .map-empty button {
-      margin-top: 10px;
-      background: none;
-      border: 0;
-      color: var(--accent);
-      font-weight: 650;
-      font-size: 13px;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      margin-bottom: 12px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .legend-swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subtle);
-    }
-
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px; font-size: 11.5px; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--border-strong); background: var(--bg-subtle); }
     .legend-swatch.correct { background: var(--success-solid); border-color: var(--success-solid); }
     .legend-swatch.wrong { background: var(--danger-solid); border-color: var(--danger-solid); }
     .legend-swatch.current { background: transparent; border: 2px solid var(--accent); }
-    .legend-swatch.oos { background: var(--oos-bg); border: 1.5px dashed var(--danger-solid); }
+    .legend-swatch.gap { background: var(--gap-bg); border: 1.5px solid var(--gap-border); }
     .legend-swatch.flag { background: var(--warn-solid); border-color: var(--warn-solid); border-radius: 50%; }
 
-    .nav-group-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin: 14px 0 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-group-label:first-child {
-      margin-top: 0;
-    }
-
-    .q-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-    }
-
+    .nav-group-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin: 14px 0 8px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-group-label:first-child { margin-top: 0; }
+    .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     .q-tile {
-      position: relative;
-      min-height: 48px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1px;
-      line-height: 1;
-      transition: transform 110ms ease, border-color 140ms ease, background-color 140ms ease;
+      position: relative; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle); color: var(--text-secondary); font-size: 13.5px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1;
     }
+    .q-tile .tile-status { font-size: 10px; font-weight: 800; line-height: 1; }
+    .q-tile.is-gap:not(.is-correct):not(.is-wrong) { background: var(--gap-bg); border-color: var(--gap-border); color: var(--gap-text); }
+    .q-tile.is-correct { background: rgba(22, 163, 74, 0.16); border-color: var(--success-solid); color: var(--success); }
+    .q-tile.is-wrong { background: rgba(220, 38, 38, 0.16); border-color: var(--danger-solid); color: var(--danger); }
+    html[data-theme="dark"] .q-tile.is-correct { background: rgba(34, 197, 94, 0.22); }
+    html[data-theme="dark"] .q-tile.is-wrong { background: rgba(239, 68, 68, 0.22); }
+    .q-tile.is-current { box-shadow: 0 0 0 2.5px var(--accent); border-color: var(--accent); }
+    .q-tile.is-current:not(.is-correct):not(.is-wrong) { color: var(--accent); }
+    .q-tile .tile-flag { position: absolute; top: 4px; right: 4px; width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--warn-solid); }
+    .q-tile .tile-gap-dot { position: absolute; top: 4px; left: 4px; width: 5.5px; height: 5.5px; border-radius: 50%; background: #BE123C; opacity: 0.85; }
 
-    .q-tile .tile-status {
-      font-size: 10px;
-      font-weight: 800;
-      line-height: 1;
-      opacity: 0.92;
-    }
+    .dialog-text { margin: 0 0 18px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.55; }
+    .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .q-tile:hover {
-      border-color: var(--accent);
-    }
-
-    .q-tile:active {
-      transform: scale(0.94);
-    }
-
-    .q-tile.is-oos:not(.is-correct):not(.is-wrong) {
-      background: var(--oos-bg);
-      border-style: dashed;
-      border-color: var(--oos-border);
-      color: var(--oos-text);
-    }
-
-    .q-tile.is-correct {
-      background: rgba(22, 163, 74, 0.16);
-      border-color: var(--success-solid);
-      color: var(--success);
-    }
-
-    .q-tile.is-wrong {
-      background: rgba(220, 38, 38, 0.16);
-      border-color: var(--danger-solid);
-      color: var(--danger);
-    }
-
-    html[data-theme="dark"] .q-tile.is-correct {
-      background: rgba(34, 197, 94, 0.22);
-    }
-
-    html[data-theme="dark"] .q-tile.is-wrong {
-      background: rgba(239, 68, 68, 0.22);
-    }
-
-    .q-tile.is-current {
-      box-shadow: 0 0 0 2.5px var(--accent);
-      border-color: var(--accent);
-    }
-
-    .q-tile.is-current:not(.is-correct):not(.is-wrong) {
-      color: var(--accent);
-    }
-
-    .q-tile .tile-flag {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 6.5px;
-      height: 6.5px;
-      border-radius: 50%;
-      background: var(--warn-solid);
-    }
-
-    .q-tile .tile-oos-dot {
-      position: absolute;
-      top: 4px;
-      left: 4px;
-      width: 5.5px;
-      height: 5.5px;
-      border-radius: 50%;
-      background: var(--danger-solid);
-      opacity: 0.85;
-    }
-
-    .dialog-text {
-      margin: 0 0 18px;
-      font-size: 14.5px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    .dialog-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* Toast */
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 14px);
-      transform: translate(-50%, 16px);
-      z-index: 70;
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      background: var(--text);
-      color: var(--bg-elevated);
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow-modal);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-      white-space: nowrap;
+      position: fixed; left: 50%; bottom: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom) + 14px);
+      transform: translate(-50%, 16px); z-index: 70; padding: 10px 16px; border-radius: var(--radius-pill);
+      background: var(--text); color: var(--bg-elevated); font-size: 13px; font-weight: 600;
+      box-shadow: var(--shadow-modal); opacity: 0; pointer-events: none; transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1); white-space: nowrap;
     }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    /* ==================== TABLET & DESKTOP ==================== */
     @media (min-width: 768px) {
-      .container {
-        padding: 28px 24px 56px;
-      }
-
-      .icon-btn .btn-label {
-        display: inline;
-      }
-
-      .exam-tab {
-        flex-direction: row;
-        gap: 6px;
-        font-size: 13px;
-        min-height: 38px;
-        padding: 6px 10px;
-      }
-
-      .exam-tab .tab-count {
-        font-size: 12px;
-      }
-
-      .card {
-        padding: 32px;
-      }
-
-      .options.tf-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .card-nav {
-        display: flex;
-      }
-
-      .kbd-hint {
-        display: flex;
-      }
-
-      .bottom-bar {
-        display: none;
-      }
-
-      .toast {
-        bottom: 28px;
-      }
-
-      .summary-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-
-      .scope-compare {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .overlay {
-        align-items: center;
-        padding: 24px;
-      }
-
-      .sheet {
-        border-radius: 26px;
-        transform: scale(0.96) translateY(10px);
-      }
-
-      .overlay.open .sheet {
-        transform: scale(1) translateY(0);
-      }
-
-      .sheet-grabber {
-        display: none;
-      }
-
-      .q-grid {
-        grid-template-columns: repeat(10, 1fr);
-      }
-
-      .q-tile {
-        min-height: 44px;
-      }
-
-      .figure-body {
-        font-size: 12.5px;
-        line-height: 1.65;
-      }
-
-      .sql-line {
-        padding: 0 14px;
-        white-space: pre;
-      }
-
-      .sql-ln {
-        width: 22px;
-      }
+      .container { padding: 24px 24px 56px; }
+      .icon-btn .btn-label { display: inline; }
+      .exam-tab { flex-direction: row; gap: 6px; font-size: 13px; min-height: 38px; padding: 6px 10px; }
+      .exam-tab .tab-count { font-size: 12px; }
+      .card { padding: 32px; }
+      .card-nav { display: flex; }
+      .kbd-hint { display: flex; }
+      .bottom-bar { display: none; }
+      .toast { bottom: 28px; }
+      .summary-grid { grid-template-columns: repeat(4, 1fr); }
+      .scope-compare { grid-template-columns: 1fr 1fr; }
+      .overlay { align-items: center; padding: 24px; }
+      .sheet { border-radius: 26px; transform: scale(0.96) translateY(10px); }
+      .overlay.open .sheet { transform: scale(1) translateY(0); }
+      .sheet-grabber { display: none; }
+      .q-grid { grid-template-columns: repeat(10, 1fr); }
+      .q-tile { min-height: 46px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -1878,23 +477,20 @@
       <button type="button" class="brand" id="home-btn" aria-label="Go to current question">
         <span class="brand-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="m9 12 2 2 4-4"/>
+            <path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/>
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-title">Database Security</span>
-          <span class="brand-sub">Fall 2025 · Model B</span>
+          <span class="brand-title">COM104 · Data Analysis</span>
+          <span class="brand-sub">Lecs 1–3 + Gap Pack (30)</span>
         </span>
       </button>
 
       <div class="topbar-actions">
         <button type="button" class="icon-btn" id="open-map-btn" aria-label="Open question navigator">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
           </svg>
           <span class="btn-label tabular" id="map-btn-count">Questions</span>
         </button>
@@ -1905,8 +501,7 @@
 
         <button type="button" class="icon-btn danger" id="reset-btn" aria-label="Reset exam">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
           </svg>
           <span class="btn-label">Reset</span>
         </button>
@@ -1918,18 +513,20 @@
     </div>
   </header>
 
-  <main class="container" id="main-content">
-    <nav class="exam-switcher" aria-label="Switch exam">
-      <a class="exam-tab active" href="index.html" aria-current="page"><span>Fall 2025</span><span class="tab-count tabular">(50)</span></a>
-      <a class="exam-tab" href="trial-exam-2.html"><span>Trial 2</span><span class="tab-count tabular">(66)</span></a>
-      <a class="exam-tab" href="mistakes-retest.html"><span>Mistakes</span><span class="tab-count tabular">(32)</span></a>
+  <main class="container">
+    <nav class="exam-switcher" aria-label="Switch page">
+      <a class="exam-tab active" href="index.html" aria-current="page"><span>Practice 30</span><span class="tab-count tabular">(Lecs 1–3 + Gap)</span></a>
+      <a class="exam-tab" href="mock-exam.html"><span>Full Mock</span><span class="tab-count tabular">(50 Marks)</span></a>
       <a class="exam-tab" href="duas.html" lang="ar"><span>أدعية</span><span class="tab-count tabular">(14)</span></a>
     </nav>
 
     <section class="toolbar" aria-label="Progress and filters">
       <div class="stats-row">
         <div class="score-chips tabular" id="stats-chips"></div>
-        <button type="button" class="results-link" id="toggle-summary-btn"></button>
+        <div class="row-links">
+          <button type="button" class="results-link notes-link" id="open-notes-btn">★ Refresh Sheet</button>
+          <button type="button" class="results-link" id="toggle-summary-btn"></button>
+        </div>
       </div>
       <div class="filter-strip" id="filter-strip" role="tablist" aria-label="Filter questions"></div>
     </section>
@@ -1937,37 +534,103 @@
     <div id="view-mount"></div>
 
     <div class="kbd-hint" id="kbd-hint" aria-hidden="true">
-      <span><kbd>A–E</kbd> / <kbd>1–4</kbd> Answer</span>
+      <span><kbd>A–D</kbd> / <kbd>1–4</kbd> Answer</span>
       <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
       <span><kbd>F</kbd> Flag</span>
-      <span><kbd>G</kbd> Question map</span>
+      <span><kbd>G</kbd> Map</span>
+      <span><kbd>R</kbd> Refresh sheet</span>
     </div>
   </main>
 
-  <!-- Mobile Thumb-Zone Bottom Bar -->
   <nav class="bottom-bar" id="bottom-bar" aria-label="Question navigation">
     <div class="bottom-bar-inner">
       <button type="button" class="bb-btn" id="bb-prev" aria-label="Previous question">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
         <span>Prev</span>
       </button>
-
       <button type="button" class="bb-grid-btn tabular" id="bb-map" aria-label="Jump to any question">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
         </svg>
-        <span id="bb-map-label">1 / 50</span>
+        <span id="bb-map-label">1 / 30</span>
       </button>
-
       <button type="button" class="bb-btn primary" id="bb-next" aria-label="Next question">
         <span id="bb-next-label">Next</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </button>
     </div>
   </nav>
+
+  <!-- Refresh & Hidden Gap Pack Sheet -->
+  <div class="overlay" id="notes-overlay" role="dialog" aria-modal="true" aria-labelledby="notes-title" hidden>
+    <div class="sheet">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 class="sheet-title" id="notes-title">Lecs 1–3 Refresh + Hidden Gap Pack</h2>
+          <div class="sheet-sub">Ultra-fast summary with every slide typo fix</div>
+        </div>
+        <button type="button" class="icon-btn" id="close-notes-btn" aria-label="Close refresh sheet">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="ref-card">
+          <h3>Lec 1 + Statistics Intro</h3>
+          <ul>
+            <li><strong>4 Analytics Types:</strong> Descriptive (what happened) · Diagnostic (why) · Predictive (what will happen) · Prescriptive (what should I do).</li>
+            <li><strong>Data Taxonomy:</strong> Nominal (color, Item No. 1122!) · Ordinal (grades, rank) · Interval (no true zero: °C, dates) · Ratio (true zero: weight, $, count).</li>
+            <li><strong>Corrected Mapping</strong> <span class="warn-note">(Slide 24 arrows inverted!):</span> Nominal→Mode | Ordinal→Median + IQR/Range | Skewed/Outliers→Median + IQR | Symmetrical→Mean + SD/Var.</li>
+            <li><strong>Empirical Rule:</strong> ±1σ = 68%, ±2σ = 95%, ±3σ = 99.7%.</li>
+            <li><strong>Tukey 5-Number Summary:</strong> Min, Q1, Median, Q3, Max; IQR = Q3 − Q1. Ex: [2..14], n=15 → 2, 3, 8, 10, 14 (IQR = 7).</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h3>Lec 2 · Wrangling, Scaling &amp; Linkage</h3>
+          <ul>
+            <li><strong>Errors vs. Artifacts:</strong> Random typos/sensors vs. systematic processing bugs (100k authors 2002 spike!). Disasters: Mars Orbiter 1999 (units) · Ariane 5 1996 (64→16 bit).</li>
+            <li><strong>Compatibility:</strong> Units (bimodal flags mixed kg/lb!), UTF-8/ASCII(7b)/Unicode, UTC, FX rates/% change/inflation.</li>
+            <li><strong>Missing Data:</strong> MCAR (pure random, unbiased) · MAR (depends on observed var) · MNAR (depends on unobserved missing value itself!). Never fill 0/−1! MI/MICE: m=5–20 datasets + pool (assumes MAR).</li>
+            <li><strong>Scaling:</strong> Min-Max (73k−12k)/(98k−12k) = <strong>0.7093</strong> <span class="warn-note">(slide typo: 0.7039!)</span> · Z-score (73.6k−54k)/16k = 1.225 · Decimal v/10ʲ (−986..917 → ÷1000).</li>
+            <li><strong>Integration (O(N²) pairs):</strong> Schema Align → Entity Resolution/Linkage → <strong>Data Fusion</strong> <span class="warn-note">(typo: "Data Vision"!)</span>. Blocking: Disjoint (fast, low recall) vs. Canopy/Non-Disjoint (overlap, high recall!).</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h3>Lec 3 · Encoding, Resampling &amp; Chicago Train Ridership</h3>
+          <ul>
+            <li><strong>Dummy Variable Trap:</strong> k−1 cols (dropped level absorbed into intercept; Effect encoding uses −1).</li>
+            <li><strong>High Cardinality:</strong> Pool rare→"other", Binary Encoding (⌈log₂k⌉ cols), Frequency, or Feature Hashing (hash mod m)+1 (unidirectional; collisions!).</li>
+            <li><strong>Target Encoding:</strong> Category mean of Y → risk leakage/overfitting → fix via LOO / CV / smoothing!</li>
+            <li><strong>WoE:</strong> ln(P(1)/P(0)) (binary classification / credit scoring; monotonic; undefined if 0!). <span class="warn-note">Slide 25 reverses sign wording — P(1)&gt;P(0) ⇒ WoE&gt;0!</span></li>
+            <li><strong>Resampling:</strong> Train/Test · k-Fold · Stratified k-Fold (imbalanced!) · LOOCV (k=n) · Bootstrap (with replacement).</li>
+            <li><strong>Chicago Train Ridership:</strong> Feature set choice often beats model choice (Linear went worst→best!).</li>
+          </ul>
+        </div>
+
+        <div class="nav-group-label" style="margin-top:16px"><span>★ Hidden Exam Gap Pack (Missing from the 7 Slides!)</span></div>
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead><tr><th>Concept</th><th>1-Line Rule / Formula</th><th>Exam Trigger</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Binomial</strong></td><td>k successes in n fixed trials (fixed p)</td><td>5% defect rate, pick 20 bulbs, prob exactly 2</td></tr>
+              <tr><td><strong>Poisson</strong></td><td>Count of events per fixed time/space</td><td>10 visitors/min, prob exactly 12 next min</td></tr>
+              <tr><td><strong>Power Law</strong></td><td>Heavy tail: most tiny, few gigantic</td><td>Most videos few views, a few go viral</td></tr>
+              <tr><td><strong>Independent</strong></td><td>P(A ∩ B) = P(A) · P(B)</td><td>50% female, 50% tall, P(both)=0.25</td></tr>
+              <tr><td><strong>Confounding</strong></td><td>Hidden 3rd variable drives both</td><td>Ice cream &amp; beach (heat/season!)</td></tr>
+              <tr><td><strong>Granger</strong></td><td>Lagged Y helps predict future X</td><td>Ad spend at t improves sales at t+1</td></tr>
+              <tr><td><strong>ACF / FFT</strong></td><td>Series correlates with lagged copies</td><td>Lag-7 daily peak = weekly cycle</td></tr>
+              <tr><td><strong>CDF Trap</strong></td><td>Cumulative always rises (hides drops)</td><td>Cumulative sales hiding slowdowns</td></tr>
+              <tr><td><strong>Log Ratios</strong></td><td>log(new/old) makes ± changes symmetric</td><td>log(0.5) = −log(2)</td></tr>
+              <tr><td><strong>r² (% Var)</strong></td><td>Square Pearson r</td><td>r = −0.6 → r² = 0.36 = 36%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Question Navigator Sheet -->
   <div class="overlay" id="map-overlay" role="dialog" aria-modal="true" aria-labelledby="map-title" hidden>
@@ -1976,12 +639,10 @@
       <div class="sheet-header">
         <div>
           <h2 class="sheet-title" id="map-title">Question Navigator</h2>
-          <div class="sheet-sub tabular" id="map-sub">0 of 50 answered</div>
+          <div class="sheet-sub tabular" id="map-sub">0 of 30 answered</div>
         </div>
         <button type="button" class="icon-btn" id="close-map-btn" aria-label="Close question navigator">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="sheet-body">
@@ -1992,41 +653,33 @@
           <span class="legend-item"><span class="legend-swatch correct"></span>Correct (✓)</span>
           <span class="legend-item"><span class="legend-swatch wrong"></span>Wrong (✗)</span>
           <span class="legend-item"><span class="legend-swatch"></span>Left</span>
-          <span class="legend-item"><span class="legend-swatch oos"></span>Out of scope</span>
+          <span class="legend-item"><span class="legend-swatch gap"></span>Gap Pack</span>
           <span class="legend-item"><span class="legend-swatch flag"></span>Flagged</span>
         </div>
         <div id="map-groups"></div>
       </div>
       <div class="sheet-footer">
-        <span class="sheet-footer-meta tabular" id="map-footer-meta">0 answered · 50 left</span>
+        <span class="sheet-footer-meta tabular" id="map-footer-meta">0 answered · 30 left</span>
         <button type="button" class="btn-reset-sm" id="map-reset-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
-          </svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
           Reset All
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Reset Confirmation Dialog -->
+  <!-- Reset Dialog -->
   <div class="overlay" id="reset-overlay" role="dialog" aria-modal="true" aria-labelledby="reset-title" hidden>
     <div class="sheet dialog">
       <div class="sheet-grabber" aria-hidden="true"></div>
       <div class="sheet-header">
-        <div>
-          <h2 class="sheet-title" id="reset-title">Reset exam?</h2>
-        </div>
+        <h2 class="sheet-title" id="reset-title">Reset Practice Set?</h2>
         <button type="button" class="icon-btn" id="close-reset-btn" aria-label="Cancel reset">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-          </svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="sheet-body">
-        <p class="dialog-text">
-          This will clear all saved answers and flagged questions across all 50 questions and take you back to <strong>Q1</strong>.
-        </p>
+        <p class="dialog-text">This clears all saved answers and flags across all 30 questions and takes you back to <strong>Q1</strong>.</p>
         <div class="dialog-actions">
           <button type="button" class="btn" id="cancel-reset-btn">Cancel</button>
           <button type="button" class="btn btn-danger" id="confirm-reset-btn">Reset All</button>
@@ -2041,613 +694,349 @@
     (() => {
       "use strict";
 
-      const STORAGE_KEY = "dbsec_fall2025_model_b_v1";
-      const THEME_KEY = "dbsec_theme_v1";
+      const STORAGE_KEY = "com104_practice30_v1";
+      const THEME_KEY = "com104_theme_v1";
 
-      const FIGURE_1_LINES = [
-        `<span class="tok-kw">GRANT SELECT ON OBJECT::</span><span class="tok-obj">dbo.Employee</span> <span class="tok-kw">TO</span> student_role;`,
-        `<span class="tok-kw">DENY SELECT ON OBJECT::</span><span class="tok-obj">dbo.Employee</span> (Bonus) <span class="tok-kw">TO</span> student_role;`,
-        `<span class="tok-kw">DENY SELECT ON OBJECT::</span><span class="tok-obj">dbo.TitleGrade</span> <span class="tok-kw">TO</span> student_role;`,
-        `<span class="tok-kw">DENY SELECT ON OBJECT::</span><span class="tok-obj">dbo.BonusMatrix</span> <span class="tok-kw">TO</span> student_role;`,
-        `<span class="tok-kw">CREATE VIEW</span> <span class="tok-obj">dbo.v_safe</span>`,
-        `<span class="tok-kw">AS</span>`,
-        `<span class="tok-kw">SELECT</span> Dept, <span class="tok-fn">COUNT</span>(*) <span class="tok-kw">AS</span> n <span class="tok-kw">FROM</span> <span class="tok-obj">dbo.Employee</span> <span class="tok-kw">GROUP BY</span> Dept;`,
-        `<span class="tok-kw">GRANT SELECT ON</span> <span class="tok-obj">dbo.v_safe</span> <span class="tok-kw">TO</span> student_role;`,
-        `<span class="tok-kw">EXECUTE AS USER</span>=<span class="tok-str">'student_user'</span>;`
-      ];
-
-      // Full Fall 2025 Final Exam (Model B) — Dr. Mohamed Attia — All 50 Questions + Guide Answer Key
+      // COM104 · 05 — Lecs 1–3 Refresh + Prob / Time-Series Gap (30 Scenario MCQs)
       const QUESTIONS = [
         {
-          id: 1, part: "A", oos: false,
-          text: "Which SQL Server object limits visible rows/columns?",
+          id: 1, group: "lec1", tag: "Lec 1",
+          text: "A dashboard states: 'Sales dropped 15% last Tuesday compared to the previous week.' Which analytics type is this?",
           options: [
-            { id: "a", label: "A", text: "Index" },
-            { id: "b", label: "B", text: "Trigger" },
-            { id: "c", label: "C", text: "View" },
-            { id: "d", label: "D", text: "Stored procedural" }
+            { id: "a", label: "A", text: "Descriptive Analytics" },
+            { id: "b", label: "B", text: "Diagnostic Analytics" },
+            { id: "c", label: "C", text: "Prescriptive Analytics" },
+            { id: "d", label: "D", text: "Predictive Analytics" }
           ],
-          answer: "c",
-          reason: "View",
-          extra: "Views expose only selected columns and filtered rows to restrict what users can see."
+          answer: "a", reason: "Descriptive summarizes what happened."
         },
         {
-          id: 2, part: "A", oos: false,
-          text: "Which component stores encryption keys securely?",
+          id: 2, group: "lec1", tag: "Lec 1",
+          text: "A hospital stores 'Patient_ID' as numbers like 1122 and 5462. What is its true data type?",
           options: [
-            { id: "a", label: "A", text: "Certificate" },
-            { id: "b", label: "B", text: "Index" },
-            { id: "c", label: "C", text: "Table" },
-            { id: "d", label: "D", text: "View" }
+            { id: "a", label: "A", text: "Continuous" },
+            { id: "b", label: "B", text: "Categorical (Nominal)" },
+            { id: "c", label: "C", text: "Interval" },
+            { id: "d", label: "D", text: "Ratio" }
           ],
-          answer: "a",
-          reason: "Certificate"
+          answer: "b", reason: "Numeric-looking IDs are arbitrary labels (Nominal), not quantities."
         },
         {
-          id: 3, part: "A", oos: false,
-          text: "Why must a DBMS not reject a Public INSERT when a Top Secret tuple with the same apparent key exists?",
+          id: 3, group: "lec1", tag: "Lec 1 / Stats",
+          text: "A town has 9 residents earning $30k–$80k and 1 billionaire earning $10M. Which centrality and spread pair BEST represents a typical resident?",
           options: [
-            { id: "a", label: "A", text: "To preserve normalization" },
-            { id: "b", label: "B", text: "To avoid storage redundancy" },
-            { id: "c", label: "C", text: "To prevent leakage of the existence of high-level" },
-            { id: "d", label: "D", text: "None of them" }
+            { id: "a", label: "A", text: "Mode and Range" },
+            { id: "b", label: "B", text: "Mean and Variance" },
+            { id: "c", label: "C", text: "Mean and Standard Deviation" },
+            { id: "d", label: "D", text: "Median and IQR" }
           ],
-          answer: "c",
-          reason: "Prevent leakage of high-level tuple existence",
-          extra: "Rejecting the Public INSERT would reveal that a higher-classification row with that key already exists."
+          answer: "d", reason: "Skewed/outlier data → robust Median + IQR (Slide 24 arrows are inverted!)."
         },
         {
-          id: 4, part: "A", oos: false,
-          text: "Which security model enforces \"no read up\"?",
+          id: 4, group: "lec1", tag: "Stats intro",
+          text: "For a Normal distribution, approximately what percentage of values lie within +/-2 standard deviations of the mean?",
           options: [
-            { id: "a", label: "A", text: "DAC" },
-            { id: "b", label: "B", text: "Bell-LaPadula" },
-            { id: "c", label: "C", text: "RBAC" },
-            { id: "d", label: "D", text: "MAC" }
+            { id: "a", label: "A", text: "99.7%" },
+            { id: "b", label: "B", text: "50%" },
+            { id: "c", label: "C", text: "68%" },
+            { id: "d", label: "D", text: "95%" }
           ],
-          answer: "b",
-          reason: "Bell-LaPadula",
-          extra: "The Bell-LaPadula simple security property enforces \"no read up\" (and *-property enforces \"no write down\")."
+          answer: "d", reason: "Empirical Rule: 68% (+/-1 SD), 95% (+/-2 SD), 99.7% (+/-3 SD)."
         },
         {
-          id: 5, part: "A", oos: false,
-          text: "Why are apparent key attributes never allowed to be NULL?",
+          id: 5, group: "lec1", tag: "Stats intro",
+          text: "For sorted data [2, 3, 3, 3, 4, 5, 6, 8, 8, 9, 9, 10, 11, 12, 14] (n=15), using median-excluded halves, IQR = Q3 - Q1 equals:",
           options: [
-            { id: "a", label: "A", text: "Speed joins" },
-            { id: "b", label: "B", text: "Support indexing" },
-            { id: "c", label: "C", text: "Ensure tuple identification" }
+            { id: "a", label: "A", text: "7 (10 - 3)" },
+            { id: "b", label: "B", text: "12 (14 - 2)" },
+            { id: "c", label: "C", text: "8" },
+            { id: "d", label: "D", text: "5 (8 - 3)" }
           ],
-          answer: "c",
-          reason: "Ensure tuple identification",
-          extra: "Note: The original exam paper lists 3 choices (A–C) for this question."
+          answer: "a", reason: "Q1 = 3, Q3 = 10 → IQR = 10 - 3 = 7."
         },
         {
-          id: 6, part: "A", oos: false,
-          text: "Which attack abuses role inheritance?",
+          id: 6, group: "lec2", tag: "Lec 2",
+          text: "An ICU monitor produces giant spikes EVERY day at 03:00 AM due to a scheduled backup job. This is a(n):",
           options: [
-            { id: "a", label: "A", text: "Injection" },
-            { id: "b", label: "B", text: "Privilege Escalation" },
-            { id: "c", label: "C", text: "Inference" },
-            { id: "d", label: "D", text: "Replay" }
+            { id: "a", label: "A", text: "Random human typo" },
+            { id: "b", label: "B", text: "Artifact (systematic processing issue)" },
+            { id: "c", label: "C", text: "MCAR missingness" },
+            { id: "d", label: "D", text: "Label encoding bug" }
           ],
-          answer: "b",
-          reason: "Privilege Escalation"
+          answer: "b", reason: "Systematic anomalies introduced by collection/processing are artifacts."
         },
         {
-          id: 7, part: "A", oos: false,
-          text: "Which model classifies data into levels such as Top Secret and Confidential?",
+          id: 7, group: "lec2", tag: "Lec 2",
+          text: "The 1999 NASA Mars Climate Orbiter failure and 1996 Ariane 5 crash warn data scientists about:",
           options: [
-            { id: "a", label: "A", text: "DAC" },
-            { id: "b", label: "B", text: "RBAC" },
-            { id: "c", label: "C", text: "MAC" },
-            { id: "d", label: "D", text: "ABAC" }
+            { id: "a", label: "A", text: "Too many decision trees" },
+            { id: "b", label: "B", text: "Bonferroni correction" },
+            { id: "c", label: "C", text: "Using Median instead of Mean" },
+            { id: "d", label: "D", text: "Unit conversion & numeric representation bugs" }
           ],
-          answer: "c",
-          reason: "MAC"
+          answer: "d", reason: "Mars Orbiter = metric/imperial mismatch; Ariane 5 = 64-bit float to 16-bit int overflow."
         },
         {
-          id: 8, part: "A", oos: false,
-          text: "Which SQL statement is commonly exploited during SQL Injection?",
+          id: 8, group: "lec2", tag: "Lec 2",
+          text: "In a depression survey, severely depressed patients refuse to answer the depression question itself. Missingness type:",
           options: [
-            { id: "a", label: "A", text: "Insert" },
-            { id: "b", label: "B", text: "Update" },
-            { id: "c", label: "C", text: "Select" },
-            { id: "d", label: "D", text: "All Choices" }
+            { id: "a", label: "A", text: "Completely unbiased" },
+            { id: "b", label: "B", text: "MAR (Missing at Random)" },
+            { id: "c", label: "C", text: "MNAR (Missing Not at Random)" },
+            { id: "d", label: "D", text: "MCAR (Missing Completely at Random)" }
           ],
-          answer: "d",
-          reason: "All Choices"
+          answer: "c", reason: "Missingness depends on the unobserved value itself → MNAR."
         },
         {
-          id: 9, part: "A", oos: false,
-          text: "Which scenario requires polyinstantiation?",
+          id: 9, group: "lec2", tag: "Lec 2",
+          text: "Income is missing more often for older respondents, where Age IS observed and missingness is random within each age group. Type:",
           options: [
-            { id: "a", label: "A", text: "Public sees NULL fields" },
-            { id: "b", label: "B", text: "Secret updates Secret data" },
-            { id: "c", label: "C", text: "Read down" },
-            { id: "d", label: "D", text: "Public inserts non-derivable values" }
+            { id: "a", label: "A", text: "MAR (Missing at Random)" },
+            { id: "b", label: "B", text: "MNAR" },
+            { id: "c", label: "C", text: "Artifact" },
+            { id: "d", label: "D", text: "MCAR" }
           ],
-          answer: "d",
-          reason: "Public inserts non-derivable values"
+          answer: "a", reason: "Depends on another observed variable (Age) → MAR."
         },
         {
-          id: 10, part: "A", oos: false,
-          text: "Which concept prevents users from deducing individual data?",
+          id: 10, group: "lec2", tag: "Lec 2",
+          text: "Creating m = 5 to 20 complete datasets via stochastic draws (e.g., MICE), analyzing each, and pooling results is:",
           options: [
-            { id: "a", label: "A", text: "Statistical DB Security" },
-            { id: "b", label: "B", text: "Encryption" },
-            { id: "c", label: "C", text: "Indexing" },
-            { id: "d", label: "D", text: "Normalization" }
+            { id: "a", label: "A", text: "Binning" },
+            { id: "b", label: "B", text: "Decimal Scaling" },
+            { id: "c", label: "C", text: "Multiple Imputation" },
+            { id: "d", label: "D", text: "Mean Imputation" }
           ],
-          answer: "a",
-          reason: "Statistical DB Security"
+          answer: "c", reason: "MI has 3 phases: Imputation (5–20), Analysis, Pooling (assumes MAR)."
         },
         {
-          id: 11, part: "A", oos: false,
-          text: "Which command allows privilege delegation?",
+          id: 11, group: "lec2", tag: "Lec 2",
+          text: "Two hospitals merge patient weights (one in kg, one in lbs). What plot symptom flags this unit incompatibility?",
           options: [
-            { id: "a", label: "A", text: "Deny" },
-            { id: "b", label: "B", text: "Grant" },
-            { id: "c", label: "C", text: "With Grant option" },
-            { id: "d", label: "D", text: "Cascade" }
+            { id: "a", label: "A", text: "Zero variance" },
+            { id: "b", label: "B", text: "Negative p-value" },
+            { id: "c", label: "C", text: "Single flat uniform bar" },
+            { id: "d", label: "D", text: "Bimodal distribution (two peaks)" }
           ],
-          answer: "c",
-          reason: "With Grant option"
+          answer: "d", reason: "Mixed units create two separated peaks (bimodal)."
         },
         {
-          id: 12, part: "A", oos: false,
-          text: "Which security goal is Bell-LaPadula primarily designed to protect?",
+          id: 12, group: "lec2", tag: "Lec 2",
+          text: "Using Min-Max scaling on range [$12,000, $98,000], what is the TRUE scaled value for v = $73,000?",
           options: [
-            { id: "a", label: "A", text: "Integrity" },
-            { id: "b", label: "B", text: "Confidentiality" },
-            { id: "c", label: "C", text: "Accountability" },
-            { id: "d", label: "D", text: "Availability" }
+            { id: "a", label: "A", text: "0.7039 (slide typo!)" },
+            { id: "b", label: "B", text: "0.7093 (61,000 / 86,000)" },
+            { id: "c", label: "C", text: "0.8488" },
+            { id: "d", label: "D", text: "0.5000" }
           ],
-          answer: "b",
-          reason: "Confidentiality"
+          answer: "b", reason: "61000/86000 = 0.7093 (Lec 2 Slide 26 & Bank Q40 typo printed 0.7039!)."
         },
         {
-          id: 13, part: "A", oos: false,
-          text: "Which model is based on user identity and ownership?",
+          id: 13, group: "lec2", tag: "Lec 2",
+          text: "For Decimal Scaling on data ranging from -986 to 917, what divisor 10^j ensures max(|v'|) < 1?",
           options: [
-            { id: "a", label: "A", text: "DAC" },
-            { id: "b", label: "B", text: "MAC" },
-            { id: "c", label: "C", text: "RBAC" },
-            { id: "d", label: "D", text: "Bell-LaPadula" }
+            { id: "a", label: "A", text: "100 (j = 2)" },
+            { id: "b", label: "B", text: "10,000 (j = 4)" },
+            { id: "c", label: "C", text: "1,000 (j = 3)" },
+            { id: "d", label: "D", text: "10 (j = 1)" }
           ],
-          answer: "a",
-          reason: "DAC"
+          answer: "c", reason: "986/1000 = 0.986 < 1 → j = 3."
         },
         {
-          id: 14, part: "A", oos: false,
-          text: "Which rule ensures users can always identify the tuples they see?",
+          id: 14, group: "lec2", tag: "Lec 2",
+          text: "What happens in Min-Max scaling if a NEW future test value exceeds the training maximum?",
           options: [
-            { id: "a", label: "A", text: "Null integrity" },
-            { id: "b", label: "B", text: "Polyinstantiation" },
-            { id: "c", label: "C", text: "No Read Up" },
-            { id: "d", label: "D", text: "Entity integrity" }
+            { id: "a", label: "A", text: "It automatically becomes 0" },
+            { id: "b", label: "B", text: "It clips to 0.5" },
+            { id: "c", label: "C", text: "Min-Max fixes outliers automatically" },
+            { id: "d", label: "D", text: "The scaled value goes above 1 (out-of-bounds error)" }
           ],
-          answer: "d",
-          reason: "Entity integrity"
+          answer: "d", reason: "Min-Max uses old train min/max → new extremes fall outside [0, 1]."
         },
         {
-          id: 15, part: "A", oos: false, figure: true,
-          text: "If student_user (Public) tries to read Employee.Bonus (Confidential), which rule blocks it?",
+          id: 15, group: "lec2", tag: "Lec 2",
+          text: "Merging conflicting attribute values of matched records (e.g., 'Female' vs 'Fmale') into one best record is called:",
           options: [
-            { id: "a", label: "A", text: "No Write Down" },
-            { id: "b", label: "B", text: "*property" },
-            { id: "c", label: "C", text: "No Read Up" },
-            { id: "d", label: "D", text: "Integrity rule" }
+            { id: "a", label: "A", text: "Standardization" },
+            { id: "b", label: "B", text: "Schema Alignment" },
+            { id: "c", label: "C", text: "Blocking" },
+            { id: "d", label: "D", text: "Data Fusion" }
           ],
-          answer: "c",
-          reason: "No Read Up"
+          answer: "d", reason: "Pipeline: Schema Alignment → Entity Resolution/Linkage → Data Fusion."
         },
         {
-          id: 16, part: "A", oos: false, figure: true,
-          text: "Which functional dependency chain would allow a student to infer Bonus if lines (3) and (4) were removed?",
+          id: 16, group: "lec2", tag: "Lec 2",
+          text: "Why prefer Canopy (Non-Disjoint) Blocking over Standard (Disjoint) Blocking in record linkage?",
           options: [
-            { id: "a", label: "A", text: "EmpID → Bonus" },
-            { id: "b", label: "B", text: "(Title, Grade) → Bonus" },
-            { id: "c", label: "C", text: "Dept → Bonus" },
-            { id: "d", label: "D", text: "[cropped on photo right edge]", cropped: true }
+            { id: "a", label: "A", text: "It drops all duplicate IDs automatically" },
+            { id: "b", label: "B", text: "Allows overlapping clusters, reducing missed matches (higher recall)" },
+            { id: "c", label: "C", text: "It guarantees O(1) runtime" },
+            { id: "d", label: "D", text: "It ignores similarity metrics" }
           ],
-          answer: "b",
-          reason: "(Title, Grade) → Bonus [Note: (D) cropped on photo]"
+          answer: "b", reason: "Disjoint is faster/lower recall; Non-Disjoint overlaps for higher recall."
         },
         {
-          id: 17, part: "A", oos: false, figure: true,
-          text: "DENY SELECT on a table automatically deny INSERT?",
+          id: 17, group: "lec3", tag: "Lec 3",
+          text: "A categorical feature has 5 regions. To avoid the Dummy Variable Trap (perfect multicollinearity) in linear regression, use:",
           options: [
-            { id: "a", label: "A", text: "Yes" },
-            { id: "b", label: "B", text: "Only for Roles" },
-            { id: "c", label: "C", text: "No, INSERT requires separate permission" }
+            { id: "a", label: "A", text: "Label encoding 1..5" },
+            { id: "b", label: "B", text: "5 dummy columns plus intercept" },
+            { id: "c", label: "C", text: "4 dummy columns (one absorbed into the intercept)" },
+            { id: "d", label: "D", text: "0 columns" }
           ],
-          answer: "c",
-          reason: "No, INSERT requires separate permission",
-          extra: "Note: The original exam paper lists 3 choices (A–C) for this question."
+          answer: "c", reason: "Use k - 1 dummies; omitted reference category enters the intercept."
         },
         {
-          id: 18, part: "A", oos: false, figure: true,
-          text: "In Bell-LaPadula terms, what is Employee.Bonus?",
+          id: 18, group: "lec3", tag: "Lec 3",
+          text: "A categorical column has 8 unique levels. How many columns does Binary Encoding need?",
           options: [
-            { id: "a", label: "A", text: "Subject" },
-            { id: "b", label: "B", text: "Process" },
-            { id: "c", label: "C", text: "Entity" },
-            { id: "d", label: "D", text: "Object" }
+            { id: "a", label: "A", text: "8 columns" },
+            { id: "b", label: "B", text: "4 columns" },
+            { id: "c", label: "C", text: "3 columns (ceil(log2 8))" },
+            { id: "d", label: "D", text: "7 columns" }
           ],
-          answer: "d",
-          reason: "Object"
+          answer: "c", reason: "ceil(log2(8)) = 3 bits (vs 8 for OHE)."
         },
         {
-          id: 19, part: "A", oos: false, figure: true,
-          text: "Assume FD (Title→Bonus). If line (2) is removed but lines (3) and (4) remain, can Bonus still be inferred?",
+          id: 19, group: "lec3", tag: "Lec 3",
+          text: "A 'User_ID' column has 5 million unique values. Which encoding handles huge cardinality with fixed-size output (accepting collisions)?",
           options: [
-            { id: "a", label: "A", text: "Yes, directly" },
-            { id: "b", label: "B", text: "Yes, through joins" },
-            { id: "c", label: "C", text: "No, the FD chain is broken" }
+            { id: "a", label: "A", text: "Polynomial Contrast" },
+            { id: "b", label: "B", text: "Effect Encoding" },
+            { id: "c", label: "C", text: "Feature Hashing (Hash Encoding)" },
+            { id: "d", label: "D", text: "One-Hot Encoding" }
           ],
-          answer: "a",
-          reason: "Yes, directly (Bonus readable in Employee)",
-          extra: "Removing line (2) lifts DENY SELECT on dbo.Employee (Bonus), while line (1) already grants SELECT on Employee."
+          answer: "c", reason: "Hashing maps arbitrarily many keys into m fixed buckets via (hash mod m)+1."
         },
         {
-          id: 20, part: "A", oos: false, figure: true,
-          text: "Why does allowing access to TitleGrade threaten multilevel security?",
+          id: 20, group: "lec3", tag: "Lec 3",
+          text: "In Target Encoding, why can computing raw category target averages on the whole training set hurt generalization?",
           options: [
-            { id: "a", label: "A", text: "It allows inference of higher-level data" },
-            { id: "b", label: "B", text: "It enables writes" },
-            { id: "c", label: "C", text: "It breaks Normalization" },
-            { id: "d", label: "D", text: "All the choices" }
+            { id: "a", label: "A", text: "Causes target leakage and overfitting (fix via LOO / CV / smoothing)" },
+            { id: "b", label: "B", text: "Produces negative probabilities" },
+            { id: "c", label: "C", text: "Always creates zero variance" },
+            { id: "d", label: "D", text: "Breaks dummy variable trap" }
           ],
-          answer: "a",
-          reason: "Allows inference of higher-level data"
+          answer: "a", reason: "Using the row's own target leaks labels; LOO/CV/smoothing mitigates it."
         },
         {
-          id: 21, part: "A", oos: true,
-          text: "Which data format is commonly used in document databases?",
+          id: 21, group: "lec3", tag: "Lec 3",
+          text: "Using Slide 25's formula WoE = ln(P(1) / P(0)), if category 'Yellow' has P(1) = 0.6 and P(0) = 0.4, then WoE is:",
           options: [
-            { id: "a", label: "A", text: "XML only" },
-            { id: "b", label: "B", text: "Tables and rows" },
-            { id: "c", label: "C", text: "JSON" },
-            { id: "d", label: "D", text: "CSV" }
+            { id: "a", label: "A", text: "Undefined" },
+            { id: "b", label: "B", text: "Positive (~ +0.405)" },
+            { id: "c", label: "C", text: "Exactly 0" },
+            { id: "d", label: "D", text: "Negative (~ -0.405)" }
           ],
-          answer: "c",
-          reason: "JSON [NoSQL - last year]"
+          answer: "b", reason: "0.6/0.4 = 1.5 > 1 → ln(1.5) = +0.405 (Slide 25 bullet reverses the sign!)."
         },
         {
-          id: 22, part: "A", oos: false,
-          text: "What type of attack occurs when a normal user changes their role to admin?",
+          id: 22, group: "lec3", tag: "Lec 3",
+          text: "Which resampling method preserves rare class proportions (e.g., 2% fraud) inside EVERY cross-validation fold?",
           options: [
-            { id: "a", label: "A", text: "SQL Injection" },
-            { id: "b", label: "B", text: "Denial of Service" },
-            { id: "c", label: "C", text: "Replay attack" },
-            { id: "d", label: "D", text: "Privilege Escalation" }
+            { id: "a", label: "A", text: "Stratified k-Fold CV" },
+            { id: "b", label: "B", text: "Standard Bootstrap" },
+            { id: "c", label: "C", text: "Decimal Scaling" },
+            { id: "d", label: "D", text: "Plain random split" }
           ],
-          answer: "d",
-          reason: "Privilege Escalation"
+          answer: "a", reason: "Stratified k-Fold keeps class ratios consistent across folds."
         },
         {
-          id: 23, part: "A", oos: true,
-          text: "Which NoSQL database type is best for social networks?",
+          id: 23, group: "lec3", tag: "Lec 3",
+          text: "Which lesson did the Chicago Train Ridership case study demonstrate?",
           options: [
-            { id: "a", label: "A", text: "Key-Value store" },
-            { id: "b", label: "B", text: "Column store" },
-            { id: "c", label: "C", text: "Graph database" },
-            { id: "d", label: "D", text: "Relational DB" }
+            { id: "a", label: "A", text: "More noise always helps" },
+            { id: "b", label: "B", text: "Choice of feature set often has a larger impact than choice of model" },
+            { id: "c", label: "C", text: "Feature engineering is unnecessary" },
+            { id: "d", label: "D", text: "Linear models can never beat trees" }
           ],
-          answer: "c",
-          reason: "Graph database [NoSQL - last year]"
+          answer: "b", reason: "With strong features, Linear Regression moved from worst to among the best!"
         },
         {
-          id: 24, part: "A", oos: false,
-          text: "After polyinstantiation, what uniquely identifies each row?",
+          id: 24, group: "gap", tag: "Gap · Final Q14", gap: true,
+          text: "A factory has a 5% lightbulb defect rate. You pick 20 bulbs; what distribution models the probability of EXACTLY 2 defective?",
           options: [
-            { id: "a", label: "A", text: "EmpID" },
-            { id: "b", label: "B", text: "Salary" },
-            { id: "c", label: "C", text: "Primary Key" },
-            { id: "d", label: "D", text: "(Apparent Key, Security Level)" }
+            { id: "a", label: "A", text: "Power Law Distribution" },
+            { id: "b", label: "B", text: "Poisson Distribution" },
+            { id: "c", label: "C", text: "Uniform Distribution" },
+            { id: "d", label: "D", text: "Binomial Distribution" }
           ],
-          answer: "d",
-          reason: "(Apparent Key, Security Level)"
+          answer: "d", reason: "Fixed n=20 independent trials with constant p=0.05 → Binomial."
         },
         {
-          id: 25, part: "A", oos: true,
-          text: "Which JSON allows the attacker to escalate privileges?",
+          id: 25, group: "gap", tag: "Gap · Final Q15", gap: true,
+          text: "A website averages 10 visitors per minute. What distribution models the probability of EXACTLY 12 visitors next minute?",
           options: [
-            { id: "a", label: "A", text: '{"email": "new@mail.com"}', code: true },
-            { id: "b", label: "B", text: '{"role": "admin"}', code: true },
-            { id: "c", label: "C", text: '{"username": "attacker"}', code: true }
+            { id: "a", label: "A", text: "Poisson Distribution" },
+            { id: "b", label: "B", text: "Binomial Distribution" },
+            { id: "c", label: "C", text: "Normal Distribution" },
+            { id: "d", label: "D", text: "Power Law Distribution" }
           ],
-          answer: "b",
-          reason: '{"role": "admin"} [NoSQL - last year]',
-          extra: "Note: The original exam paper lists 3 choices (A–C) for this question."
+          answer: "a", reason: "Count of events in a fixed time interval with known rate → Poisson."
         },
         {
-          id: 26, part: "A", oos: false,
-          text: "Which is TRUE about filtering?",
+          id: 26, group: "gap", tag: "Gap · Final Q17", gap: true,
+          text: "Most social-media posts get a few views, while a rare handful get millions. This heavy-tailed pattern is a:",
           options: [
-            { id: "a", label: "A", text: "Creates duplicate tuples" },
-            { id: "b", label: "B", text: "Changes security level" },
-            { id: "c", label: "C", text: "Prevents all inference" },
-            { id: "d", label: "D", text: "May require only one stored tuple" }
+            { id: "a", label: "A", text: "Symmetric Gaussian" },
+            { id: "b", label: "B", text: "Power Law Distribution" },
+            { id: "c", label: "C", text: "Binomial Distribution" },
+            { id: "d", label: "D", text: "Uniform Distribution" }
           ],
-          answer: "d",
-          reason: "May require only one stored tuple"
+          answer: "b", reason: "Heavy-tailed 'few giants, many tiny' = Power Law."
         },
         {
-          id: 27, part: "A", oos: false,
-          text: "What happens if DecryptByKey() is used without opening the symmetric key?",
+          id: 27, group: "gap", tag: "Gap · Final Q2", gap: true,
+          text: "In a dataset, 50% are female (A), 50% are above median height (B), and P(A and B) = 0.25. A and B are:",
           options: [
-            { id: "a", label: "A", text: "Data is decrypted" },
-            { id: "b", label: "B", text: "The DMK is used instead" },
-            { id: "c", label: "C", text: "returns NULL" }
+            { id: "a", label: "A", text: "Independent" },
+            { id: "b", label: "B", text: "Confounded" },
+            { id: "c", label: "C", text: "Perfectly correlated" },
+            { id: "d", label: "D", text: "Mutually exclusive" }
           ],
-          answer: "c",
-          reason: "returns NULL",
-          extra: "Note: The original exam paper lists 3 choices (A–C) for this question."
+          answer: "a", reason: "P(A)*P(B) = 0.5*0.5 = 0.25 = P(A and B) → Independent!"
         },
         {
-          id: 28, part: "A", oos: false,
-          text: "What does a Public user see after polyinstantiation?",
+          id: 28, group: "gap", tag: "Gap · Mid Q16", gap: true,
+          text: "Screen time vs. sleep quality has r = -0.60. Roughly what percentage of variance is linearly associated?",
           options: [
-            { id: "a", label: "A", text: "Both tuples" },
-            { id: "b", label: "B", text: "Top Secret tuple" },
-            { id: "c", label: "C", text: "Only the Public tuple" },
-            { id: "d", label: "D", text: "No record" }
+            { id: "a", label: "A", text: "6%" },
+            { id: "b", label: "B", text: "60% (positive direction)" },
+            { id: "c", label: "C", text: "36% (negative direction)" },
+            { id: "d", label: "D", text: "12%" }
           ],
-          answer: "c",
-          reason: "Only the Public tuple"
+          answer: "c", reason: "r² = (-0.6)² = 0.36 = 36% variance explained."
         },
         {
-          id: 29, part: "A", oos: true,
-          text: "Which MongoDB operation is used to add a new address to an existing user?",
+          id: 29, group: "gap", tag: "Gap · Mid Q10", gap: true,
+          text: "Ad spend at time t improves sales forecast at t+1. This indicates:",
           options: [
-            { id: "a", label: "A", text: "$push", code: true },
-            { id: "b", label: "B", text: "$merge", code: true },
-            { id: "c", label: "C", text: "$set", code: true },
-            { id: "d", label: "D", text: "$add", code: true }
+            { id: "a", label: "A", text: "Granger causality (predictive lag, NOT proof of true causation)" },
+            { id: "b", label: "B", text: "Simpson's Paradox" },
+            { id: "c", label: "C", text: "Bonferroni significance" },
+            { id: "d", label: "D", text: "Data fusion" }
           ],
-          answer: "c",
-          reason: "$set (adds/sets field; $push appends to array) [MongoDB]"
+          answer: "a", reason: "Granger tests lagged predictive value, not causal proof."
         },
         {
-          id: 30, part: "A", oos: false,
-          text: "Which key is used to protect the Database Master Key?",
+          id: 30, group: "gap", tag: "Gap · Final Q21", gap: true,
+          text: "To make a 50% price drop (ratio 0.5) and a 100% price rise (ratio 2.0) appear equally distant from zero on a chart, plot:",
           options: [
-            { id: "a", label: "A", text: "Certificate only" },
-            { id: "b", label: "B", text: "SMK" },
-            { id: "c", label: "C", text: "Password" },
-            { id: "d", label: "D", text: "B && C" }
+            { id: "a", label: "A", text: "Bin boundaries" },
+            { id: "b", label: "B", text: "Logarithms of the ratios" },
+            { id: "c", label: "C", text: "Cumulative distribution (CDF)" },
+            { id: "d", label: "D", text: "Raw absolute differences" }
           ],
-          answer: "d",
-          reason: "B && C (SMK and Password)"
-        },
-        {
-          id: 31, part: "A", oos: false,
-          text: "Which scenario represents an information flow violation?",
-          options: [
-            { id: "a", label: "A", text: "A trigger rolling back data" },
-            { id: "b", label: "B", text: "A Public user accessing Secret data" },
-            { id: "c", label: "C", text: "A DBA changing ownership" },
-            { id: "d", label: "D", text: "A user deleting their own rows" }
-          ],
-          answer: "b",
-          reason: "A Public user accessing Secret data"
-        },
-        {
-          id: 32, part: "A", oos: false,
-          text: "A developer manually copies sensitive data from a restricted schema into a test database. Which flow control violation occurred?",
-          options: [
-            { id: "a", label: "A", text: "Read-up" },
-            { id: "b", label: "B", text: "Write-down" },
-            { id: "c", label: "C", text: "Covert channel" },
-            { id: "d", label: "D", text: "Lateral privilege escalation" }
-          ],
-          answer: "b",
-          reason: "Write-down"
-        },
-        {
-          id: 33, part: "A", oos: false,
-          text: "Which rule ensures that if a user can see part of a tuple, they can see its key?",
-          options: [
-            { id: "a", label: "A", text: "Null integrity" },
-            { id: "b", label: "B", text: "Interinstance integrity" },
-            { id: "c", label: "C", text: "Entity integrity" },
-            { id: "d", label: "D", text: "All the choices" }
-          ],
-          answer: "c",
-          reason: "Entity integrity"
-        },
-        {
-          id: 34, part: "A", oos: false,
-          text: "Which key type uses public and private keys?",
-          options: [
-            { id: "a", label: "A", text: "Symmetric Key" },
-            { id: "b", label: "B", text: "DMK" },
-            { id: "c", label: "C", text: "Certificate" },
-            { id: "d", label: "D", text: "SMK" }
-          ],
-          answer: "c",
-          reason: "Certificate"
-        },
-        {
-          id: 35, part: "A", oos: true,
-          text: "Zero Trust recommends validating every update request since................",
-          options: [
-            { id: "a", label: "A", text: "Requests are encrypted" },
-            { id: "b", label: "B", text: "Internal users are trusted" },
-            { id: "c", label: "B*", text: "Any request can be malicious", note: "Printed as duplicate (B) on original paper · meant (C)" },
-            { id: "d", label: "D", text: "Databases are schema-free" }
-          ],
-          answer: "c",
-          reason: "B (2nd / meant C): Any request can be malicious [duplicate B label on original paper]"
-        },
-        {
-          id: 36, part: "A", oos: false,
-          text: "A role in database security refers to:",
-          options: [
-            { id: "a", label: "A", text: "A software license" },
-            { id: "b", label: "B", text: "A named group of privileges" },
-            { id: "c", label: "C", text: "A system backup" },
-            { id: "d", label: "D", text: "A database schema" }
-          ],
-          answer: "b",
-          reason: "A named group of privileges"
-        },
-        {
-          id: 37, part: "A", oos: false,
-          text: "How can a database server return correct query results without understanding plaintext data?",
-          options: [
-            { id: "a", label: "A", text: "Decrypting values temporarily" },
-            { id: "b", label: "B", text: "Using indexes" },
-            { id: "c", label: "C", text: "Matching encrypted values exactly" },
-            { id: "d", label: "D", text: "a syntax error is produced" }
-          ],
-          answer: "c",
-          reason: "Matching encrypted values exactly"
-        },
-        {
-          id: 38, part: "A", oos: false,
-          text: "What is the purpose of a declassification gate?",
-          options: [
-            { id: "a", label: "A", text: "Encrypt data at rest" },
-            { id: "b", label: "B", text: "Control DDL execution" },
-            { id: "c", label: "C", text: "Rotate encryption" },
-            { id: "d", label: "D", text: "Allow controlled downgrade of sensitive information" }
-          ],
-          answer: "d",
-          reason: "Allow controlled downgrade of sensitive information"
-        },
-        {
-          id: 39, part: "A", oos: false,
-          text: "In Discretionary Access Control (DAC), who determines access permissions?",
-          options: [
-            { id: "a", label: "A", text: "Central security policy" },
-            { id: "b", label: "B", text: "System administrator" },
-            { id: "c", label: "C", text: "Regulatory authority" },
-            { id: "d", label: "D", text: "Object owner" }
-          ],
-          answer: "d",
-          reason: "Object owner"
-        },
-        {
-          id: 40, part: "A", oos: false,
-          text: "Which component is most critical to secure in any database encryption system?",
-          options: [
-            { id: "a", label: "A", text: "Indexes" },
-            { id: "b", label: "B", text: "Cipher text" },
-            { id: "c", label: "C", text: "Encryption keys" },
-            { id: "d", label: "D", text: "Backup files" }
-          ],
-          answer: "c",
-          reason: "Encryption keys"
-        },
-        // Part B — True or False (Q41–Q50) — Original labels: (A) True, (E) False
-        {
-          id: 41, part: "B", oos: true,
-          text: "Schema-free NoSQL databases eliminate the need for inference control because attributes are not predefined.",
-          options: [
-            { id: "a", label: "A", text: "True" },
-            { id: "e", label: "E", text: "False" }
-          ],
-          answer: "e",
-          reason: "E (False) — NoSQL still needs inference control"
-        },
-        {
-          id: 42, part: "B", oos: false,
-          text: "Encryption alone is sufficient to prevent inference attacks in database systems.",
-          options: [
-            { id: "a", label: "A", text: "True" },
-            { id: "e", label: "E", text: "False" }
-          ],
-          answer: "e",
-          reason: "E (False) — Authorized decrypted queries can still infer"
-        },
-        {
-          id: 43, part: "B", oos: false,
-          text: "Flow control and inference control are not interchangeable terms that describe different security mechanism.",
-          options: [
-            { id: "a", label: "A", text: "True" },
-            { id: "e", label: "E", text: "False" }
-          ],
-          answer: "a",
-          reason: "A (True) — They are distinct security mechanisms"
-        },
-        {
-          id: 44, part: "B", oos: false,
-          text: "Blocking access to sensitive columns completely eliminates inference attacks in a database system.",
-          options: [
-            { id: "a", label: "A", text: "True" },
-            { id: "e", label: "E", text: "False" }
-          ],
-          answer: "e",
-          reason: "E (False) — Inference via FDs/aggregates still possible"
-        },
-        {
-          id: 45, part: "B", oos: false,
-          text: "Enforcing Bell-LaPadula rules automatically prevents all forms of statistical inference.",
-          options: [
-            { id: "a", label: "A", text: "True" },
-            { id: "e", label: "E", text: "False" }
-          ],
-          answer: "e",
-          reason: "E (False) — BLP doesn't block all statistical inference"
-        },
-        {
-          id: 46, part: "B", oos: true,
-          text: "NoSQL databases do not require access control mechanisms because they are designed for scalability, not security.",
-          options: [
-            { id: "a", label: "A", text: "True" },
-            { id: "e", label: "E", text: "False" }
-          ],
-          answer: "e",
-          reason: "E (False) — NoSQL still requires access control"
-        },
-        {
-          id: 47, part: "B", oos: false,
-          text: "Polyinstantiation is triggered only during SELECT operations, never during INSERT operations.",
-          options: [
-            { id: "a", label: "A", text: "True" },
-            { id: "e", label: "E", text: "False" }
-          ],
-          answer: "e",
-          reason: "E (False) — Polyinstantiation is triggered on INSERT"
-        },
-        {
-          id: 48, part: "B", oos: true,
-          text: "A NoSQL document store that duplicates sensitive fields across documents may increase the risk of inference attacks.",
-          options: [
-            { id: "a", label: "A", text: "True" },
-            { id: "e", label: "E", text: "False" }
-          ],
-          answer: "a",
-          reason: "A (True) — Duplicating sensitive fields raises inference risk"
-        },
-        {
-          id: 49, part: "B", oos: false,
-          text: "A trigger that copies high-level data into a low-level log table lead to an implicit information flow.",
-          options: [
-            { id: "a", label: "A", text: "True" },
-            { id: "e", label: "E", text: "False" }
-          ],
-          answer: "a",
-          reason: "A (True) — High-to-low copy creates implicit info flow"
-        },
-        {
-          id: 50, part: "B", oos: false,
-          text: "Flow control models focus on how information moves, not who is allowed to access data.",
-          options: [
-            { id: "a", label: "A", text: "True" },
-            { id: "e", label: "E", text: "False" }
-          ],
-          answer: "a",
-          reason: "A (True) — Flow control focuses on how data moves"
+          answer: "b", reason: "log(0.5) = -log(2), making multiplicative changes symmetric!"
         }
       ];
 
       const FILTERS = [
         { id: "all", label: "All" },
-        { id: "in_scope", label: "In-Scope" },
-        { id: "oos", label: "Out of Scope" },
+        { id: "lec1", label: "Lec 1 / Stats" },
+        { id: "lec2", label: "Lec 2" },
+        { id: "lec3", label: "Lec 3" },
+        { id: "gap", label: "Gap Pack" },
         { id: "unanswered", label: "Unanswered" },
         { id: "wrong", label: "Wrong" },
         { id: "flagged", label: "Flagged" }
@@ -2658,77 +1047,39 @@
         moon: `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`,
         check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
         x: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
-        flag: (filled) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="${filled ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
-        alert: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>`,
+        flag: (f) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="${f ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
         chevLeft: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
         chevRight: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
-        chevDown: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
         chart: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
         grid: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
         inbox: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`
       };
 
       function getSharedTheme() {
-        try {
-          const saved = localStorage.getItem(THEME_KEY);
-          if (saved === "dark" || saved === "light") return saved;
-        } catch {}
+        try { const s = localStorage.getItem(THEME_KEY); if (s === "dark" || s === "light") return s; } catch {}
         return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
-
-      function saveSharedTheme(theme) {
-        try { localStorage.setItem(THEME_KEY, theme); } catch {}
-      }
-
-      function getDefaultState() {
-        return {
-          answers: {},      // { [questionId]: optionId }
-          flagged: {},      // { [questionId]: true }
-          filter: "all",
-          currentId: 1,
-          view: "quiz",     // "quiz" | "summary"
-          figureOpen: true,
-          theme: getSharedTheme()
-        };
-      }
-
+      function saveSharedTheme(t) { try { localStorage.setItem(THEME_KEY, t); } catch {} }
+      function getDefaultState() { return { answers: {}, flagged: {}, filter: "all", currentId: 1, view: "quiz", theme: getSharedTheme() }; }
       function loadState() {
-        const fallback = getDefaultState();
+        const fb = getDefaultState();
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== "object") return fallback;
+          const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (!p || typeof p !== "object") return fb;
           return {
-            answers: parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {},
-            flagged: parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {},
-            filter: FILTERS.some(f => f.id === parsed.filter) ? parsed.filter : "all",
-            currentId: Number.isInteger(parsed.currentId) && parsed.currentId >= 1 && parsed.currentId <= QUESTIONS.length ? parsed.currentId : 1,
-            view: parsed.view === "summary" ? "summary" : "quiz",
-            figureOpen: typeof parsed.figureOpen === "boolean" ? parsed.figureOpen : true,
+            answers: p.answers && typeof p.answers === "object" ? p.answers : {},
+            flagged: p.flagged && typeof p.flagged === "object" ? p.flagged : {},
+            filter: FILTERS.some(f => f.id === p.filter) ? p.filter : "all",
+            currentId: Number.isInteger(p.currentId) && p.currentId >= 1 && p.currentId <= QUESTIONS.length ? p.currentId : 1,
+            view: p.view === "summary" ? "summary" : "quiz",
             theme: getSharedTheme()
           };
-        } catch {
-          return fallback;
-        }
+        } catch { return fb; }
       }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {
-          // Ignore storage quota or privacy mode errors
-        }
-      }
+      let state = loadState(), mapFilter = "all", resetFromMap = false, navDir = null, lastFocused = null, toastTimer = null;
 
-      let state = loadState();
-      let mapFilter = "all"; // "all" | "correct" | "wrong" | "unanswered" | "flagged"
-      let resetFromMap = false;
-      let navDir = null; // "next" | "prev" | "fade" | null
-      let lastFocused = null;
-      let toastTimer = null;
-
-      // DOM refs
       const els = {
         themeMeta: document.getElementById("theme-color-meta"),
         themeBtn: document.getElementById("theme-btn"),
@@ -2737,6 +1088,9 @@
         openMapBtn: document.getElementById("open-map-btn"),
         mapBtnCount: document.getElementById("map-btn-count"),
         resetBtn: document.getElementById("reset-btn"),
+        openNotesBtn: document.getElementById("open-notes-btn"),
+        notesOverlay: document.getElementById("notes-overlay"),
+        closeNotesBtn: document.getElementById("close-notes-btn"),
         progCorrect: document.getElementById("prog-correct"),
         progWrong: document.getElementById("prog-wrong"),
         statsChips: document.getElementById("stats-chips"),
@@ -2765,877 +1119,280 @@
         toast: document.getElementById("toast")
       };
 
-      function esc(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
-      function getQuestion(id) {
-        return QUESTIONS.find(q => q.id === id);
-      }
-
-      function isCorrect(q) {
-        const picked = state.answers[q.id];
-        return picked !== undefined && picked === q.answer;
-      }
-
-      function isWrong(q) {
-        const picked = state.answers[q.id];
-        return picked !== undefined && picked !== q.answer;
-      }
-
-      function getFilteredQuestions(filterId = state.filter) {
-        switch (filterId) {
-          case "in_scope":   return QUESTIONS.filter(q => !q.oos);
-          case "oos":        return QUESTIONS.filter(q => q.oos);
-          case "unanswered": return QUESTIONS.filter(q => state.answers[q.id] === undefined);
-          case "wrong":      return QUESTIONS.filter(q => isWrong(q));
-          case "flagged":    return QUESTIONS.filter(q => !!state.flagged[q.id]);
-          default:           return QUESTIONS;
-        }
-      }
-
-      function computeStats(list) {
-        let correct = 0;
-        let wrong = 0;
-        let flagged = 0;
+      const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      const getQ = id => QUESTIONS.find(q => q.id === id);
+      const isWrong = q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer;
+      const getFiltered = (fid = state.filter) => {
+        if (["lec1", "lec2", "lec3", "gap"].includes(fid)) return QUESTIONS.filter(q => q.group === fid);
+        if (fid === "unanswered") return QUESTIONS.filter(q => state.answers[q.id] === undefined);
+        if (fid === "wrong") return QUESTIONS.filter(isWrong);
+        if (fid === "flagged") return QUESTIONS.filter(q => !!state.flagged[q.id]);
+        return QUESTIONS;
+      };
+      const computeStats = list => {
+        let correct = 0, wrong = 0, flagged = 0;
         for (const q of list) {
-          if (state.answers[q.id] !== undefined) {
-            if (state.answers[q.id] === q.answer) correct++;
-            else wrong++;
-          }
+          if (state.answers[q.id] !== undefined) { if (state.answers[q.id] === q.answer) correct++; else wrong++; }
           if (state.flagged[q.id]) flagged++;
         }
         const answered = correct + wrong;
-        const total = list.length;
-        const unanswered = total - answered;
-        const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-        const totalPct = total > 0 ? Math.round((correct / total) * 100) : 0;
-        return { total, answered, unanswered, correct, wrong, flagged, acc, totalPct };
-      }
+        return { total: list.length, answered, unanswered: list.length - answered, correct, wrong, flagged, acc: answered ? Math.round((correct / answered) * 100) : 0 };
+      };
 
       function applyTheme() {
         document.documentElement.setAttribute("data-theme", state.theme);
-        const isDark = state.theme === "dark";
-        els.themeIcon.innerHTML = isDark ? ICONS.sun : ICONS.moon;
-        els.themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-        els.themeMeta.setAttribute("content", isDark ? "#0E0F12" : "#F5F5F7");
+        const dark = state.theme === "dark";
+        els.themeIcon.innerHTML = dark ? ICONS.sun : ICONS.moon;
+        els.themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        els.themeMeta.setAttribute("content", dark ? "#0E0F12" : "#F5F5F7");
       }
-
       function showToast(msg) {
-        els.toast.textContent = msg;
-        els.toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2300);
+        els.toast.textContent = msg; els.toast.classList.add("show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2200);
       }
 
-      function ensureValidCurrentId(list) {
-        if (list.length === 0) return null;
-        if (list.some(q => q.id === state.currentId)) return state.currentId;
-        state.currentId = list[0].id;
-        return state.currentId;
-      }
-
-      function scrollTopIfNeeded() {
-        if (window.scrollY > 90) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      }
-
-      // ==================== RENDERING ====================
       function renderHeaderAndToolbar() {
-        const allStats = computeStats(QUESTIONS);
-        const scopeBase = state.filter === "in_scope"
-          ? QUESTIONS.filter(q => !q.oos)
-          : state.filter === "oos"
-            ? QUESTIONS.filter(q => q.oos)
-            : QUESTIONS;
-        const railStats = computeStats(scopeBase);
-        const correctW = railStats.total ? (railStats.correct / railStats.total) * 100 : 0;
-        const wrongW = railStats.total ? (railStats.wrong / railStats.total) * 100 : 0;
-
-        els.progCorrect.style.width = `${correctW}%`;
-        els.progWrong.style.width = `${wrongW}%`;
-        els.mapBtnCount.textContent = `${allStats.answered}/${allStats.total}`;
-
+        const all = computeStats(QUESTIONS);
+        const rail = computeStats(["lec1", "lec2", "lec3", "gap"].includes(state.filter) ? getFiltered(state.filter) : QUESTIONS);
+        els.progCorrect.style.width = `${rail.total ? (rail.correct / rail.total) * 100 : 0}%`;
+        els.progWrong.style.width = `${rail.total ? (rail.wrong / rail.total) * 100 : 0}%`;
+        els.mapBtnCount.textContent = `${all.answered}/${all.total}`;
         els.statsChips.innerHTML = `
-          <span class="stat-pill">${allStats.answered}/${allStats.total} answered</span>
-          <span class="stat-pill correct"><span class="dot" aria-hidden="true"></span>${allStats.correct}</span>
-          <span class="stat-pill wrong"><span class="dot" aria-hidden="true"></span>${allStats.wrong}</span>
+          <span class="stat-pill">${all.answered}/${all.total}</span>
+          <span class="stat-pill correct"><span class="dot"></span>${all.correct}</span>
+          <span class="stat-pill wrong"><span class="dot"></span>${all.wrong}</span>
         `;
-
-        if (state.view === "summary") {
-          els.toggleSummaryBtn.innerHTML = `${ICONS.chevLeft} Back to Quiz`;
-          els.toggleSummaryBtn.setAttribute("aria-label", "Back to quiz");
-        } else {
-          els.toggleSummaryBtn.innerHTML = `${ICONS.chart} Results`;
-          els.toggleSummaryBtn.setAttribute("aria-label", "View results summary");
-        }
-
-        // Filter chips
-        const chipsHtml = FILTERS.map(f => {
-          const count = getFilteredQuestions(f.id).length;
-          const active = state.filter === f.id;
-          const extraClass = f.id === "oos" ? " oos-chip" : "";
-          return `
-            <button type="button" role="tab" aria-selected="${active}"
-              class="chip${active ? " active" : ""}${extraClass}"
-              data-filter="${f.id}">
-              <span>${esc(f.label)}</span>
-              <span class="chip-count tabular">${count}</span>
-            </button>
-          `;
-        }).join("");
-        els.filterStrip.innerHTML = chipsHtml;
+        els.toggleSummaryBtn.innerHTML = state.view === "summary" ? `${ICONS.chevLeft} Back` : `${ICONS.chart} Results`;
+        els.filterStrip.innerHTML = FILTERS.map(f => `
+          <button type="button" role="tab" aria-selected="${state.filter === f.id}"
+            class="chip${state.filter === f.id ? " active" : ""}${f.id === "gap" ? " gap-chip" : ""}" data-filter="${f.id}">
+            <span>${esc(f.label)}</span><span class="chip-count tabular">${getFiltered(f.id).length}</span>
+          </button>
+        `).join("");
         els.filterStrip.style.display = state.view === "summary" ? "none" : "flex";
       }
 
-      function renderFigure1Html() {
-        const lines = FIGURE_1_LINES.map((html, i) => `
-          <div class="sql-line"><span class="sql-ln">${i + 1}.</span><span class="sql-code">${html}</span></div>
-        `).join("");
-
-        return `
-          <div class="figure-box" data-open="${state.figureOpen ? "true" : "false"}" id="figure-box">
-            <button type="button" class="figure-header" id="figure-toggle" aria-expanded="${state.figureOpen ? "true" : "false"}">
-              <span>Given Figure 1 <span class="fig-sub">· SQL context for Q15–Q20</span></span>
-              <span class="chev">${ICONS.chevDown}</span>
-            </button>
-            <div class="figure-body code-scroll" role="region" aria-label="Figure 1 SQL statements">${lines}</div>
-          </div>
-        `;
-      }
-
       function renderQuizView() {
-        const list = getFilteredQuestions();
-        const totalInList = list.length;
-
-        if (totalInList === 0) {
-          const messages = {
-            wrong: ["No mistakes so far", "Every answered question is correct. Keep going!"],
-            flagged: ["No flagged questions", "Tap the bookmark icon on any question to save it for review."],
-            unanswered: ["All 50 questions answered", "Check your Results summary or retake the exam anytime."]
-          };
-          const [title, desc] = messages[state.filter] || ["Nothing in this filter", "Switch back to All questions to continue."];
-          const primaryBtn = state.filter === "unanswered"
-            ? `<button type="button" class="btn btn-primary" id="empty-summary-btn">View Results</button>`
-            : `<button type="button" class="btn btn-primary" id="empty-all-btn">Show All Questions</button>`;
-
-          els.viewMount.innerHTML = `
-            <section class="empty-card anim-fade">
-              <div class="empty-icon">${ICONS.inbox}</div>
-              <h2 class="empty-title">${esc(title)}</h2>
-              <p class="empty-desc">${esc(desc)}</p>
-              ${primaryBtn}
-            </section>
-          `;
-          els.kbdHint.style.visibility = "hidden";
-          updateBottomBar(null, 0, 0);
-          return;
+        const list = getFiltered();
+        if (!list.length) {
+          const msgs = { wrong: ["No mistakes so far", "Every answered question is right!"], flagged: ["No flagged questions", "Bookmark any question to revisit it here."], unanswered: ["All 30 completed!", "Check your Results summary or retake anytime."] };
+          const [t, d] = msgs[state.filter] || ["Empty filter", "Switch back to All questions."];
+          els.viewMount.innerHTML = `<section class="empty-card anim-fade"><div class="empty-icon">${ICONS.inbox}</div><h2 class="empty-title">${esc(t)}</h2><p class="empty-desc">${esc(d)}</p><button type="button" class="btn btn-primary" id="${state.filter === "unanswered" ? "empty-summary-btn" : "empty-all-btn"}">${state.filter === "unanswered" ? "View Results" : "Show All"}</button></section>`;
+          els.kbdHint.style.visibility = "hidden"; els.bottomBar.style.display = "none"; return;
         }
-
-        ensureValidCurrentId(list);
-        const idx = list.findIndex(q => q.id === state.currentId);
-        const q = list[idx];
-        const picked = state.answers[q.id];
-        const answered = picked !== undefined;
-        const flagged = !!state.flagged[q.id];
-        const animClass = navDir === "next" ? "anim-next" : navDir === "prev" ? "anim-prev" : navDir === "fade" ? "anim-fade" : "";
+        if (!list.some(q => q.id === state.currentId)) state.currentId = list[0].id;
+        const idx = list.findIndex(q => q.id === state.currentId), q = list[idx];
+        const picked = state.answers[q.id], answered = picked !== undefined, flagged = !!state.flagged[q.id];
+        const anim = navDir === "next" ? "anim-next" : navDir === "prev" ? "anim-prev" : navDir === "fade" ? "anim-fade" : "";
         navDir = null;
 
-        const isLast = idx === totalInList - 1;
-        const partLabel = q.part === "A" ? "Part A · MCQ" : "Part B · True / False";
-        const posLabel = state.filter === "all" ? `of ${QUESTIONS.length}` : `${idx + 1} of ${totalInList} in filter`;
-
-        const optionsHtml = q.options.map(opt => {
-          const isPicked = picked === opt.id;
-          const isAnswer = opt.id === q.answer;
-          let stateClasses = "";
-          let statusIcon = "";
-
+        const optsHtml = q.options.map(o => {
+          let cls = "", ic = "";
           if (answered) {
-            if (isAnswer) {
-              stateClasses = " is-correct";
-              statusIcon = `<span class="opt-status-icon" aria-label="Correct answer">${ICONS.check}</span>`;
-            } else if (isPicked && !isAnswer) {
-              stateClasses = " is-wrong";
-              statusIcon = `<span class="opt-status-icon" aria-label="Your incorrect choice">${ICONS.x}</span>`;
-            } else {
-              stateClasses = " is-dimmed";
-            }
+            if (o.id === q.answer) { cls = " is-correct"; ic = `<span class="opt-status-icon">${ICONS.check}</span>`; }
+            else if (picked === o.id) { cls = " is-wrong"; ic = `<span class="opt-status-icon">${ICONS.x}</span>`; }
+            else cls = " is-dimmed";
           }
-          if (opt.cropped) stateClasses += " is-cropped";
-
-          const textHtml = opt.code ? `<code>${esc(opt.text)}</code>` : esc(opt.text);
-          const noteHtml = opt.note ? `<span class="opt-note">${esc(opt.note)}</span>` : "";
-
-          return `
-            <button type="button" class="opt-btn${stateClasses}"
-              data-opt="${esc(opt.id)}"
-              ${answered ? "disabled" : ""}
-              aria-pressed="${isPicked ? "true" : "false"}">
-              <span class="opt-letter">${esc(opt.label)}</span>
-              <span class="opt-content">
-                <span class="opt-text">${textHtml}</span>
-                ${noteHtml}
-              </span>
-              ${statusIcon}
-            </button>
-          `;
+          return `<button type="button" class="opt-btn${cls}" data-opt="${o.id}" ${answered ? "disabled" : ""} aria-pressed="${picked === o.id}"><span class="opt-letter">${o.label}</span><span class="opt-content"><span class="opt-text">${esc(o.text)}</span></span>${ic}</button>`;
         }).join("");
 
-        let feedbackHtml = "";
+        let fb = "";
         if (answered) {
-          const right = picked === q.answer;
-          const correctOpt = q.options.find(o => o.id === q.answer);
-          const extraHtml = q.extra ? `<div class="feedback-extra">${esc(q.extra)}</div>` : "";
-          feedbackHtml = `
-            <div class="feedback ${right ? "correct" : "wrong"}" role="status" aria-live="polite">
-              <div class="feedback-icon" aria-hidden="true">${right ? ICONS.check : ICONS.x}</div>
-              <div class="feedback-body">
-                <div class="feedback-title">
-                  ${right ? "Correct!" : `Incorrect — Answer is (${esc(correctOpt.label)}) ${esc(correctOpt.text)}`}
-                </div>
-                <div class="feedback-reason">
-                  <strong>Answer Key:</strong> ${esc(q.reason)}
-                </div>
-                ${extraHtml}
-                <button type="button" class="change-answer-btn" id="clear-one-btn">Clear this answer</button>
-              </div>
-            </div>
-          `;
+          const ok = picked === q.answer, co = q.options.find(o => o.id === q.answer);
+          fb = `<div class="feedback ${ok ? "correct" : "wrong"}" role="status" aria-live="polite"><div class="feedback-icon">${ok ? ICONS.check : ICONS.x}</div><div class="feedback-body"><div class="feedback-title">${ok ? "Correct!" : `Incorrect — Answer is (${co.label}) ${esc(co.text)}`}</div><div class="feedback-reason"><strong>Why:</strong> ${esc(q.reason)}</div><button type="button" class="change-answer-btn" id="clear-one-btn">Clear this answer</button></div></div>`;
         }
 
-        const oosBannerHtml = q.oos ? `
-          <div class="oos-banner" role="note">
-            ${ICONS.alert}
-            <span><strong>Not in Curriculum (NoSQL / MongoDB / Zero Trust):</strong> Marked red on the exam sheet — you can skip it using the <strong>In-Scope</strong> filter or practice it anyway.</span>
-          </div>
-        ` : "";
-
         els.viewMount.innerHTML = `
-          <article class="card ${animClass}" id="question-card" aria-label="Question ${q.id}">
+          <article class="card ${anim}" aria-label="Question ${q.id}">
             <div class="q-header">
               <div class="q-meta">
                 <span class="q-num tabular">Q${q.id}</span>
-                <span class="q-pos tabular">${esc(posLabel)}</span>
-                <span class="badge badge-part">${esc(partLabel)}</span>
-                ${q.oos ? `<span class="badge badge-oos">Out of Scope</span>` : ""}
+                <span class="q-pos tabular">${state.filter === "all" ? `of ${QUESTIONS.length}` : `${idx + 1} of ${list.length}`}</span>
+                <span class="badge ${q.gap ? "badge-gap" : "badge-part"}">${q.gap ? "★ " : ""}${esc(q.tag)}</span>
               </div>
-              <button type="button" class="flag-btn" id="flag-btn"
-                aria-pressed="${flagged ? "true" : "false"}"
-                aria-label="${flagged ? "Remove bookmark from question" : "Flag question for review"}"
-                title="${flagged ? "Flagged (F)" : "Flag for review (F)"}">
-                ${ICONS.flag(flagged)}
-              </button>
+              <button type="button" class="flag-btn" id="flag-btn" aria-pressed="${flagged}" aria-label="Flag question">${ICONS.flag(flagged)}</button>
             </div>
-
-            ${oosBannerHtml}
-            ${q.figure ? renderFigure1Html() : ""}
-
             <h1 class="q-text">${esc(q.text)}</h1>
-
-            <div class="options${q.part === "B" ? " tf-grid" : ""}" role="group" aria-label="Answer choices">
-              ${optionsHtml}
-            </div>
-
-            ${feedbackHtml}
-
+            <div class="options" role="group">${optsHtml}</div>
+            ${fb}
             <div class="card-nav">
-              <button type="button" class="btn" id="desk-prev" ${idx === 0 ? "disabled" : ""}>
-                ${ICONS.chevLeft} Previous
-              </button>
-              <button type="button" class="btn btn-ghost tabular" id="desk-map">
-                ${ICONS.grid} ${idx + 1} / ${totalInList}
-              </button>
-              <button type="button" class="btn btn-primary" id="desk-next">
-                ${isLast ? "View Results" : "Next"} ${ICONS.chevRight}
-              </button>
+              <button type="button" class="btn" id="desk-prev" ${idx === 0 ? "disabled" : ""}>${ICONS.chevLeft} Previous</button>
+              <button type="button" class="btn btn-ghost tabular" id="desk-map">${ICONS.grid} ${idx + 1} / ${list.length}</button>
+              <button type="button" class="btn btn-primary" id="desk-next">${idx === list.length - 1 ? "View Results" : "Next"} ${ICONS.chevRight}</button>
             </div>
           </article>
         `;
-
         els.kbdHint.style.visibility = "visible";
-        updateBottomBar(q, idx, totalInList);
-      }
-
-      function updateBottomBar(q, idx, totalInList) {
-        if (state.view === "summary" || !q) {
-          els.bottomBar.style.display = "none";
-          return;
-        }
         els.bottomBar.style.display = "";
         els.bbPrev.disabled = idx === 0;
-        els.bbMapLabel.textContent = `${idx + 1} / ${totalInList}`;
-        const isLast = idx === totalInList - 1;
-        els.bbNextLabel.textContent = isLast ? "Results" : "Next";
+        els.bbMapLabel.textContent = `${idx + 1} / ${list.length}`;
+        els.bbNextLabel.textContent = idx === list.length - 1 ? "Results" : "Next";
       }
 
       function renderSummaryView() {
-        const allStats = computeStats(QUESTIONS);
-        const inScopeStats = computeStats(QUESTIONS.filter(q => !q.oos));
-        const oosStats = computeStats(QUESTIONS.filter(q => q.oos));
-
-        const r = 62;
-        const circ = 2 * Math.PI * r;
-        const displayPct = inScopeStats.answered > 0 ? inScopeStats.acc : 0;
-        const ringColor = displayPct >= 80
-          ? "var(--success-solid)"
-          : displayPct >= 50
-            ? "var(--accent)"
-            : inScopeStats.answered > 0
-              ? "var(--danger-solid)"
-              : "var(--border-strong)";
-        const dashOffset = circ - (displayPct / 100) * circ;
-
-        let headline = "Ready when you are";
-        let subtitle = "Start answering questions to track your exam readiness.";
-        if (inScopeStats.answered > 0) {
-          if (displayPct >= 90) { headline = "Excellent mastery!"; subtitle = "You are crushing the in-scope questions."; }
-          else if (displayPct >= 75) { headline = "Strong progress"; subtitle = "Review your few mistakes to lock in a top score."; }
-          else if (displayPct >= 50) { headline = "Getting there"; subtitle = "Focus on the missed questions below and try again."; }
-          else { headline = "Keep practicing"; subtitle = "Use the answer key notes on each missed question."; }
-        }
-
-        const reviewRows = QUESTIONS.map(q => {
-          const picked = state.answers[q.id];
-          const right = picked !== undefined && picked === q.answer;
-          const wrong = picked !== undefined && picked !== q.answer;
-          const badgeClass = right ? "correct" : wrong ? "wrong" : "";
-          const pickedOpt = q.options.find(o => o.id === picked);
-          const correctOpt = q.options.find(o => o.id === q.answer);
-
-          let statusText = "Not answered";
-          if (right) statusText = `Correct (${correctOpt.label})`;
-          else if (wrong) statusText = `You: (${pickedOpt.label}) · Key: (${correctOpt.label})`;
-
-          return `
-            <button type="button" class="review-item" data-jump="${q.id}">
-              <span class="rev-badge tabular ${badgeClass}">Q${q.id}</span>
-              <span class="rev-body">
-                <div class="rev-q">${esc(q.text)}</div>
-                <div class="rev-meta">
-                  <span>${esc(statusText)}</span>
-                  ${q.oos ? `<span class="rev-oos">· Out of Scope</span>` : ""}
-                  ${state.flagged[q.id] ? `<span>· Flagged</span>` : ""}
-                </div>
-              </span>
-            </button>
-          `;
+        const all = computeStats(QUESTIONS), l1 = computeStats(getFiltered("lec1")), l2 = computeStats(getFiltered("lec2")), l3 = computeStats(getFiltered("lec3")), gap = computeStats(getFiltered("gap"));
+        const r = 62, circ = 2 * Math.PI * r, pct = all.answered ? all.acc : 0;
+        const rc = pct >= 80 ? "var(--success-solid)" : pct >= 50 ? "var(--accent)" : all.answered ? "var(--danger-solid)" : "var(--border-strong)";
+        const rows = QUESTIONS.map(q => {
+          const p = state.answers[q.id], ok = p !== undefined && p === q.answer, bad = p !== undefined && p !== q.answer;
+          const po = q.options.find(o => o.id === p), co = q.options.find(o => o.id === q.answer);
+          const st = ok ? `Correct (${co.label})` : bad ? `You: (${po.label}) · Key: (${co.label})` : "Not answered";
+          return `<button type="button" class="review-item" data-jump="${q.id}"><span class="rev-badge tabular ${ok ? "correct" : bad ? "wrong" : ""}">Q${q.id}</span><span class="rev-body"><div class="rev-q">${esc(q.text)}</div><div class="rev-meta"><span>${esc(st)}</span><span>· ${esc(q.tag)}</span></div></span></button>`;
         }).join("");
-
         els.viewMount.innerHTML = `
           <section class="summary-card anim-fade">
-            <div class="ring-wrap">
-              <svg class="ring-svg" viewBox="0 0 148 148" aria-hidden="true">
-                <circle class="ring-track" cx="74" cy="74" r="${r}" />
-                <circle class="ring-fill" cx="74" cy="74" r="${r}"
-                  style="stroke:${ringColor}; stroke-dasharray:${circ}; stroke-dashoffset:${dashOffset}" />
-              </svg>
-              <div class="ring-center tabular">
-                <span class="ring-pct">${displayPct}%</span>
-                <span class="ring-label">In-Scope</span>
-              </div>
-            </div>
-
-            <h1 class="summary-title">${esc(headline)}</h1>
-            <p class="summary-sub">${esc(subtitle)}</p>
-
+            <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 148 148"><circle class="ring-track" cx="74" cy="74" r="${r}"/><circle class="ring-fill" cx="74" cy="74" r="${r}" style="stroke:${rc};stroke-dasharray:${circ};stroke-dashoffset:${circ - (pct / 100) * circ}"/></svg><div class="ring-center tabular"><span class="ring-pct">${pct}%</span><span class="ring-label">Accuracy</span></div></div>
+            <h1 class="summary-title">${all.answered ? (pct >= 85 ? "Crushing COM104!" : pct >= 60 ? "Solid progress" : "Keep drilling!") : "Ready to practice"}</h1>
+            <p class="summary-sub">Lecs 1–3 Refresh + Prob / Time-Series Gap Pack (30 MCQs)</p>
             <div class="summary-grid tabular">
-              <div class="sum-stat">
-                <div class="sum-stat-label">Answered</div>
-                <div class="sum-stat-val">${allStats.answered}/${allStats.total}</div>
-              </div>
-              <div class="sum-stat">
-                <div class="sum-stat-label">Correct</div>
-                <div class="sum-stat-val correct">${allStats.correct}</div>
-              </div>
-              <div class="sum-stat">
-                <div class="sum-stat-label">Wrong</div>
-                <div class="sum-stat-val wrong">${allStats.wrong}</div>
-              </div>
-              <div class="sum-stat">
-                <div class="sum-stat-label">Flagged</div>
-                <div class="sum-stat-val">${allStats.flagged}</div>
-              </div>
+              <div class="sum-stat"><div class="sum-stat-label">Answered</div><div class="sum-stat-val">${all.answered}/${all.total}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Correct</div><div class="sum-stat-val correct">${all.correct}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Wrong</div><div class="sum-stat-val wrong">${all.wrong}</div></div>
+              <div class="sum-stat"><div class="sum-stat-label">Flagged</div><div class="sum-stat-val">${all.flagged}</div></div>
             </div>
-
             <div class="scope-compare tabular">
-              <div class="scope-row">
-                <div>
-                  <div class="scope-row-title">In-Scope Curriculum (42)</div>
-                  <div class="scope-row-sub">${inScopeStats.answered} answered · ${inScopeStats.wrong} wrong</div>
-                </div>
-                <div class="scope-row-score" style="color:var(--accent)">${inScopeStats.correct}/${inScopeStats.total}</div>
-              </div>
-              <div class="scope-row">
-                <div>
-                  <div class="scope-row-title">Red-Marked / Out of Scope (8)</div>
-                  <div class="scope-row-sub">NoSQL · MongoDB · Zero Trust</div>
-                </div>
-                <div class="scope-row-score">${oosStats.correct}/${oosStats.total}</div>
-              </div>
+              <div class="scope-row"><div><div class="scope-row-title">Lec 1 &amp; Stats (Q1–Q5)</div><div class="scope-row-sub">${l1.answered} answered</div></div><div class="scope-row-score" style="color:var(--accent)">${l1.correct}/${l1.total}</div></div>
+              <div class="scope-row"><div><div class="scope-row-title">Lec 2 · Wrangling (Q6–Q16)</div><div class="scope-row-sub">${l2.answered} answered</div></div><div class="scope-row-score" style="color:var(--accent)">${l2.correct}/${l2.total}</div></div>
+              <div class="scope-row"><div><div class="scope-row-title">Lec 3 · Encoding (Q17–Q23)</div><div class="scope-row-sub">${l3.answered} answered</div></div><div class="scope-row-score" style="color:var(--accent)">${l3.correct}/${l3.total}</div></div>
+              <div class="scope-row"><div><div class="scope-row-title">★ Hidden Gap Pack (Q24–Q30)</div><div class="scope-row-sub">${gap.answered} answered</div></div><div class="scope-row-score" style="color:var(--gap-text)">${gap.correct}/${gap.total}</div></div>
             </div>
-
             <div class="summary-actions">
-              ${allStats.wrong > 0 ? `<button type="button" class="btn btn-primary" id="sum-review-wrong">Review Wrong (${allStats.wrong})</button>` : ""}
-              ${allStats.flagged > 0 ? `<button type="button" class="btn" id="sum-review-flagged">Review Flagged (${allStats.flagged})</button>` : ""}
-              ${allStats.unanswered > 0 ? `<button type="button" class="btn ${allStats.wrong === 0 ? "btn-primary" : ""}" id="sum-continue">Continue Remaining (${allStats.unanswered})</button>` : ""}
+              ${all.wrong ? `<button type="button" class="btn btn-primary" id="sum-review-wrong">Review Wrong (${all.wrong})</button>` : ""}
+              ${all.flagged ? `<button type="button" class="btn" id="sum-review-flagged">Review Flagged (${all.flagged})</button>` : ""}
+              ${all.unanswered ? `<button type="button" class="btn ${all.wrong ? "" : "btn-primary"}" id="sum-continue">Continue (${all.unanswered})</button>` : ""}
               <button type="button" class="btn" id="sum-reset">Reset &amp; Retake</button>
             </div>
           </section>
-
-          <section class="review-list-card">
-            <div class="review-list-header">
-              <h3>All 50 Questions</h3>
-              <span class="badge badge-part">Tap any row to jump</span>
-            </div>
-            <div>${reviewRows}</div>
-          </section>
+          <section class="review-list-card"><div class="review-list-header"><h3>All 30 Questions</h3><span class="badge badge-part">Tap to jump</span></div><div>${rows}</div></section>
         `;
-
-        els.kbdHint.style.visibility = "hidden";
-        updateBottomBar(null, 0, 0);
+        els.kbdHint.style.visibility = "hidden"; els.bottomBar.style.display = "none";
       }
 
       function renderNavigatorGrid() {
-        const allStats = computeStats(QUESTIONS);
-        els.mapSub.textContent = `${allStats.answered} of ${allStats.total} answered · ${allStats.unanswered} left`;
-        els.mapFooterMeta.textContent = `${allStats.answered} answered · ${allStats.unanswered} left`;
-
+        const all = computeStats(QUESTIONS);
+        els.mapSub.textContent = `${all.answered} of ${all.total} answered · ${all.unanswered} left`;
+        els.mapFooterMeta.textContent = `${all.answered} answered · ${all.unanswered} left`;
         els.mapStats.innerHTML = `
-          <button type="button" class="map-stat correct${mapFilter === "correct" ? " active" : ""}" data-map-filter="${mapFilter === "correct" ? "all" : "correct"}" aria-pressed="${mapFilter === "correct"}">
-            <span class="map-stat-num"><span aria-hidden="true">✓</span>${allStats.correct}</span>
-            <span class="map-stat-lbl">Correct</span>
-          </button>
-          <button type="button" class="map-stat wrong${mapFilter === "wrong" ? " active" : ""}" data-map-filter="${mapFilter === "wrong" ? "all" : "wrong"}" aria-pressed="${mapFilter === "wrong"}">
-            <span class="map-stat-num"><span aria-hidden="true">✗</span>${allStats.wrong}</span>
-            <span class="map-stat-lbl">Wrong</span>
-          </button>
-          <button type="button" class="map-stat left${mapFilter === "unanswered" ? " active" : ""}" data-map-filter="${mapFilter === "unanswered" ? "all" : "unanswered"}" aria-pressed="${mapFilter === "unanswered"}">
-            <span class="map-stat-num">${allStats.unanswered}</span>
-            <span class="map-stat-lbl">Left</span>
-          </button>
+          <button type="button" class="map-stat correct${mapFilter === "correct" ? " active" : ""}" data-map-filter="${mapFilter === "correct" ? "all" : "correct"}"><span class="map-stat-num">✓${all.correct}</span><span class="map-stat-lbl">Correct</span></button>
+          <button type="button" class="map-stat wrong${mapFilter === "wrong" ? " active" : ""}" data-map-filter="${mapFilter === "wrong" ? "all" : "wrong"}"><span class="map-stat-num">✗${all.wrong}</span><span class="map-stat-lbl">Wrong</span></button>
+          <button type="button" class="map-stat left${mapFilter === "unanswered" ? " active" : ""}" data-map-filter="${mapFilter === "unanswered" ? "all" : "unanswered"}"><span class="map-stat-num">${all.unanswered}</span><span class="map-stat-lbl">Left</span></button>
         `;
-
-        const mapFilterDefs = [
-          { id: "all", label: `All (${allStats.total})` },
-          { id: "correct", label: `Correct (${allStats.correct})` },
-          { id: "wrong", label: `Wrong (${allStats.wrong})` },
-          { id: "unanswered", label: `Left (${allStats.unanswered})` },
-          { id: "flagged", label: `Flagged (${allStats.flagged})` }
-        ];
-        els.mapFilters.innerHTML = mapFilterDefs.map(f => `
-          <button type="button" role="tab" aria-selected="${mapFilter === f.id}"
-            class="map-chip tabular${mapFilter === f.id ? " active" : ""}"
-            data-map-filter="${f.id}">${esc(f.label)}</button>
-        `).join("");
-
-        const matchMap = q => {
-          const picked = state.answers[q.id];
-          if (mapFilter === "correct") return picked !== undefined && picked === q.answer;
-          if (mapFilter === "wrong") return picked !== undefined && picked !== q.answer;
-          if (mapFilter === "unanswered") return picked === undefined;
+        const mfDefs = [{ id: "all", label: `All (${all.total})` }, { id: "correct", label: `Correct (${all.correct})` }, { id: "wrong", label: `Wrong (${all.wrong})` }, { id: "unanswered", label: `Left (${all.unanswered})` }, { id: "flagged", label: `Flagged (${all.flagged})` }];
+        els.mapFilters.innerHTML = mfDefs.map(f => `<button type="button" class="map-chip tabular${mapFilter === f.id ? " active" : ""}" data-map-filter="${f.id}">${esc(f.label)}</button>`).join("");
+        const match = q => {
+          const p = state.answers[q.id];
+          if (mapFilter === "correct") return p !== undefined && p === q.answer;
+          if (mapFilter === "wrong") return p !== undefined && p !== q.answer;
+          if (mapFilter === "unanswered") return p === undefined;
           if (mapFilter === "flagged") return !!state.flagged[q.id];
           return true;
         };
-
-        const makeTile = q => {
-          const picked = state.answers[q.id];
-          const cls = ["q-tile", "tabular"];
-          if (q.oos) cls.push("is-oos");
-          let statusSymbol = "·";
-          let statusWord = "unanswered";
-          if (picked !== undefined) {
-            if (picked === q.answer) {
-              cls.push("is-correct");
-              statusSymbol = "✓";
-              statusWord = "correct";
-            } else {
-              cls.push("is-wrong");
-              statusSymbol = "✗";
-              statusWord = "wrong";
-            }
-          }
+        const tile = q => {
+          const p = state.answers[q.id], cls = ["q-tile", "tabular"];
+          if (q.gap) cls.push("is-gap");
+          let sym = "·";
+          if (p !== undefined) { if (p === q.answer) { cls.push("is-correct"); sym = "✓"; } else { cls.push("is-wrong"); sym = "✗"; } }
           if (q.id === state.currentId && state.view === "quiz") cls.push("is-current");
-
-          const aria = `Question ${q.id}, ${statusWord}${q.oos ? ", out of scope" : ""}${state.flagged[q.id] ? ", flagged" : ""}`;
-
-          return `
-            <button type="button" class="${cls.join(" ")}" data-jump="${q.id}" aria-label="${esc(aria)}">
-              <span>${q.id}</span>
-              <span class="tile-status" aria-hidden="true">${statusSymbol}</span>
-              ${state.flagged[q.id] ? `<span class="tile-flag" aria-hidden="true"></span>` : ""}
-              ${q.oos ? `<span class="tile-oos-dot" aria-hidden="true"></span>` : ""}
-            </button>
-          `;
+          return `<button type="button" class="${cls.join(" ")}" data-jump="${q.id}"><span>${q.id}</span><span class="tile-status">${sym}</span>${state.flagged[q.id] ? `<span class="tile-flag"></span>` : ""}${q.gap ? `<span class="tile-gap-dot"></span>` : ""}</button>`;
         };
-
-        const partA = QUESTIONS.filter(q => q.part === "A" && matchMap(q));
-        const partB = QUESTIONS.filter(q => q.part === "B" && matchMap(q));
-
-        if (partA.length === 0 && partB.length === 0) {
-          const emptyMsg = {
-            correct: "No correct answers yet — start solving!",
-            wrong: "No wrong answers — nice work!",
-            unanswered: "You answered every single question!",
-            flagged: "No flagged questions yet."
-          }[mapFilter] || "No matching questions.";
-          els.mapGroups.innerHTML = `
-            <div class="map-empty">
-              <div>${esc(emptyMsg)}</div>
-              <button type="button" data-map-filter="all">Show all 50 questions</button>
-            </div>
-          `;
-          return;
-        }
-
-        let html = "";
-        if (partA.length > 0) {
-          html += `<div class="nav-group-label"><span>Part A — Multiple Choice (Q1–Q40)</span><span class="tabular">${partA.length}</span></div>`;
-          html += `<div class="q-grid">${partA.map(makeTile).join("")}</div>`;
-        }
-        if (partB.length > 0) {
-          html += `<div class="nav-group-label"><span>Part B — True or False (Q41–Q50)</span><span class="tabular">${partB.length}</span></div>`;
-          html += `<div class="q-grid">${partB.map(makeTile).join("")}</div>`;
-        }
-        els.mapGroups.innerHTML = html;
+        const sections = [
+          ["Lec 1 & Stats Intro (Q1–Q5)", QUESTIONS.filter(q => q.group === "lec1" && match(q))],
+          ["Lec 2 · Wrangling & Linkage (Q6–Q16)", QUESTIONS.filter(q => q.group === "lec2" && match(q))],
+          ["Lec 3 · Encoding & Resampling (Q17–Q23)", QUESTIONS.filter(q => q.group === "lec3" && match(q))],
+          ["★ Hidden Gap Pack (Q24–Q30)", QUESTIONS.filter(q => q.group === "gap" && match(q))]
+        ].filter(([, arr]) => arr.length);
+        if (!sections.length) { els.mapGroups.innerHTML = `<div class="map-empty"><div>No matching questions.</div><button type="button" data-map-filter="all">Show all 30 questions</button></div>`; return; }
+        els.mapGroups.innerHTML = sections.map(([lbl, arr]) => `<div class="nav-group-label"><span>${lbl}</span><span>${arr.length}</span></div><div class="q-grid">${arr.map(tile).join("")}</div>`).join("");
       }
 
-      function render() {
-        applyTheme();
-        renderHeaderAndToolbar();
-        if (state.view === "summary") renderSummaryView();
-        else renderQuizView();
-        if (els.mapOverlay.classList.contains("open")) renderNavigatorGrid();
+      function render() { applyTheme(); renderHeaderAndToolbar(); if (state.view === "summary") renderSummaryView(); else renderQuizView(); if (els.mapOverlay.classList.contains("open")) renderNavigatorGrid(); }
+      function selectOpt(optId) { const q = getQ(state.currentId); if (!q || state.answers[q.id] !== undefined) return; state.answers[q.id] = optId; saveState(); render(); }
+      function step(d) {
+        const list = getFiltered(); if (!list.length) return;
+        const i = list.findIndex(q => q.id === state.currentId); if (i === -1) return;
+        if (d > 0 && i === list.length - 1) { state.view = "summary"; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+        const n = Math.max(0, Math.min(list.length - 1, i + d)); if (n === i) return;
+        state.currentId = list[n].id; navDir = d > 0 ? "next" : "prev"; saveState(); render(); if (window.scrollY > 90) window.scrollTo({ top: 0, behavior: "smooth" });
       }
+      function jump(id) { if (!getFiltered().some(q => q.id === id)) state.filter = "all"; state.currentId = id; state.view = "quiz"; navDir = "fade"; saveState(); closeOv(els.mapOverlay); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      function setFilter(fid) { state.filter = fid; state.view = "quiz"; const l = getFiltered(fid); if (l.length && !l.some(q => q.id === state.currentId)) state.currentId = l[0].id; navDir = "fade"; saveState(); render(); }
+      function openOv(el, sel) { lastFocused = document.activeElement; el.hidden = false; void el.offsetWidth; requestAnimationFrame(() => { el.classList.add("open"); const t = sel ? el.querySelector(sel) : null; if (t) t.focus(); }); }
+      function closeOv(el) { if (!el.classList.contains("open")) return; el.classList.remove("open"); setTimeout(() => { if (!el.classList.contains("open")) el.hidden = true; }, 220); if (lastFocused && lastFocused.focus) { lastFocused.focus(); lastFocused = null; } }
+      function resetAll() { const t = state.theme; state = getDefaultState(); state.theme = t; mapFilter = "all"; resetFromMap = false; navDir = "fade"; saveState(); closeOv(els.resetOverlay); closeOv(els.mapOverlay); render(); window.scrollTo({ top: 0, behavior: "smooth" }); showToast("Reset — starting fresh from Q1"); }
+      function cancelReset() { closeOv(els.resetOverlay); if (resetFromMap) { resetFromMap = false; renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); } }
 
-      // ==================== ACTIONS ====================
-      function selectOption(optId) {
-        const q = getQuestion(state.currentId);
-        if (!q || state.answers[q.id] !== undefined) return;
-        state.answers[q.id] = optId;
-        saveState();
-        render();
-      }
-
-      function clearCurrentAnswer() {
-        const q = getQuestion(state.currentId);
-        if (!q || state.answers[q.id] === undefined) return;
-        delete state.answers[q.id];
-        saveState();
-        render();
-        showToast(`Cleared answer for Q${q.id}`);
-      }
-
-      function toggleFlag() {
-        if (state.view !== "quiz") return;
-        const q = getQuestion(state.currentId);
-        if (!q) return;
-        if (state.flagged[q.id]) {
-          delete state.flagged[q.id];
-          showToast(`Removed flag from Q${q.id}`);
-        } else {
-          state.flagged[q.id] = true;
-          showToast(`Flagged Q${q.id} for review`);
-        }
-        saveState();
-        render();
-      }
-
-      function stepQuestion(delta) {
-        const list = getFilteredQuestions();
-        if (list.length === 0) return;
-        const idx = list.findIndex(q => q.id === state.currentId);
-        if (idx === -1) return;
-
-        if (delta > 0 && idx === list.length - 1) {
-          state.view = "summary";
-          saveState();
-          render();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          return;
-        }
-
-        const nextIdx = Math.max(0, Math.min(list.length - 1, idx + delta));
-        if (nextIdx === idx) return;
-
-        state.currentId = list[nextIdx].id;
-        navDir = delta > 0 ? "next" : "prev";
-        saveState();
-        render();
-        scrollTopIfNeeded();
-      }
-
-      function jumpToQuestion(qId, forceFilter = null) {
-        if (forceFilter) state.filter = forceFilter;
-        else if (!getFilteredQuestions().some(q => q.id === qId)) {
-          state.filter = "all";
-        }
-        state.currentId = qId;
-        state.view = "quiz";
-        navDir = "fade";
-        saveState();
-        closeOverlay(els.mapOverlay);
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function setFilter(filterId) {
-        state.filter = filterId;
-        state.view = "quiz";
-        const list = getFilteredQuestions(filterId);
-        if (list.length > 0 && !list.some(q => q.id === state.currentId)) {
-          state.currentId = list[0].id;
-        }
-        navDir = "fade";
-        saveState();
-        render();
-      }
-
-      function openOverlay(overlayEl, focusSelector) {
-        lastFocused = document.activeElement;
-        overlayEl.hidden = false;
-        void overlayEl.offsetWidth;
-        requestAnimationFrame(() => {
-          overlayEl.classList.add("open");
-          const target = focusSelector ? overlayEl.querySelector(focusSelector) : null;
-          if (target) target.focus();
-        });
-      }
-
-      function closeOverlay(overlayEl) {
-        if (!overlayEl.classList.contains("open")) return;
-        overlayEl.classList.remove("open");
-        setTimeout(() => {
-          if (!overlayEl.classList.contains("open")) overlayEl.hidden = true;
-        }, 220);
-        if (lastFocused && typeof lastFocused.focus === "function") {
-          lastFocused.focus();
-          lastFocused = null;
-        }
-      }
-
-      function resetExam() {
-        const keepTheme = state.theme;
-        state = getDefaultState();
-        state.theme = keepTheme;
-        mapFilter = "all";
-        resetFromMap = false;
-        navDir = "fade";
-        saveState();
-        closeOverlay(els.resetOverlay);
-        closeOverlay(els.mapOverlay);
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        showToast("Exam reset — starting fresh from Q1");
-      }
-
-      // ==================== EVENT LISTENERS ====================
-      els.themeBtn.addEventListener("click", () => {
-        state.theme = state.theme === "dark" ? "light" : "dark";
-        saveSharedTheme(state.theme);
-        saveState();
-        applyTheme();
-      });
-
-      els.homeBtn.addEventListener("click", () => {
-        state.view = "quiz";
-        navDir = "fade";
-        saveState();
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-
-      els.toggleSummaryBtn.addEventListener("click", () => {
-        state.view = state.view === "summary" ? "quiz" : "summary";
-        navDir = "fade";
-        saveState();
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-
-      els.openMapBtn.addEventListener("click", () => {
-        renderNavigatorGrid();
-        openOverlay(els.mapOverlay, "#close-map-btn");
-      });
-
-      els.bbMap.addEventListener("click", () => {
-        renderNavigatorGrid();
-        openOverlay(els.mapOverlay, "#close-map-btn");
-      });
-
-      els.closeMapBtn.addEventListener("click", () => closeOverlay(els.mapOverlay));
+      els.themeBtn.addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveSharedTheme(state.theme); saveState(); applyTheme(); });
+      els.homeBtn.addEventListener("click", () => { state.view = "quiz"; navDir = "fade"; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      els.toggleSummaryBtn.addEventListener("click", () => { state.view = state.view === "summary" ? "quiz" : "summary"; navDir = "fade"; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      els.openNotesBtn.addEventListener("click", () => openOv(els.notesOverlay, "#close-notes-btn"));
+      els.closeNotesBtn.addEventListener("click", () => closeOv(els.notesOverlay));
+      els.notesOverlay.addEventListener("click", e => { if (e.target === els.notesOverlay) closeOv(els.notesOverlay); });
+      els.openMapBtn.addEventListener("click", () => { renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); });
+      els.bbMap.addEventListener("click", () => { renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); });
+      els.closeMapBtn.addEventListener("click", () => closeOv(els.mapOverlay));
       els.mapOverlay.addEventListener("click", e => {
-        if (e.target === els.mapOverlay) closeOverlay(els.mapOverlay);
+        if (e.target === els.mapOverlay) { closeOv(els.mapOverlay); return; }
+        const mf = e.target.closest("[data-map-filter]"); if (mf) { mapFilter = mf.dataset.mapFilter; renderNavigatorGrid(); return; }
+        const tile = e.target.closest("[data-jump]"); if (tile) jump(Number(tile.dataset.jump));
       });
-
-      function cancelReset() {
-        closeOverlay(els.resetOverlay);
-        if (resetFromMap) {
-          resetFromMap = false;
-          renderNavigatorGrid();
-          openOverlay(els.mapOverlay, "#close-map-btn");
-        }
-      }
-
-      els.resetBtn.addEventListener("click", () => { resetFromMap = false; openOverlay(els.resetOverlay, "#cancel-reset-btn"); });
-      els.mapResetBtn.addEventListener("click", () => {
-        resetFromMap = true;
-        closeOverlay(els.mapOverlay);
-        openOverlay(els.resetOverlay, "#cancel-reset-btn");
-      });
+      els.resetBtn.addEventListener("click", () => { resetFromMap = false; openOv(els.resetOverlay, "#cancel-reset-btn"); });
+      els.mapResetBtn.addEventListener("click", () => { resetFromMap = true; closeOv(els.mapOverlay); openOv(els.resetOverlay, "#cancel-reset-btn"); });
       els.closeResetBtn.addEventListener("click", cancelReset);
       els.cancelResetBtn.addEventListener("click", cancelReset);
-      els.resetOverlay.addEventListener("click", e => {
-        if (e.target === els.resetOverlay) cancelReset();
-      });
-      els.confirmResetBtn.addEventListener("click", resetExam);
-
-      els.bbPrev.addEventListener("click", () => stepQuestion(-1));
-      els.bbNext.addEventListener("click", () => stepQuestion(1));
-
-      els.filterStrip.addEventListener("click", e => {
-        const chip = e.target.closest("[data-filter]");
-        if (chip) setFilter(chip.dataset.filter);
-      });
-
-      // Delegated clicks inside main view mount
+      els.resetOverlay.addEventListener("click", e => { if (e.target === els.resetOverlay) cancelReset(); });
+      els.confirmResetBtn.addEventListener("click", resetAll);
+      els.bbPrev.addEventListener("click", () => step(-1));
+      els.bbNext.addEventListener("click", () => step(1));
+      els.filterStrip.addEventListener("click", e => { const c = e.target.closest("[data-filter]"); if (c) setFilter(c.dataset.filter); });
       els.viewMount.addEventListener("click", e => {
-        const optBtn = e.target.closest("[data-opt]");
-        if (optBtn) { selectOption(optBtn.dataset.opt); return; }
-
-        const jumpBtn = e.target.closest("[data-jump]");
-        if (jumpBtn) { jumpToQuestion(Number(jumpBtn.dataset.jump)); return; }
-
-        if (e.target.closest("#flag-btn")) { toggleFlag(); return; }
-        if (e.target.closest("#clear-one-btn")) { clearCurrentAnswer(); return; }
-        if (e.target.closest("#desk-prev")) { stepQuestion(-1); return; }
-        if (e.target.closest("#desk-next")) { stepQuestion(1); return; }
-        if (e.target.closest("#desk-map")) {
-          renderNavigatorGrid();
-          openOverlay(els.mapOverlay, "#close-map-btn");
-          return;
-        }
-        if (e.target.closest("#figure-toggle")) {
-          state.figureOpen = !state.figureOpen;
-          saveState();
-          const box = document.getElementById("figure-box");
-          const tog = document.getElementById("figure-toggle");
-          if (box && tog) {
-            box.dataset.open = state.figureOpen ? "true" : "false";
-            tog.setAttribute("aria-expanded", state.figureOpen ? "true" : "false");
-          }
-          return;
-        }
+        const ob = e.target.closest("[data-opt]"); if (ob) { selectOpt(ob.dataset.opt); return; }
+        const jb = e.target.closest("[data-jump]"); if (jb) { jump(Number(jb.dataset.jump)); return; }
+        if (e.target.closest("#flag-btn")) { const q = getQ(state.currentId); if (q) { if (state.flagged[q.id]) { delete state.flagged[q.id]; showToast(`Removed flag from Q${q.id}`); } else { state.flagged[q.id] = true; showToast(`Flagged Q${q.id}`); } saveState(); render(); } return; }
+        if (e.target.closest("#clear-one-btn")) { const q = getQ(state.currentId); if (q) { delete state.answers[q.id]; saveState(); render(); showToast(`Cleared Q${q.id}`); } return; }
+        if (e.target.closest("#desk-prev")) { step(-1); return; }
+        if (e.target.closest("#desk-next")) { step(1); return; }
+        if (e.target.closest("#desk-map")) { renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); return; }
         if (e.target.closest("#empty-all-btn")) { setFilter("all"); return; }
-        if (e.target.closest("#empty-summary-btn")) {
-          state.view = "summary";
-          saveState();
-          render();
-          return;
-        }
+        if (e.target.closest("#empty-summary-btn")) { state.view = "summary"; saveState(); render(); return; }
         if (e.target.closest("#sum-review-wrong")) { setFilter("wrong"); return; }
         if (e.target.closest("#sum-review-flagged")) { setFilter("flagged"); return; }
         if (e.target.closest("#sum-continue")) { setFilter("unanswered"); return; }
-        if (e.target.closest("#sum-reset")) { openOverlay(els.resetOverlay, "#cancel-reset-btn"); return; }
+        if (e.target.closest("#sum-reset")) { resetFromMap = false; openOv(els.resetOverlay, "#cancel-reset-btn"); }
       });
 
-      // Delegated clicks inside navigator grid
-      els.mapOverlay.addEventListener("click", e => {
-        const mf = e.target.closest("[data-map-filter]");
-        if (mf) {
-          mapFilter = mf.dataset.mapFilter;
-          renderNavigatorGrid();
-          return;
-        }
-        const tile = e.target.closest("[data-jump]");
-        if (tile) jumpToQuestion(Number(tile.dataset.jump));
-      });
-
-      // Keyboard shortcuts
       document.addEventListener("keydown", e => {
         if (e.key === "Escape") {
           if (els.resetOverlay.classList.contains("open")) cancelReset();
-          else if (els.mapOverlay.classList.contains("open")) closeOverlay(els.mapOverlay);
+          else if (els.mapOverlay.classList.contains("open")) closeOv(els.mapOverlay);
+          else if (els.notesOverlay.classList.contains("open")) closeOv(els.notesOverlay);
           return;
         }
-
-        if (els.resetOverlay.classList.contains("open") || els.mapOverlay.classList.contains("open")) return;
+        if (els.resetOverlay.classList.contains("open") || els.mapOverlay.classList.contains("open") || els.notesOverlay.classList.contains("open")) return;
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
-
-        const key = e.key.toLowerCase();
-
-        if (key === "g" || key === "m") {
-          e.preventDefault();
-          renderNavigatorGrid();
-          openOverlay(els.mapOverlay, "#close-map-btn");
-          return;
-        }
-
+        const k = e.key.toLowerCase();
+        if (k === "g" || k === "m") { e.preventDefault(); renderNavigatorGrid(); openOv(els.mapOverlay, "#close-map-btn"); return; }
+        if (k === "r") { e.preventDefault(); openOv(els.notesOverlay, "#close-notes-btn"); return; }
         if (state.view !== "quiz") return;
-
-        if (e.key === "ArrowRight") { e.preventDefault(); stepQuestion(1); return; }
-        if (e.key === "ArrowLeft")  { e.preventDefault(); stepQuestion(-1); return; }
-        if (key === "f")            { e.preventDefault(); toggleFlag(); return; }
-
-        const q = getQuestion(state.currentId);
-        if (!q) return;
-
-        // If already answered, Enter advances to the next question
-        if (e.key === "Enter" && state.answers[q.id] !== undefined && document.activeElement === document.body) {
-          e.preventDefault();
-          stepQuestion(1);
-          return;
-        }
-
+        if (e.key === "ArrowRight") { e.preventDefault(); step(1); return; }
+        if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); return; }
+        if (k === "f") { e.preventDefault(); document.getElementById("flag-btn")?.click(); return; }
+        const q = getQ(state.currentId); if (!q) return;
+        if (e.key === "Enter" && state.answers[q.id] !== undefined && document.activeElement === document.body) { e.preventDefault(); step(1); return; }
         if (state.answers[q.id] !== undefined) return;
-
-        // Number keys 1-4 select by position
-        const numIdx = ["1", "2", "3", "4"].indexOf(key);
-        if (numIdx !== -1 && q.options[numIdx]) {
-          e.preventDefault();
-          selectOption(q.options[numIdx].id);
-          return;
-        }
-
-        // Letter keys A-E select matching option id
-        if (["a", "b", "c", "d", "e"].includes(key)) {
-          const match = q.options.find(o => o.id === key);
-          if (match) {
-            e.preventDefault();
-            selectOption(match.id);
-          }
-        }
+        const ni = ["1", "2", "3", "4"].indexOf(k);
+        if (ni !== -1 && q.options[ni]) { e.preventDefault(); selectOpt(q.options[ni].id); return; }
+        if (["a", "b", "c", "d"].includes(k)) { const m = q.options.find(o => o.id === k); if (m) { e.preventDefault(); selectOpt(m.id); } }
       });
 
-      // Touch swipe navigation on question card (mobile-friendly)
-      let touchStart = null;
-      els.viewMount.addEventListener("touchstart", e => {
-        if (state.view !== "quiz" || e.touches.length !== 1) return;
-        if (e.target.closest(".code-scroll")) { touchStart = null; return; }
-        const t = e.touches[0];
-        touchStart = { x: t.clientX, y: t.clientY, time: Date.now() };
-      }, { passive: true });
-
+      let ts = null;
+      els.viewMount.addEventListener("touchstart", e => { if (state.view === "quiz" && e.touches.length === 1) ts = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }; }, { passive: true });
       els.viewMount.addEventListener("touchend", e => {
-        if (!touchStart || e.changedTouches.length !== 1) return;
-        const t = e.changedTouches[0];
-        const dx = t.clientX - touchStart.x;
-        const dy = t.clientY - touchStart.y;
-        const dt = Date.now() - touchStart.time;
-        touchStart = null;
+        if (!ts || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - ts.x, dy = e.changedTouches[0].clientY - ts.y, dt = Date.now() - ts.t; ts = null;
         if (dt > 550 || Math.abs(dx) < 64 || Math.abs(dy) > Math.abs(dx) * 0.65) return;
-        if (dx < 0) stepQuestion(1);
-        else stepQuestion(-1);
+        step(dx < 0 ? 1 : -1);
       }, { passive: true });
 
-      // Initial render
       render();
     })();
   </script>
